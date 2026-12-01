@@ -2,6 +2,7 @@
   "name": "kit",
   "version": "2.0.0",
   "description": "Kit de gestion de projet : cadrage guidé, documentation/ versionnée et AGENTS.md, cycle start/feature/continue/validate/finish/bug/fix, garde-fous bloquants, capteurs automatiques, relecteurs qualité et sécurité.",
+  "license": "MIT",
   "author": {
     "name": "Moïse Ali"
   }

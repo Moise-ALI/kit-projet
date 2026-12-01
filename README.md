@@ -13,10 +13,10 @@ Il fonctionne sous Windows, macOS et Linux. La méthode (`AGENTS.md` + `document
 
 ## Installer
 
-Prérequis : Claude Code, `git`, l'accès au dépôt privé (invitation du mainteneur), et de préférence la CLI GitHub `gh` (`gh auth login` une fois). Détail par système : [guide/installer.md](guide/installer.md).
+Prérequis : Claude Code et `git`. Détail par système : [guide/installer.md](guide/installer.md).
 
 ```
-gh repo clone Moise-ALI/kit-projet <dossier>
+git clone https://github.com/Moise-ALI/kit-projet <dossier>
 claude plugin marketplace add <dossier>
 claude plugin install kit@kit-projet --scope user
 ```

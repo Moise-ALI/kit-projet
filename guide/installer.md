@@ -8,25 +8,23 @@ Une fois par machine, environ cinq minutes.
 |---|---|---|
 | Claude Code | L'assistant qui utilise le kit (terminal, VS Code, JetBrains ou application de bureau) | `claude --version` |
 | git | Récupérer le kit et ses mises à jour, versionner les projets | `git --version` |
-| Accès au dépôt | Le dépôt est privé : demander une invitation au mainteneur | Vous voyez le dépôt sur GitHub |
-| `gh` (conseillé) | La CLI GitHub : le moyen le plus simple de s'authentifier, sur tous les systèmes | `gh --version` |
 
-Installer ce qui manque :
+Installer git s'il manque :
 
-| Système | git | gh |
-|---|---|---|
-| Windows | `winget install Git.Git` | `winget install GitHub.cli` |
-| macOS | `xcode-select --install` (ou `brew install git`) | `brew install gh` |
-| Linux (Debian, Ubuntu) | `sudo apt install git` | `sudo apt install gh` (ou voir cli.github.com) |
+| Système | Commande |
+|---|---|
+| Windows | `winget install Git.Git` |
+| macOS | `xcode-select --install` (ou `brew install git`) |
+| Linux (Debian, Ubuntu) | `sudo apt install git` |
 
-Puis, une fois : `gh auth login` (choisir GitHub.com, HTTPS, et se connecter par le navigateur).
+Le dépôt du kit est public : aucun compte ni invitation n'est nécessaire pour l'installer.
 
 ## Installer
 
 Choisir un dossier où garder le kit (par exemple `~/outils/kit-projet`, ou `D:\outils\kit-projet` sous Windows), puis :
 
 ```
-gh repo clone Moise-ALI/kit-projet <dossier>
+git clone https://github.com/Moise-ALI/kit-projet <dossier>
 claude plugin marketplace add <dossier>
 claude plugin install kit@kit-projet --scope user
 ```
@@ -68,7 +66,6 @@ Les projets gardent leur dossier `documentation/` : il reste lisible et utilisab
 
 | Symptôme | Cause et solution |
 |---|---|
-| `gh repo clone` : « Could not resolve to a Repository » | Pas encore d'accès au dépôt : vérifier l'invitation (e-mail GitHub) ou le compte connecté (`gh auth status`) |
 | Les commandes `/kit:…` n'apparaissent pas | Relancer Claude Code ou taper `/reload-plugins` ; vérifier avec `claude plugin list` que `kit@kit-projet` est activé |
 | La mise à jour n'apporte rien | `git pull` seul ne suffit pas : lancer aussi les deux commandes `claude plugin` ci-dessus |
 | Windows : une commande échoue avec des guillemets ou des `$` | Claude Code dispose de PowerShell et de Git Bash ; `/kit:installer` note dans vos préférences lesquels utiliser |

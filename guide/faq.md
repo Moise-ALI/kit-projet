@@ -29,7 +29,7 @@ Lancer `/kit:autonomie poste` : les limites (rester dans le dossier du projet, p
 Dire « propose ça au kit » ou lancer `/kit:retour` : l'idée est rédigée pour le mainteneur et, avec votre accord, ouverte en ticket sur le dépôt.
 
 **Je veux faire ma propre version du kit.**
-Copier le dépôt dans un dépôt à vous, faire pointer le catalogue dessus (`claude plugin marketplace remove kit-projet`, puis `claude plugin marketplace add <votre clone>`), et relancer `/kit:installer` : vous devenez mainteneur de votre copie, et `/kit:retour` y écrira directement.
+Le kit est sous licence MIT : le copier dans un dépôt à vous (bouton « Fork » sur GitHub, ou un nouveau dépôt), le cloner, faire pointer le catalogue dessus (`claude plugin marketplace remove kit-projet`, puis `claude plugin marketplace add <votre clone>`), et relancer `/kit:installer` : vous devenez mainteneur de votre copie, et `/kit:retour` y écrira directement.
 
 ## Coût et efficacité
 
