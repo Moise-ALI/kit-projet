@@ -10,7 +10,7 @@ Chaque outil ajouté à un projet a un coût : du contexte lu à chaque session 
 
 ## 1. Partir du projet
 
-Lire `documentation/cadrage.md` (type, exigences, contraintes), `context.md` (technologies), `architecture.md` (procédures récurrentes, décisions), `pilotage/history.md` (ce qui revient), `documentation/outillage.md` s'il existe, et ce qui est déjà en place : `.claude/skills/`, `.claude/agents/`, `.mcp.json`, `.claude/settings.json`, `documentation/capteurs.json`, `garde-fous.json`, intégration continue.
+Lire `documentation/cadrage.md` (type, **taille**, exigences, contraintes ; la taille décide des rôles d'équipe à proposer, voir la fin de `catalogue.md`), `context.md` (technologies), `architecture.md` (procédures récurrentes, décisions), `pilotage/history.md` (ce qui revient), `documentation/outillage.md` s'il existe, et ce qui est déjà en place : `.claude/skills/`, `.claude/agents/`, `.mcp.json`, `.claude/settings.json`, `documentation/capteurs.json`, `garde-fous.json`, intégration continue.
 
 Respecter l'autonomie réglée (section « Autonomie de l'IA » de `rules.md`) : un outil qui demanderait plus de droits que ceux accordés se signale, il ne s'installe pas en contournant le réglage.
 

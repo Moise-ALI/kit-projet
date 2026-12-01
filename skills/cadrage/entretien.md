@@ -91,12 +91,16 @@ Suivre `choix-techniques.md`. Pour un projet existant, relever les choix déjà 
 
 À couvrir, selon le type de projet : langage et cadre, stockage des données, hébergement et déploiement, authentification, découpage de l'application, tests, outils de qualité (capteurs). Questions du type : section « Technique ».
 
-**Alimente** : `architecture.md` → Décisions (`D-nnn`), Structure, Rôle de chaque partie ; `context.md` → Technologies ; `rules.md` → conventions qui en découlent ; `dev.md` → commandes, une fois connues.
+**Projet grand** : découper en **modules** (sous-systèmes à responsabilité claire, qu'une personne ou une équipe peut faire évoluer sans connaître tout le reste). Pour chacun : sa responsabilité, ce qu'il ne fait pas, ses dépendances, les données dont il est seul propriétaire, son responsable. Les frontières entre modules se précisent ensuite avec `/kit:concevoir`.
+
+**Alimente** : `architecture.md` → Décisions (`D-nnn`), Structure, Rôle de chaque partie (avec la carte des modules) ; `modules/<nom>.md` pour un projet grand (modèle `modules/_template.md`) ; `context.md` → Technologies ; `rules.md` → conventions qui en découlent ; `dev.md` → commandes, une fois connues.
 
 ## 10. Risques et jalons
 
 - ★ Qu'est-ce qui inquiète ? Qu'est-ce qu'on ne sait pas encore (technique, métier, disponibilité des personnes, accès à des données) ?
 - Pour chaque risque : comment le lever tôt (prototype, essai, question à poser), et quand.
 - ★ Découper en jalons (voir `SKILL.md`, étape 3) et rattacher chaque exigence `EF` à un jalon ou à « hors première version ».
+- Projet moyen ou grand : pour chaque jalon, comment il sera **testé** dans son ensemble (recette, environnement de test, données) et **livré** (où, par qui, avec quel retour arrière). Ce sont les conditions de `/kit:livrer`.
+- Projet grand : quels modules chaque jalon fait avancer, et ce qui peut avancer **en parallèle** (par qui) sans se gêner.
 
 **Alimente** : `cadrage.md` → Risques et inconnues, Jalons ; `pilotage/tasks.md` → backlog par jalon.

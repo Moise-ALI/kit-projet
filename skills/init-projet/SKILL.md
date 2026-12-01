@@ -33,6 +33,8 @@ documentation/capteurs.json            ← contrôles automatiques : après modi
 documentation/outillage.md             ← skills, agents, MCP, plugins du projet et pourquoi (créé par /kit:outiller)
 documentation/questions.md             ← questions pour les responsables fonctionnels
 documentation/features/_template.md    ← modèle de fiche
+documentation/modules/<nom>.md          ← une fiche par module (projet grand, créée au cadrage)
+documentation/conception/<sujet>.md     ← documents de conception (créés par /kit:concevoir)
 documentation/pilotage/tasks.md        ← en cours, bugs ouverts, backlog (COURT)
 documentation/pilotage/history.md      ← une ligne par tâche, bug ou correctif terminé
 documentation/pilotage/inbox/          ← brouillons libres

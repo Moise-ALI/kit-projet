@@ -63,6 +63,14 @@ Pour une correction de quelques lignes dont la cause est évidente : corriger, v
 
 Au démarrage, l'entretien qui produit le cahier des charges (voir [Premier projet](premier-projet.md#le-cadrage)). Interrompu, il reprend à la phase où il s'était arrêté. En fin de jalon, ou quand une demande sort du périmètre : ce qui a changé, ce qu'une nouvelle demande déplace ou retarde. Rien n'est ajouté en silence, et une exigence abandonnée garde son numéro, barrée, avec sa raison.
 
+### `/kit:concevoir <sujet>` — concevoir avant de planifier
+
+Pour un changement d'envergure (plusieurs modules, nouvelle interface, migration, difficile à défaire) : un document de conception avec au moins deux options, critiqué par le contradicteur et le testeur avant validation. `/kit:feature` le propose de lui-même quand c'est justifié. Voir [Les grands projets](grands-projets.md#la-conception).
+
+### `/kit:livrer` — livrer un jalon
+
+En fin de jalon ou avant une mise en production : chaque exigence faite et prouvée, tous les contrôles, les relecteurs sur l'ensemble du diff, la documentation de déploiement et les notes de version. Avis prêt / pas prêt ; vous décidez. Voir [Les grands projets](grands-projets.md#la-livraison).
+
 ### `/kit:autonomie` — régler la liberté de l'IA
 
 Où elle peut écrire, quelles commandes elle lance seule, ce qu'elle peut faire avec git, pour le poste, pour l'équipe d'un projet ou pour vous seul. Voir [Les contrôles automatiques](controles.md#autonomie-de-lia).

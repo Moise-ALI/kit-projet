@@ -16,6 +16,8 @@ Ce dossier est versionné avec le code. Il sert à deux lecteurs : une personne 
 | `features/` | Une fiche par fonctionnalité : besoin, comportement attendu, critères d'acceptation et leurs preuves, décisions |
 | `questions.md` | Questions métier en attente de réponse |
 | `outillage.md` | Les outils mis en place pour travailler avec une IA (skills, agents, MCP, plugins) et pourquoi |
+| `modules/` | Projet découpé en modules : une fiche par module (responsabilité, interfaces, dépendances) |
+| `conception/` | Documents de conception des changements d'envergure : options, solution, contrats, critique |
 
 ## Suivre le travail
 

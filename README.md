@@ -44,8 +44,10 @@ Dans le dossier d'un projet, nouveau ou existant : `/kit:init-projet`. Perdu ? `
 | `/kit:start` | Où en est le projet ? |
 | `/kit:feature <nom>` | Fiche de fonctionnalité, critères d'acceptation, plan — pas de code avant validation |
 | `/kit:continue` | Étape suivante de la tâche en cours |
+| `/kit:concevoir <sujet>` | Concevoir un changement d'envergure avant de le planifier, critiqué par le contradicteur et le testeur |
 | `/kit:validate` | Relecture par deux relecteurs indépendants (qualité, sécurité), critères prouvés |
 | `/kit:finish` | Clore : historique, archive, commit, suite |
+| `/kit:livrer [jalon]` | Fin de jalon ou mise en production : vérification d'ensemble, relectures, notes de version |
 | `/kit:bug <symptôme>` | Reproduire, cause racine, test qui échoue d'abord |
 | `/kit:fix <quoi>` | Petit correctif tracé |
 | `/kit:retour` | Ce qu'on retient : projet, préférences personnelles, ou proposition pour le kit |
@@ -61,7 +63,7 @@ Dans le dossier d'un projet, nouveau ou existant : `/kit:init-projet`. Perdu ? `
 guide/            mode d'emploi pour les utilisateurs
 skills/           une commande par dossier (SKILL.md)
   init-projet/modeles/   fichiers copiés dans chaque projet (AGENTS.md, CLAUDE.md, documentation/)
-agents/           sous-agents : relecteur (qualité), securite, explorateur (synthèses économes)
+agents/           sous-agents : relecteur, securite, explorateur, contradicteur, testeur, ux, exploitation
 hooks/            kit.ts (point d'entrée) → garde-fous.ts, capteurs.ts, reprise.ts (+ leurs tests)
 global/CLAUDE.md  modèle des préférences personnelles, rempli par /kit:installer
 CHANGELOG.md      journal des versions

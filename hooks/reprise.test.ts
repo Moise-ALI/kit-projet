@@ -84,3 +84,63 @@ test('un dossier qui n\'est pas un projet du kit ne reçoit rien', async ($, on)
 
   expect(prompt.sections.map((s: any) => s.id)).toEqual(['intro'])
 })
+
+const EN_PARALLELE = `# Tâches
+
+## 🟡 En cours
+
+- Export PDF — par: Lea — branche: export-pdf — voir \`documentation/features/export-pdf.md\`
+  - [x] Étape 1 — gabarit
+  - [ ] Étape 2 — pagination
+- Import Excel — par: Sam — branche: import-excel — voir \`documentation/features/import-excel.md\`
+  - [ ] Étape 1 — lecture du fichier
+
+## 🔵 Backlog (priorisé)
+`
+
+const surLaBranche = (on: any, branche: string) =>
+  on('process.run', () => ({ value: { exitCode: 0, stdout: `${branche}\n`, stderr: '' } }))
+
+test('avec plusieurs tâches en cours, la reprise donne celle de la branche courante', async ($, on) => {
+  projet(on, { 'documentation/pilotage/tasks.md': EN_PARALLELE })
+  surLaBranche(on, 'import-excel')
+
+  const texte = await reprise($)
+
+  expect(texte).toContain('Import Excel')
+  expect(texte).toContain('Prochaine étape : - [ ] Étape 1 — lecture du fichier')
+  expect(texte).not.toContain('pagination')
+})
+
+test('avec plusieurs tâches en cours et aucune pour la branche, la reprise les liste sans choisir', async ($, on) => {
+  projet(on, { 'documentation/pilotage/tasks.md': EN_PARALLELE })
+  surLaBranche(on, 'main')
+
+  const texte = await reprise($)
+
+  expect(texte).toContain('Aucune tâche en cours pour la branche main')
+  expect(texte).toContain('Export PDF')
+  expect(texte).toContain('Import Excel')
+  expect(texte).toContain('Prochaine étape : aucune étape non cochée')
+})
+
+test('un nom de branche qui en prolonge un autre ne donne pas la tâche de l\'autre', async ($, on) => {
+  projet(on, { 'documentation/pilotage/tasks.md': EN_PARALLELE })
+  surLaBranche(on, 'export')
+
+  const texte = await reprise($)
+
+  expect(texte).toContain('Aucune tâche en cours pour la branche export')
+  expect(texte).toContain('Prochaine étape : aucune étape non cochée')
+})
+
+test('une seule tâche en cours, déclarée sur une autre branche, n\'est pas présentée comme la sienne', async ($, on) => {
+  const uneSeule = EN_PARALLELE.replace(/- Import Excel[\s\S]*?lecture du fichier\n/, '')
+  projet(on, { 'documentation/pilotage/tasks.md': uneSeule })
+  surLaBranche(on, 'import-excel')
+
+  const texte = await reprise($)
+
+  expect(texte).toContain('Aucune tâche en cours pour la branche import-excel')
+  expect(texte).not.toContain('Prochaine étape : - [ ] Étape 2')
+})

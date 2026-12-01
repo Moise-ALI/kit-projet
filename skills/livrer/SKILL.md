@@ -1,0 +1,60 @@
+---
+name: livrer
+description: Préparer une livraison (fin de jalon, mise en production, version) — vérifier que tout ce qui est promis est fait et prouvé, faire relire l'ensemble par les relecteurs sécurité, exploitation, testeur et UX, mettre à jour la documentation et les notes de version, puis rendre un avis « prêt / pas prêt ». Ne déploie rien sans accord. À utiliser à la fin d'un jalon, avant une mise en production, ou quand l'utilisateur dit « on livre », « on met en prod », « on sort une version ».
+argument-hint: [jalon ou version]
+---
+
+Livraison : $ARGUMENTS
+
+Une livraison se juge sur l'ensemble de ce qui part, pas tâche par tâche. Ton rôle : établir les faits, faire relire, et dire franchement si c'est prêt. La décision de livrer revient à l'utilisateur.
+
+## 1. Périmètre
+
+- Jalon livré (`documentation/cadrage.md`) et version visée.
+- **Branche livrée** : la branche principale (ou la branche de version que nomme `rules.md`), à jour. Pas de travail non commité dans la copie de travail.
+- Ce qui part : `git describe --tags --abbrev=0` pour la dernière livraison, puis la liste des commits et le diff depuis.
+- **Tout le jalon est intégré** : chaque fiche des exigences du jalon est ✅ sur la branche livrée, et aucune branche ne porte encore une tâche de ce jalon (vérifier les tâches en cours des autres branches comme `/kit:start`, après `git fetch --prune`). Ce qui est en cours pour un jalon suivant n'empêche pas la livraison, tant que ce n'est pas fusionné à moitié. Sinon, le dire et s'arrêter là.
+
+## 2. Ce qui était promis est-il fait et prouvé ?
+
+- Chaque exigence `EF-` du jalon : sa ou ses fiches sont ✅, et chaque critère d'acceptation a sa preuve datée.
+- Les exigences de qualité `EQ-` : vérifiées sur l'ensemble. Une recette d'accessibilité, de tailles d'écran ou de performance se fait sur le **produit qui tourne**, pas en lisant le code : préciser qui l'exécute (une personne, avec les étapes à suivre, ou un outil déclaré dans `capteurs.json` ou `outillage.md`, comme un audit automatique ou un navigateur piloté) et noter la preuve datée. Les relecteurs ne la remplacent pas.
+- Bugs ouverts de priorité haute : aucun, ou une décision explicite de livrer quand même.
+- Questions en attente dans `questions.md` qui touchent au jalon : tranchées.
+
+## 3. Contrôles
+
+Lancer tous les contrôles `avant_commit` de `capteurs.json`, la suite de tests complète, et la construction de l'application telle qu'elle sera déployée. Tout doit passer.
+
+## 4. Relectures, en même temps
+
+Chacun reçoit le périmètre et rien de ton avis. Chaque tâche a déjà été relue par `/kit:validate` : la plus-value ici est **l'assemblage**. Sur un petit diff, donner le diff complet. Sur un gros diff (plusieurs milliers de lignes), ne pas le confier en bloc : découper par module (une relecture par module concerné, avec sa fiche), et concentrer la relecture d'ensemble sur les points d'assemblage (interfaces entre modules, configuration, migrations, dépendances, droits d'accès). Demander à chaque relecteur de dire ce qu'il a lu et ce qu'il n'a pas pu lire.
+- **`kit:securite`** (dès qu'il y a du code) : une faille peut naître de l'assemblage de changements sains un par un ;
+- **`kit:exploitation`** : déploiement, migrations, configuration, retour arrière ;
+- **`kit:testeur`** : couverture du jalon, non-régression ;
+- **`kit:ux`** si le projet a une interface.
+
+## 5. Documentation
+
+- `dev.md` : procédure de déploiement et variables d'environnement à jour.
+- `architecture.md`, fiches de `modules/` : à jour des décisions et interfaces du jalon.
+- **Notes de version** : une entrée en haut du `CHANGELOG.md` à la racine du projet (le créer s'il n'existe pas), écrite pour les utilisateurs : ce qui change pour eux, ce qu'ils doivent faire.
+
+## 6. Avis
+
+Rendre un rapport :
+
+✅ **Prêt** / ❌ **Pas prêt** — en une ligne, puis :
+- ce qui est livré (exigences, fiches) ;
+- les contrôles et leur résultat ;
+- les points des relecteurs, sans les adoucir, les bloquants d'abord ;
+- les précautions pour le déploiement.
+
+## 7. Après l'accord de l'utilisateur
+
+Dans les limites de l'autonomie réglée (`rules.md`) :
+1. Commit de la documentation et des notes de version.
+2. Proposer l'étiquette de version (`git tag -a v<version> -m "<résumé>"`) ; la poser avec l'accord.
+3. Le déploiement suit la procédure de `dev.md` ; une IA ne déploie en production que si l'autonomie du projet l'autorise explicitement. Sinon, donner les étapes à la personne.
+4. Une ligne dans `pilotage/history.md` ; jalon passé à ✅ dans `cadrage.md`.
+5. Proposer `/kit:cadrage` (révision du cadrage et ouverture du jalon suivant) et `/kit:outiller` (revue de l'outillage).

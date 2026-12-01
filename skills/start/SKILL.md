@@ -15,15 +15,18 @@ Puis lance `git log --format="%ad %s" --date=short -10`. Si des commits sont plu
 
 Lance aussi `git status --short`. Du travail non commité qui ne relève d'aucune tâche en cours se mélangerait au diff de la prochaine : signale-le dans **Alertes** et propose de le commiter à part avant de commencer.
 
+Travail en parallèle (tâches déclarées avec `branche:`) : chaque branche a sa copie de `tasks.md`. Pour la vue d'ensemble, récupérer d'abord l'état du serveur (`git fetch --prune` ; en cas d'échec, le signaler dans **Alertes** : la vue peut être incomplète), puis lister les branches actives (`git for-each-ref --sort=-committerdate --count=20 refs/heads refs/remotes --format="%(refname:short)"`), lire la section « En cours » de chacune (`git show <branche>:documentation/pilotage/tasks.md`) et en faire la ligne **Équipe**. La « Prochaine étape » ne propose jamais une tâche du backlog déjà en cours sur une autre branche. Sur la branche courante, ne reprendre que la tâche qui y est déclarée, nom de branche comparé en entier.
+
 Si `documentation/pilotage/tasks.md` dépasse ~150 lignes, signale-le et propose d'archiver les terminés (voir `/kit:finish`).
 
 Réponds avec exactement :
 
 **Jalon** : [jalon 🟡 de `documentation/cadrage.md` et ce qu'il reste pour l'atteindre — ligne omise si le projet n'a pas de cadrage]
-**Tâche en cours** : [titre 🟡, ou « Aucune — voir backlog »]
+**Tâche en cours** : [titre 🟡 de la branche courante, ou « Aucune — voir backlog » ; s'il y en a plusieurs, lister les autres avec leur personne et leur branche]
 **Dernière action** : [dernière ligne de history.md]
 **Prochaine étape** : [prochaine case non cochée, ou première tâche du backlog]
 **Bugs ouverts** : [liste, ou « Aucun »]
+**Équipe** : [travail en parallèle seulement : une ligne par tâche en cours sur une autre branche — titre, personne, branche, dernière étape cochée ; ligne omise sinon]
 **Alertes** : [dérive historique/git, travail non commité hors tâche, tasks.md trop long, questions métier en attente — ou « Aucune »]
 
 Si une tâche est en cours, propose `/kit:continue`.

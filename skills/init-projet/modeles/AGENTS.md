@@ -8,7 +8,7 @@ Lire, dans cet ordre : `documentation/rules.md` → `documentation/pilotage/task
 
 ## Méthode de travail
 
-1. **Une tâche à la fois**, celle marquée « En cours » dans `documentation/pilotage/tasks.md`. Rester dans son périmètre ; un besoin hors périmètre devient une nouvelle tâche, il ne se traite pas au passage.
+1. **Une tâche à la fois**, celle marquée « En cours » dans `documentation/pilotage/tasks.md` ; si plusieurs tâches sont en cours (travail en parallèle), celle de la branche git courante (`branche: <nom>`). Sur un module, lire aussi sa fiche dans `documentation/modules/`. Rester dans son périmètre ; un besoin hors périmètre devient une nouvelle tâche, il ne se traite pas au passage.
 2. **Pas de code avant un plan validé** : une fonctionnalité a sa fiche dans `documentation/features/` (questions ouvertes, critères d'acceptation, plan en étapes cochables). Elle se rattache à un jalon de `documentation/cadrage.md` ; une demande hors cadrage se discute avant de se coder.
 3. **Un bug se reproduit avant de se corriger**, et on en explique la cause.
 4. **Cocher chaque étape** dans `tasks.md` et dans la fiche dès qu'elle est faite et vérifiée, pas à la fin.
@@ -26,6 +26,8 @@ Lire, dans cet ordre : `documentation/rules.md` → `documentation/pilotage/task
 - **Petit correctif évident** (quelques lignes) : corriger, vérifier, une ligne `Correctif : …` dans `pilotage/history.md`.
 - **Avant de clore** : relire le diff au regard de `rules.md` et `architecture.md`, prouver chaque critère d'acceptation, lancer les contrôles `avant_commit`.
 - **Clore** : retirer la tâche d'« En cours », l'ajouter aux terminées, une ligne dans `history.md`, le détail dans la fiche ou `pilotage/archive/<année>.md` pour garder `tasks.md` court, proposer le commit et la tâche suivante.
+- **Changement d'envergure** (plusieurs modules, nouvelle interface, migration, difficile à défaire) : document de conception dans `documentation/conception/` avant le plan, au moins deux options étudiées, puis le faire critiquer (contradiction, tests, sécurité) et valider.
+- **Livraison** (fin de jalon, mise en production) : vérifier que chaque exigence du jalon est faite et prouvée, lancer tous les contrôles, relire l'ensemble du diff depuis la dernière livraison, mettre à jour `dev.md` et les notes de version (`CHANGELOG.md`), puis laisser la personne décider.
 - **Demande hors du cadrage** : montrer ce qu'elle déplace dans `cadrage.md` et faire trancher avant de coder.
 
 ## Source de vérité

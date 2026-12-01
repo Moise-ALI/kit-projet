@@ -26,8 +26,36 @@ export function derniereAction(historique: string): string {
   return lignes.at(-1)?.replace(/^\|\s*|\s*\|$/g, '').replace(/\s*\|\s*/g, ' — ') ?? 'aucune'
 }
 
-export function resumerPilotage(taches: string, historique: string): string {
-  const enCours = section(taches, 'En cours')
+// Les tâches en cours, une par élément de liste de premier niveau (ses étapes sont indentées dessous).
+export function tachesEnCours(enCours: string[]): string[][] {
+  const taches: string[][] = []
+  for (const ligne of enCours) {
+    if (/^- /.test(ligne)) taches.push([ligne])
+    else if (taches.length > 0) taches.at(-1)!.push(ligne)
+  }
+  return taches
+}
+
+// La branche déclarée par une tâche (« branche: <nom> »), ou undefined si elle n'en déclare pas.
+export function brancheDeLaTache(ligne: string): string | undefined {
+  return /branche:\s*`?([^\s`—]+)/i.exec(ligne)?.[1]
+}
+
+// Sur un projet mené en parallèle, chaque tâche en cours indique sa branche (« branche: <nom> ») :
+// la reprise ne montre que celle de la branche courante, pour ne pas enchaîner sur le travail d'un autre.
+// Le nom est comparé en entier : sur « export », la tâche de « export-pdf » n'est pas la bonne.
+export function tacheDeLaBranche(enCours: string[], branche?: string): string[] {
+  const taches = tachesEnCours(enCours)
+  if (taches.length === 0 || !branche) return enCours
+  const declarees = taches.filter(t => brancheDeLaTache(t[0]) !== undefined)
+  if (declarees.length === 0) return enCours
+  const tache = declarees.find(t => brancheDeLaTache(t[0]) === branche)
+  if (tache) return tache
+  return [`Aucune tâche en cours pour la branche ${branche} ; tâches déclarées sur d'autres branches :`, ...taches.map(t => t[0])]
+}
+
+export function resumerPilotage(taches: string, historique: string, branche?: string): string {
+  const enCours = tacheDeLaBranche(section(taches, 'En cours'), branche)
   const etapeSuivante = enCours.find(ligne => /^\s*- \[ \]/.test(ligne))
   const bugsOuverts = section(taches, 'Bugs ouverts').filter(ligne => /^- \[ \]/.test(ligne)).length
   const estTropLong = taches.split(/\r?\n/).length > LONGUEUR_MAX_DES_TACHES
@@ -46,10 +74,20 @@ async function lireSiPresent($: any, chemin: string): Promise<string | undefined
   return (await $.fs.exists(chemin)) ? $.fs.read(chemin) : undefined
 }
 
+// Sans git ou hors d'un dépôt, pas de branche : la reprise montre alors toutes les tâches en cours.
+async function brancheCourante($: any): Promise<string | undefined> {
+  try {
+    const fin = await $.process.run(['git', 'branch', '--show-current'], { timeoutMs: 3000 })
+    return fin.exitCode === 0 ? fin.stdout.trim() || undefined : undefined
+  } catch {
+    return undefined
+  }
+}
+
 async function etatDuProjet($: any): Promise<string | undefined> {
   const racine = (await $.session.cwd()).replace(/\\/g, '/').replace(/\/+$/, '')
   const taches = await lireSiPresent($, `${racine}/${TACHES}`)
-  if (taches !== undefined) return resumerPilotage(taches, (await lireSiPresent($, `${racine}/${HISTORIQUE}`)) ?? '')
+  if (taches !== undefined) return resumerPilotage(taches, (await lireSiPresent($, `${racine}/${HISTORIQUE}`)) ?? '', await brancheCourante($))
   const aUnAncienDossier = await $.fs.exists(`${racine}/${ANCIEN_DOSSIER}`)
   return aUnAncienDossier
     ? "# Projet à migrer (plugin kit)\nCe projet a encore l'ancien dossier `claude/`. Proposer `/kit:init-projet` (migration vers `documentation/`) avant de travailler."

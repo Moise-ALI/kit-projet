@@ -7,7 +7,7 @@
 ## État du cadrage
 
 <!-- Coché au fil de l'entretien : permet de le reprendre là où il s'était arrêté. -->
-Profondeur : <rapide / complète> — Type : <…> — Responsable : <prénom, rôle>
+Taille : <petit / moyen / grand> — Profondeur : <rapide / complète> — Type : <…> — Responsable : <prénom, rôle>
 
 - [ ] 1. Vision
 - [ ] 2. Utilisateurs et parcours

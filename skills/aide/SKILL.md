@@ -27,6 +27,8 @@ Regarder l'état réel du dossier ouvert, sans rien modifier, et recommander **u
 | L'utilisateur veut ajouter un skill, un agent, un MCP ou un plugin | `/kit:outiller <l'outil>` (avis avant installation) |
 | Une tâche 🟡 en cours dans `documentation/pilotage/tasks.md` | `/kit:continue` (ou `/kit:validate` si toutes ses étapes sont cochées) |
 | Bug ouvert de priorité haute | `/kit:bug` pour le reprendre |
+| Toutes les fonctionnalités du jalon en cours sont terminées | `/kit:livrer` |
+| La prochaine fonctionnalité touche plusieurs modules ou migre des données | `/kit:concevoir <sujet>` avant `/kit:feature` |
 | Rien en cours, backlog non vide | `/kit:feature <première du jalon en cours>` |
 | Backlog vide ou jalon atteint | `/kit:cadrage` pour faire le point |
 

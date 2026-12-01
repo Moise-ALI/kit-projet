@@ -10,8 +10,10 @@ Les étapes de la méthode ont chacune leur commande :
 | `/kit:start` | Point complet : où en est-on ? (un résumé est donné tout seul à l'ouverture) |
 | `/kit:feature <nom>` | Nouvelle fonctionnalité (fiche + questions, puis plan) |
 | `/kit:continue` | Reprendre l'étape suivante de la tâche en cours |
+| `/kit:concevoir <sujet>` | Concevoir un changement d'envergure avant de le planifier (critiqué par le contradicteur et le testeur) |
 | `/kit:validate` | Contrôle avant de clore (relecteurs indépendants : qualité et sécurité) |
 | `/kit:finish` | Clore la tâche : historique, archive, suite |
+| `/kit:livrer` | Fin de jalon ou mise en production : vérification d'ensemble, relectures, notes de version |
 | `/kit:bug <symptôme>` | Déclarer un bug (diagnostic + plan, pas de code avant validation) |
 | `/kit:fix <quoi>` | Petit correctif direct, tracé dans l'historique |
 | `/kit:retour` | Fin de session : ce qu'on retient pour le projet ou pour le kit |

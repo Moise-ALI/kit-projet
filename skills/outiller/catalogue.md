@@ -73,3 +73,21 @@ Un paquet de skills, d'agents, de hooks ou de serveurs MCP, installé depuis un 
 - **Vaut le coup** : un plugin maintenu qui couvre un besoin réel. Exemple courant : un plugin de « language server » pour le langage du projet (erreurs de type et navigation dans le code sans relancer de compilation), s'il existe pour ce langage.
 - **Pas la peine** : un plugin qui recouvre le kit ou un autre outil déjà en place, un plugin installé « pour voir ».
 - **Règles** : lire ce qu'il contient avant de l'installer, en particulier ses hooks (du code exécuté à chaque action) ; l'installer au niveau du projet (`--scope project`) s'il ne sert qu'à ce projet.
+
+## Rôles d'équipe (sous-agents du kit)
+
+Le kit fournit des relecteurs spécialisés, chacun avec un mandat étroit, un contexte vierge et un modèle adapté. Ils remplacent les regards d'une équipe : on les convoque aux moments où une erreur coûte cher, pas en permanence.
+
+| Rôle | Agent | Convoqué par | Pour quels projets |
+|---|---|---|---|
+| Relecteur qualité | `kit:relecteur` (Sonnet) | `/kit:validate` | Tous |
+| Sécurité | `kit:securite` (Opus) | `/kit:validate` dès que du code change, `/kit:concevoir`, `/kit:livrer` | Tous |
+| Explorateur | `kit:explorateur` (Haiku) | `/kit:init-projet`, grosses lectures | Tous, dès que le code est gros |
+| Contradicteur | `kit:contradicteur` (Opus) | Fin du cadrage, `/kit:concevoir`, décision difficile à défaire | Moyens et grands |
+| Testeur | `kit:testeur` (Sonnet) | `/kit:concevoir`, `/kit:livrer`, fiche importante | Moyens et grands |
+| UX et accessibilité | `kit:ux` (Sonnet) | Fiche qui change des écrans, `/kit:livrer` | Projets avec interface |
+| Exploitation | `kit:exploitation` (Sonnet) | `/kit:livrer`, `/kit:concevoir` si déploiement ou migration | Projets mis en production |
+
+- **Vaut le coup** : selon la taille et le type du projet (colonne de droite). Noter dans `outillage.md` les rôles retenus et à quels moments ils interviennent, si le projet s'écarte de ces moments par défaut.
+- **Pas la peine** : un rôle sans objet (UX pour un script, exploitation pour un outil qui ne se déploie pas), ou convoqué sur chaque petite tâche : chaque lancement coûte un contexte complet.
+- Un rôle propre au métier (conformité réglementaire d'un secteur, règles comptables) se crée comme sous-agent de projet (voir « Sous-agent de projet »).

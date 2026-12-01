@@ -2,6 +2,21 @@
 
 La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changement qui oblige les utilisateurs à agir → X.0.0.
 
+## 2.1.0 — 2026-12-01
+
+Les grands projets : ce que le kit ajoute quand un projet grandit, sans rien changer pour les petits.
+
+- **Taille du projet** au cadrage (petit, moyen, grand). Moyen ou grand : le cahier des charges est soumis au contradicteur avant validation, chaque jalon dit comment il sera testé et livré. Grand : découpage en **modules**, chacun avec sa fiche `documentation/modules/<nom>.md` (responsabilité, interfaces, dépendances, données, responsable).
+- **`/kit:concevoir <sujet>`** : document de conception (`documentation/conception/<sujet>.md`) pour un changement d'envergure, avec au moins deux options, les contrats entre modules, données et migration, sécurité, tests, déploiement et retour arrière ; critiqué par le contradicteur et le testeur (et la sécurité ou l'exploitation si concernées) avant validation. `/kit:feature` le recommande quand c'est justifié.
+- **`/kit:livrer`** : vérification d'ensemble d'un jalon ou d'une mise en production (exigences faites et prouvées, tous les contrôles, relectures sécurité, exploitation, testeur et UX sur le diff depuis la dernière livraison, documentation de déploiement, notes de version dans le `CHANGELOG.md` du projet), avis prêt / pas prêt. Proposé par `/kit:finish` en fin de jalon.
+- **Travail en parallèle** : une tâche par branche, déclarée sur sa branche avec `par:` et `branche:`. La reprise automatique, `/kit:start` et `/kit:continue` suivent la tâche de la branche courante (nom comparé en entier) ; `/kit:start` reconstitue la vue d'équipe en lisant les autres branches. La déclaration d'une tâche est poussée aussitôt pour être visible ; `/kit:start` récupère l'état du serveur et n'offre jamais une tâche déjà prise ailleurs. Les décisions et exigences créées sur une branche prennent un numéro provisoire étiqueté (`D-?<branche>-<n>`), rendu définitif après la fusion sur la branche principale. `/kit:finish` gagne une étape d'intégration (`skills/finish/integrer.md`) : mise à jour depuis la branche principale, résolution des fichiers de pilotage, tests, demande de fusion. Quatre tests ajoutés.
+- **Grand projet** : conception d'ensemble (`/kit:concevoir architecture-initiale`) proposée à la sortie du cadrage pour fixer les contrats entre modules avant le travail en parallèle ; la fiche du module est la seule source de ses contrats en vigueur.
+- `/kit:livrer` livre depuis la branche principale, vérifie que tout le jalon est intégré, découpe la relecture par module sur un gros diff, et confie les recettes sur le produit qui tourne à une personne ou à un outil désigné.
+- Messages de commit dans la langue choisie par l'utilisateur (n'était plus figé en français que dans `/kit:finish`, `/kit:fix` et le modèle `rules.md`).
+- Ce lot a été relu par le contradicteur avant publication : ses quatre objections bloquantes (vue d'équipe introuvable, conflits et numéros en double, livraison bloquée par le parallèle, correspondance de branche par sous-chaîne) et les quatre points soulevés à la contre-vérification (déclaration non poussée, numéros provisoires indiscernables, conceptions concurrentes, tâche prise deux fois) sont corrigés ci-dessus.
+- **Rôles d'équipe** : nouveaux sous-agents `kit:contradicteur` (Opus), `kit:testeur`, `kit:ux` et `kit:exploitation` (Sonnet), chacun avec un mandat étroit et un contexte vierge, convoqués aux moments où une erreur coûte cher ; `/kit:outiller` les retient selon la taille et le type du projet.
+- Guide : nouvelle page `grands-projets.md`.
+
 ## 2.0.0 — 2026-12-01
 
 Le kit devient partageable : neutre, documenté pour quelqu'un qui le découvre, installable sous Windows, macOS et Linux.

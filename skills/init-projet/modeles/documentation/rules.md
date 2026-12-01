@@ -13,7 +13,8 @@
 - Cocher les étapes dans `documentation/pilotage/tasks.md` au fur et à mesure, pas à la fin.
 - Noter toute décision d'architecture non triviale dans `documentation/architecture.md` (Décisions).
 - Mettre à jour `documentation/context.md` si un comportement global change.
-- Message de commit qui dit **quoi et pourquoi**, en français (pas « fix », « hotfix »).
+- Message de commit qui dit **quoi et pourquoi**, dans la langue choisie pour le projet : <langue> (pas « fix », « hotfix »).
+- <Travail en parallèle, s'il y a lieu : branche principale, mise à jour des branches par rebase ou par fusion, demande de fusion relue ou non>
 - <Obligations propres au projet>
 
 ## Lisibilité — le projet doit rester maintenable sans IA

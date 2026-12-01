@@ -14,6 +14,8 @@ documentation/
   rules.md                 interdits, obligations, source de vérité, périmètre
   questions.md             questions en attente de réponse des responsables
   outillage.md             skills, agents, MCP, plugins du projet et pourquoi (facultatif)
+  modules/                 une fiche par module (grands projets)
+  conception/              documents de conception des changements d'envergure
   garde-fous.json          règles inviolables (facultatif, modifié à la main)
   capteurs.json            contrôles automatiques (facultatif, modifié à la main)
   features/                une fiche par fonctionnalité

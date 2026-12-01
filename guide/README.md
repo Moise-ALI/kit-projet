@@ -10,6 +10,7 @@ Ce guide explique ce que le kit apporte et comment s'en servir au quotidien. Il 
 | [Le dossier documentation/](documentation.md) | À quoi sert chaque fichier, qui l'écrit, quand le mettre à jour |
 | [Les contrôles automatiques](controles.md) | Autonomie de l'IA, garde-fous, capteurs, relecteurs, reprise de session |
 | [Outiller un projet](outillage.md) | Skills, sous-agents, MCP, plugins : quoi ajouter, et si ça vaut le coup |
+| [Les grands projets](grands-projets.md) | Modules, conception, travail en parallèle, livraison, équipe d'agents |
 | [Avec une autre IA](autres-ia.md) | Suivre la méthode avec Codex, Cursor, Copilot… ou sans IA |
 | [Questions fréquentes](faq.md) | Personnaliser, proposer une amélioration, coûts, dépannage |
 
