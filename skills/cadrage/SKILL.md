@@ -57,7 +57,7 @@ Dernière phase de `entretien.md`. Chaque jalon se termine par quelque chose qu'
 1. Relire `cadrage.md` en entier : aucune section vide sans raison, aucun `<…>`, chaque exigence rattachée à un jalon ou explicitement exclue.
 2. Ranger le backlog de `documentation/pilotage/tasks.md` par jalon : une ligne par fonctionnalité, avec son jalon et les exigences qu'elle couvre. Les fiches se créent une à une avec `/kit:feature` au moment de les traiter : pas de fiches en masse.
 3. Résumer : ce qui est décidé, les questions en attente (et à qui les poser), les décisions « à confirmer ».
-4. Proposer la suite, dans l'ordre : `/kit:autonomie` si le projet n'a pas encore réglé ce que l'IA peut faire ; puis la première fonctionnalité du jalon 1 avec `/kit:feature`.
+4. Proposer la suite, dans l'ordre : `/kit:autonomie` si le projet n'a pas encore réglé ce que l'IA peut faire ; `/kit:outiller` pour choisir l'outillage utile au projet ; puis la première fonctionnalité du jalon 1 avec `/kit:feature`.
 
 ## Réviser le cadrage
 
@@ -66,3 +66,4 @@ Dernière phase de `entretien.md`. Chaque jalon se termine par quelque chose qu'
 2. Une demande hors de « Première version → Contient » ne s'ajoute pas en silence : montrer ce qu'elle déplace ou retarde, et faire trancher. Une exclusion levée se retire de « Ne contient pas ».
 3. Une nouvelle exigence prend le numéro suivant ; une exigence abandonnée est barrée avec sa raison, jamais renumérotée (les fiches y renvoient).
 4. Mettre à jour les états des jalons et le backlog ; noter dans `architecture.md` (Décisions) toute décision qui engage la suite.
+5. En fin de jalon, proposer `/kit:outiller` pour revoir l'outillage (retirer ce qui n'a pas servi, reconsidérer les « plus tard »).

@@ -16,6 +16,7 @@ Les étapes de la méthode ont chacune leur commande :
 | `/kit:fix <quoi>` | Petit correctif direct, tracé dans l'historique |
 | `/kit:retour` | Fin de session : ce qu'on retient pour le projet ou pour le kit |
 | `/kit:autonomie` | Régler ce que l'IA peut faire : dossiers, commandes, git |
+| `/kit:outiller [outil]` | Choisir l'outillage du projet (skills, agents, MCP, plugins), avec un avis pour chacun |
 | `/kit:aide` | Comment marche le kit, quoi faire maintenant |
 
 Brouillon d'idée : déposer un `.md` libre dans `documentation/pilotage/inbox/`, puis `/kit:feature <nom>`.

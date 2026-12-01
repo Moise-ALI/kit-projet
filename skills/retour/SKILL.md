@@ -14,6 +14,7 @@ Relire la session et lister, en une ligne chacun, ce qui a été appris : erreur
 | Vrai pour ce projet seulement | `documentation/rules.md`, `context.md` ou `architecture.md` du projet |
 | Fait durable sur l'utilisateur ou son environnement | Mémoire |
 | Préférence personnelle valable dans tous les projets | `~/.claude/CLAUDE.md` |
+| Procédure qui revient dans ce projet | Procédure dans `architecture.md`, ou skill du projet si elle sert souvent : évaluer avec `/kit:outiller` |
 | Procédure réutilisable dans plusieurs projets | Amélioration du kit (section 3) |
 | Règle qu'aucune session ne doit enfreindre (fichier à ne jamais modifier, commande à ne jamais lancer) | Garde-fou : donner à l'utilisateur les lignes à ajouter **à la main** dans `documentation/garde-fous.json` (le fichier est protégé contre l'écriture par une IA) |
 | Erreur qu'une commande aurait détectée toute seule (syntaxe, analyse, dépendance vulnérable) | Capteur : lignes à ajouter **à la main** dans `documentation/capteurs.json` |

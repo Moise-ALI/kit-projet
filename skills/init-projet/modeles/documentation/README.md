@@ -15,6 +15,7 @@ Ce dossier est versionné avec le code. Il sert à deux lecteurs : une personne 
 | `capteurs.json` | Les contrôles automatiques : commandes lancées après une modification et avant un commit (modifié à la main uniquement) |
 | `features/` | Une fiche par fonctionnalité : besoin, comportement attendu, critères d'acceptation et leurs preuves, décisions |
 | `questions.md` | Questions métier en attente de réponse |
+| `outillage.md` | Les outils mis en place pour travailler avec une IA (skills, agents, MCP, plugins) et pourquoi |
 
 ## Suivre le travail
 

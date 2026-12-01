@@ -30,6 +30,7 @@ documentation/dev.md                   ← installation, variables (noms seuleme
 documentation/rules.md                 ← interdictions, obligations, source de vérité, périmètre
 documentation/garde-fous.json          ← règles inviolables, imposées par le plugin (seulement s'il y en a)
 documentation/capteurs.json            ← contrôles automatiques : après modification, avant commit (seulement s'il y en a)
+documentation/outillage.md             ← skills, agents, MCP, plugins du projet et pourquoi (créé par /kit:outiller)
 documentation/questions.md             ← questions pour les responsables fonctionnels
 documentation/features/_template.md    ← modèle de fiche
 documentation/pilotage/tasks.md        ← en cours, bugs ouverts, backlog (COURT)
@@ -73,6 +74,6 @@ Les modèles sont neutres ; pour un serveur, les remplir ainsi :
 ## 4. Terminer
 
 - Vérifier qu'aucun fichier ne contient encore de texte entre `<…>` laissé par un modèle, sauf la section « Autonomie de l'IA » de `rules.md`, que remplit `/kit:autonomie`.
-- **Cadrage** : ne pas remplir `cadrage.md` par déduction. Pour un projet nouveau, enchaîner sur `/kit:cadrage` (il propose `/kit:autonomie` à la fin) ; pour un projet existant, proposer `/kit:autonomie` d'abord, puis le cadrage. Sans cadrage, ne pas copier le fichier.
+- **Cadrage** : ne pas remplir `cadrage.md` par déduction. Pour un projet nouveau, enchaîner sur `/kit:cadrage` (il propose `/kit:autonomie` à la fin) ; pour un projet existant, proposer `/kit:autonomie` d'abord, puis le cadrage, puis `/kit:outiller`. Sans cadrage, ne pas copier le fichier.
 - Résumer ce qui a été créé, les questions en suspens, et rappeler le cycle : `/kit:cadrage` (une fois, puis à chaque fin de jalon), puis `/kit:start` → `/kit:feature` → `/kit:continue` → `/kit:validate` → `/kit:finish` (et `/kit:bug`, `/kit:fix`), et `/kit:aide` en cas de doute.
 - Proposer un commit « Documentation et pilotage du projet » contenant uniquement ces fichiers.

@@ -67,6 +67,10 @@ Au démarrage, l'entretien qui produit le cahier des charges (voir [Premier proj
 
 Où elle peut écrire, quelles commandes elle lance seule, ce qu'elle peut faire avec git, pour le poste, pour l'équipe d'un projet ou pour vous seul. Voir [Les contrôles automatiques](controles.md#autonomie-de-lia).
 
+### `/kit:outiller` — choisir l'outillage
+
+Après le cadrage, en fin de jalon, ou quand vous envisagez un skill, un agent, un serveur MCP ou un plugin : un avis argumenté pour chaque outil, puis la mise en place de ceux que vous retenez. Voir [Outiller un projet](outillage.md).
+
 ### `/kit:retour` — ce qu'on retient
 
 En fin de session productive : l'IA liste ce qui a été appris (erreur, procédure répétée, préférence, piège) et propose de ranger chaque point au bon endroit : règle du projet, vos préférences personnelles, garde-fou, capteur, ou proposition d'amélioration du kit.

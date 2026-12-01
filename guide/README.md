@@ -8,7 +8,8 @@ Ce guide explique ce que le kit apporte et comment s'en servir au quotidien. Il 
 | [Premier projet](premier-projet.md) | Démarrer un projet nouveau ou équiper un projet existant, pas à pas |
 | [Le cycle de travail](cycle.md) | Les commandes du quotidien : reprendre, planifier, avancer, faire relire, clore |
 | [Le dossier documentation/](documentation.md) | À quoi sert chaque fichier, qui l'écrit, quand le mettre à jour |
-| [Les contrôles automatiques](controles.md) | Garde-fous, capteurs, relecteurs, reprise de session |
+| [Les contrôles automatiques](controles.md) | Autonomie de l'IA, garde-fous, capteurs, relecteurs, reprise de session |
+| [Outiller un projet](outillage.md) | Skills, sous-agents, MCP, plugins : quoi ajouter, et si ça vaut le coup |
 | [Avec une autre IA](autres-ia.md) | Suivre la méthode avec Codex, Cursor, Copilot… ou sans IA |
 | [Questions fréquentes](faq.md) | Personnaliser, proposer une amélioration, coûts, dépannage |
 

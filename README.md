@@ -51,6 +51,7 @@ Dans le dossier d'un projet, nouveau ou existant : `/kit:init-projet`. Perdu ? `
 | `/kit:retour` | Ce qu'on retient : projet, préférences personnelles, ou proposition pour le kit |
 | `/kit:aide [question]` | Comment marche le kit, et quoi faire maintenant |
 | `/kit:autonomie [niveau]` | Régler ce que l'IA peut faire : dossiers, commandes, git |
+| `/kit:outiller [outil]` | Choisir l'outillage du projet (skills, agents, MCP, plugins), avec un avis « ça vaut le coup ? » |
 | `/kit:installer` | Préférences personnelles et réglages de la machine |
 
 ## Organisation du dépôt

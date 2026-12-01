@@ -47,3 +47,4 @@ Lire, dans cet ordre : `documentation/rules.md` → `documentation/pilotage/task
 | Décisions d'architecture | `documentation/architecture.md` (section Décisions) |
 | Fonctionnalités | `documentation/features/` |
 | Questions métier en attente | `documentation/questions.md` |
+| Outillage (skills, agents, MCP du projet) | `documentation/outillage.md` |

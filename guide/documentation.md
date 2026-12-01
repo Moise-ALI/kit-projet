@@ -13,6 +13,7 @@ documentation/
   dev.md                   installer, lancer, tester (variables : les noms, jamais les valeurs)
   rules.md                 interdits, obligations, source de vérité, périmètre
   questions.md             questions en attente de réponse des responsables
+  outillage.md             skills, agents, MCP, plugins du projet et pourquoi (facultatif)
   garde-fous.json          règles inviolables (facultatif, modifié à la main)
   capteurs.json            contrôles automatiques (facultatif, modifié à la main)
   features/                une fiche par fonctionnalité
@@ -41,6 +42,7 @@ Ces fichiers sont à la fois **la documentation** du projet pour l'équipe, **la
 | `architecture.md` | `/kit:init-projet`, `/kit:cadrage`, `/kit:finish` | À chaque décision qui engage la suite : quoi, pourquoi, ce qui a été écarté |
 | `rules.md` | `/kit:init-projet`, `/kit:retour` | Quand une règle se dégage (souvent après une erreur) |
 | `questions.md` | `/kit:cadrage`, `/kit:feature` | Quand une question relève du métier ; on la retire une fois tranchée |
+| `outillage.md` | `/kit:outiller` | À chaque ajout ou retrait d'outil ; relu en fin de jalon |
 | `features/<nom>.md` | `/kit:feature`, `/kit:continue`, `/kit:finish` | Pendant toute la vie de la fonctionnalité |
 | `pilotage/tasks.md` | Toutes les commandes du cycle | En continu, étape par étape |
 | `pilotage/history.md` | `/kit:finish`, `/kit:fix` | Une ligne par tâche ou correctif, jamais plus |

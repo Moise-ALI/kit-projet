@@ -8,6 +8,9 @@ Modifier `~/.claude/CLAUDE.md`, ou relancer `/kit:installer`. Ce fichier est à 
 **Je veux ajouter ma propre commande.**
 Créer un skill personnel : `~/.claude/skills/<nom>/SKILL.md`. Il est disponible dans tous vos projets et n'est pas touché par les mises à jour du kit. `/kit:retour` peut le rédiger pour vous à partir d'une procédure que vous répétez.
 
+**Je veux une commande, un agent ou un serveur MCP pour un seul projet.**
+`/kit:outiller <ce que vous envisagez>` : il dit d'abord si ça vaut le coup, puis le crée dans le projet (`.claude/skills/`, `.claude/agents/`, `.mcp.json`), versionné pour toute l'équipe, et le note dans `documentation/outillage.md`.
+
 **Je veux une règle propre à un projet.**
 Elle va dans `documentation/rules.md` du projet, partagée avec l'équipe. Si elle doit être impossible à enfreindre, en faire un garde-fou (voir [Les contrôles automatiques](controles.md)).
 
