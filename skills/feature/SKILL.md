@@ -12,7 +12,7 @@ Arguments : $ARGUMENTS
    - Identifier les fichiers impactés et les **dépendances** (une autre fiche à faire avant ?).
    - Vérifier qu'aucune logique existante ne fait déjà le travail.
    - Écrire les points flous dans « Questions ouvertes » plutôt que de supposer. Une question qui relève du métier va aussi dans `documentation/questions.md`.
-   - Rattacher la fiche à un **jalon** de `documentation/cadrage.md` s'il existe. Si la fonctionnalité n'entre dans aucun jalon ou figure dans les exclusions, le dire et proposer `/kit:cadrage` pour trancher avant d'aller plus loin.
+   - Rattacher la fiche à un **jalon** et aux **exigences** (`EF-`, `EQ-`, `RM-`) de `documentation/cadrage.md` s'il existe ; les règles métier et exigences de qualité concernées deviennent des critères d'acceptation. Si la fonctionnalité n'entre dans aucun jalon ou figure dans les exclusions, le dire et proposer `/kit:cadrage` pour trancher avant d'aller plus loin.
    - Écrire les **critères d'acceptation** : un par comportement attendu et par cas limite, chacun observable et chacun avec sa preuve (test automatique à écrire, ou recette manuelle aux étapes précises). Préférer le test automatique dès que le projet a des tests.
 3. **Backlog** : ajouter dans `documentation/pilotage/tasks.md` :
    `- [ ] <Nom lisible> — jalon: <n°> — priorité: normale — dépend de: <…> — voir documentation/features/<nom>.md`

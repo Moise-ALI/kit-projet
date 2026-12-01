@@ -59,9 +59,13 @@ Inscrit le bug, le **reproduit** avant toute correction, explique sa cause racin
 
 Pour une correction de quelques lignes dont la cause est évidente : corriger, vérifier, tracer une ligne dans l'historique, proposer un commit. Si la cause n'est pas claire ou que plus de trois fichiers sont touchés, il bascule sur `/kit:bug`.
 
-### `/kit:cadrage` — réviser le cadrage
+### `/kit:cadrage` — cadrer, reprendre, réviser
 
-En fin de jalon, ou quand une demande sort du périmètre : ce qui a changé, ce qu'une nouvelle demande déplace ou retarde. Rien n'est ajouté en silence.
+Au démarrage, l'entretien qui produit le cahier des charges (voir [Premier projet](premier-projet.md#le-cadrage)). Interrompu, il reprend à la phase où il s'était arrêté. En fin de jalon, ou quand une demande sort du périmètre : ce qui a changé, ce qu'une nouvelle demande déplace ou retarde. Rien n'est ajouté en silence, et une exigence abandonnée garde son numéro, barrée, avec sa raison.
+
+### `/kit:autonomie` — régler la liberté de l'IA
+
+Où elle peut écrire, quelles commandes elle lance seule, ce qu'elle peut faire avec git, pour le poste, pour l'équipe d'un projet ou pour vous seul. Voir [Les contrôles automatiques](controles.md#autonomie-de-lia).
 
 ### `/kit:retour` — ce qu'on retient
 

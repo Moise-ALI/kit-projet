@@ -21,6 +21,8 @@
 
 ## Décisions
 
-| Date | Décision | Raison |
-|---|---|---|
-| AAAA-MM-JJ | | |
+> Une ligne par décision qui engage la suite, numérotée et jamais renumérotée. Une décision qui change passe en « Remplacée par D-0nn » ; la nouvelle dit pourquoi.
+
+| N° | Date | Décision | Raison | Écarté | Statut |
+|---|---|---|---|---|---|
+| D-001 | AAAA-MM-JJ | | | | Validée / À confirmer / Remplacée par D-0nn |

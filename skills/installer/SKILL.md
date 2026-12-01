@@ -20,5 +20,6 @@ Le modèle `global/CLAUDE.md` est neutre : chaque personne le remplit avec ses p
    - outils présents : `git` (indispensable), `gh` et le compte connecté, `python`/`uv`, `node`… ;
    - pièges déjà connus (mémoire, ancien `CLAUDE.md`). Pas de supposition : une case inconnue reste vide.
 6. Aucun `<…>` ne doit rester dans le fichier final.
-7. Terminer par : où lire le mode d'emploi (`README.md` du clone), comment démarrer un projet (`/kit:init-projet` dans son dossier), et la mise à jour du kit :
+7. **Limites du poste** : demander si l'organisation ou la personne impose des limites à l'IA sur toute la machine (rester dans le dossier du projet, pas de push, pas d'installation). Si oui, ou en cas de doute, lancer `/kit:autonomie poste`.
+8. Terminer par : où lire le mode d'emploi (`README.md` du clone), comment démarrer un projet (`/kit:init-projet` dans son dossier), et la mise à jour du kit :
    `git -C <clone> pull`, `claude plugin marketplace update kit-projet`, `claude plugin update kit@kit-projet`, puis `/reload-plugins`.

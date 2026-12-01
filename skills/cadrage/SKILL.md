@@ -1,30 +1,68 @@
 ---
 name: cadrage
-description: Cadrer un projet avant ses fonctionnalités — pourquoi, pour qui, critères de réussite, contenu et exclusions de la première version, contraintes, jalons, risques — dans documentation/cadrage.md, puis ranger le backlog par jalon. À utiliser au démarrage d'un projet, quand l'utilisateur veut une feuille de route ou des jalons, quand le périmètre dérive, ou pour réviser le cadrage à la fin d'un jalon.
+description: Cadrer un projet par un entretien guidé — vision, utilisateurs et parcours, périmètre de la première version, données, règles métier, exigences de qualité, choix techniques et d'architecture, risques, jalons — pour produire le cahier des charges dans documentation/cadrage.md, les décisions dans architecture.md et ranger le backlog par jalon. S'adapte au profil (technique ou non) et reprend là où il s'était arrêté. À utiliser au démarrage d'un projet, même quand l'idée est floue, quand l'utilisateur veut une feuille de route, quand le périmètre dérive, ou pour réviser le cadrage à la fin d'un jalon.
 argument-hint: [ce qui change, pour une révision]
 ---
 
 Demande : $ARGUMENTS
 
-Le cadrage appartient à l'utilisateur et aux responsables du projet. Ton rôle : poser les bonnes questions, reformuler net, signaler les trous et les contradictions. **Ne rien inventer** pour remplir une section : une case vide et une question valent mieux qu'une supposition.
+Le cadrage appartient à l'utilisateur et aux responsables du projet. Ton rôle : faire émerger le projet par les questions, reformuler net, proposer quand l'utilisateur hésite, signaler les trous et les contradictions. **Ne rien inventer** : une case vide et une question valent mieux qu'une supposition.
 
-## Premier cadrage
+Fichiers d'appui, dans ce dossier, à lire au moment où ils servent :
+- `entretien.md` : les phases, leurs questions et ce que chacune produit ;
+- `types/<type>.md` : les questions propres à un type de projet ;
+- `choix-techniques.md` : comment conduire un choix technique et l'écrire en décision.
 
-1. **Lire ce qui existe** : `documentation/context.md`, `questions.md`, les fiches de `features/`, les brouillons de `pilotage/inbox/`, et le code s'il y en a. Noter ce qu'on peut déjà en déduire.
-2. **Questionner**, par petits groupes (3-4 questions à la fois), en proposant une réponse quand l'existant en suggère une :
-   - le problème à résoudre et pour qui ; ce qui se passe aujourd'hui sans le projet ;
-   - à quoi on verra que c'est réussi (résultats observables) ;
-   - ce que la première version doit absolument contenir, et **ce qu'elle ne contiendra pas** ;
-   - les contraintes : délai, technologies imposées, hébergement, données sensibles, règles de l'organisation ;
-   - ce qui inquiète ou reste inconnu.
-3. **Découper en jalons** : chaque jalon se termine par quelque chose qu'on peut montrer ou utiliser. Le premier est le plus petit parcours complet de bout en bout, même pauvre ; les suivants l'enrichissent. Placer tôt ce qui lève un risque ou une inconnue. Signaler un jalon trop gros (plus de 5-6 fonctionnalités) et proposer de le couper.
-4. **Écrire `documentation/cadrage.md`** depuis le modèle du kit (`skills/init-projet/modeles/documentation/cadrage.md` dans le plugin, s'il n'est pas déjà dans le projet). Le montrer et attendre la validation.
-5. **Ranger le backlog** de `documentation/pilotage/tasks.md` par jalon : une ligne par fonctionnalité, avec son jalon. Les fiches se créent une à une avec `/kit:feature`, au moment de les traiter : pas de fiches en masse à l'avance.
-6. Proposer de commencer par la première fonctionnalité du jalon 1.
+## 0. Reprendre ou commencer
+
+Si `documentation/cadrage.md` existe et que sa section « État du cadrage » a des phases non cochées : le dire, résumer en trois lignes ce qui est acquis, et reprendre à la première phase non faite. S'il est complet : passer à « Réviser le cadrage ».
+
+Sinon, lire ce qui existe (`context.md`, `questions.md`, `features/`, `pilotage/inbox/`, le code s'il y en a) et noter ce qu'on peut déjà en déduire : autant de questions en moins.
+
+## 1. Régler l'entretien
+
+En une seule série de questions (outil de questions à choix si disponible) :
+- **Le type de projet**, plusieurs réponses possibles : application web (`types/application-web.md`), API ou service (`api-service.md`), application mobile (`application-mobile.md`), script ou automatisation (`automatisation.md`), site de contenu (`site-contenu.md`), données ou IA (`donnees-ia.md`), serveur ou infrastructure (`serveur-infra.md`). Pour un autre type, s'inspirer du plus proche.
+- **La profondeur** : **rapide** (les questions essentielles, pour un petit projet ou un prototype) ou **complète** (tout l'entretien, pour un projet qui va durer ou qui implique d'autres personnes). Recommander selon ce qui a été décrit.
+- **Le profil de la personne qui répond**, s'il n'est pas déjà dans `~/.claude/CLAUDE.md` : développeur expérimenté, développeur débutant, pas développeur.
+
+Le profil règle la manière, pas le fond :
+- **pas développeur** : questions en langage courant, par l'usage (« que fait la personne en premier en ouvrant l'application ? ») ; les choix techniques sont présentés comme des recommandations expliquées simplement, avec leur conséquence concrète (coût, délai, ce qui devient difficile ensuite), et l'utilisateur peut dire « choisis pour moi » ;
+- **développeur débutant** : vocabulaire technique expliqué au passage, recommandations argumentées, alternatives citées ;
+- **développeur expérimenté** : aller droit aux contraintes et aux arbitrages, ne pas expliquer l'évident, demander ses préférences avant de recommander.
+
+## 2. Conduire l'entretien
+
+Suivre les phases de `entretien.md` dans l'ordre, en y ajoutant les questions de `types/<type>.md` à la phase indiquée. En mode rapide, ne poser que les questions marquées ★.
+
+Pour chaque phase :
+1. **Annoncer** la phase en une ligne (où on en est, combien il en reste).
+2. **Questionner par petits groupes** (3 à 4 questions) :
+   - choix fermé (oui/non, une option parmi quelques-unes) → outil de questions à choix, avec la recommandation en premier ;
+   - question ouverte → en texte, numérotée ;
+   - toujours **proposer une réponse** quand l'existant ou ce qui a déjà été dit en suggère une : l'utilisateur corrige plus vite qu'il ne rédige.
+3. **Accepter « je ne sais pas »** : la question part dans `documentation/questions.md` (avec qui pourrait y répondre), et l'entretien continue. Une décision technique qu'on ne sait pas prendre se recommande (voir `choix-techniques.md`) et se marque « à confirmer ».
+4. **Relancer quand c'est vague** : « rapide », « simple », « sécurisé », « beaucoup d'utilisateurs » se transforment en chiffres ou en exemples concrets.
+5. **Signaler les contradictions** dès qu'elles apparaissent (une exclusion contredit un parcours, un délai contredit un périmètre).
+6. **Écrire la phase** dans les fichiers qu'elle alimente (voir `entretien.md`), la montrer en résumé, et cocher la phase dans « État du cadrage ». L'avancement est ainsi sauvegardé : on peut s'arrêter à tout moment.
+
+Sauter une phase qui ne s'applique pas (un script sans interface n'a pas de parcours d'écran) en le disant, et la cocher « sans objet ».
+
+## 3. Découper en jalons
+
+Dernière phase de `entretien.md`. Chaque jalon se termine par quelque chose qu'on peut montrer ou utiliser. Le premier est le plus petit parcours complet de bout en bout, même pauvre ; les suivants l'enrichissent. Placer tôt ce qui lève un risque ou une inconnue. Un jalon de plus de 5-6 fonctionnalités se coupe.
+
+## 4. Conclure
+
+1. Relire `cadrage.md` en entier : aucune section vide sans raison, aucun `<…>`, chaque exigence rattachée à un jalon ou explicitement exclue.
+2. Ranger le backlog de `documentation/pilotage/tasks.md` par jalon : une ligne par fonctionnalité, avec son jalon et les exigences qu'elle couvre. Les fiches se créent une à une avec `/kit:feature` au moment de les traiter : pas de fiches en masse.
+3. Résumer : ce qui est décidé, les questions en attente (et à qui les poser), les décisions « à confirmer ».
+4. Proposer la suite, dans l'ordre : `/kit:autonomie` si le projet n'a pas encore réglé ce que l'IA peut faire ; puis la première fonctionnalité du jalon 1 avec `/kit:feature`.
 
 ## Réviser le cadrage
 
 À la fin d'un jalon, ou quand une demande sort du périmètre :
-1. Relire `cadrage.md` et dire ce qui a changé depuis (jalon atteint ou non, nouveau besoin, risque levé ou apparu).
+1. Relire `cadrage.md` et dire ce qui a changé depuis (jalon atteint ou non, nouveau besoin, risque levé ou apparu, questions répondues).
 2. Une demande hors de « Première version → Contient » ne s'ajoute pas en silence : montrer ce qu'elle déplace ou retarde, et faire trancher. Une exclusion levée se retire de « Ne contient pas ».
-3. Mettre à jour les états des jalons et le backlog ; noter la décision dans `architecture.md` (Décisions) si elle engage la suite.
+3. Une nouvelle exigence prend le numéro suivant ; une exigence abandonnée est barrée avec sa raison, jamais renumérotée (les fiches y renvoient).
+4. Mettre à jour les états des jalons et le backlog ; noter dans `architecture.md` (Décisions) toute décision qui engage la suite.

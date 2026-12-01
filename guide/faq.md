@@ -14,6 +14,12 @@ Elle va dans `documentation/rules.md` du projet, partagée avec l'équipe. Si el
 **Pourquoi ne pas modifier directement les fichiers du kit cloné ?**
 La mise à jour suivante (`git pull`) entrerait en conflit avec vos modifications. Tout ce qui est personnel vit dans `~/.claude/`, tout ce qui est propre à un projet vit dans son `documentation/`.
 
+**Mon organisation limite ce qu'une IA peut faire sur mon poste.**
+Lancer `/kit:autonomie poste` : les limites (rester dans le dossier du projet, pas de push, pas d'installation…) s'appliquent alors à tous vos projets, et aucun projet ne peut les lever. Voir [Les contrôles automatiques](controles.md#autonomie-de-lia).
+
+**Je veux donner plus de liberté à l'IA sur un projet.**
+`/kit:autonomie moi` sur ce projet. Ce qui est interdit au niveau du poste ou de l'équipe reste interdit.
+
 ## Faire évoluer le kit
 
 **J'ai une idée d'amélioration.**

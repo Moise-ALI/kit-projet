@@ -40,7 +40,7 @@ Dans le dossier d'un projet, nouveau ou existant : `/kit:init-projet`. Perdu ? `
 | Commande | Rôle |
 |---|---|
 | `/kit:init-projet` | Installer (ou migrer) le système de pilotage dans un projet |
-| `/kit:cadrage` | Cadrer le projet : pourquoi, pour qui, première version, jalons, risques |
+| `/kit:cadrage` | Entretien guidé qui produit le cahier des charges : exigences, règles, choix techniques, jalons |
 | `/kit:start` | Où en est le projet ? |
 | `/kit:feature <nom>` | Fiche de fonctionnalité, critères d'acceptation, plan — pas de code avant validation |
 | `/kit:continue` | Étape suivante de la tâche en cours |
@@ -50,6 +50,7 @@ Dans le dossier d'un projet, nouveau ou existant : `/kit:init-projet`. Perdu ? `
 | `/kit:fix <quoi>` | Petit correctif tracé |
 | `/kit:retour` | Ce qu'on retient : projet, préférences personnelles, ou proposition pour le kit |
 | `/kit:aide [question]` | Comment marche le kit, et quoi faire maintenant |
+| `/kit:autonomie [niveau]` | Régler ce que l'IA peut faire : dossiers, commandes, git |
 | `/kit:installer` | Préférences personnelles et réglages de la machine |
 
 ## Organisation du dépôt

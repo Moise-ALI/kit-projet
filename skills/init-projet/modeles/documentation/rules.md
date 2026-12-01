@@ -30,6 +30,17 @@ Un développeur qui découvre le projet doit pouvoir s'y retrouver seul, avec `d
 
 <Le fichier ou mécanisme central, et la séquence de commandes obligatoire après modification. C'est le SEUL endroit où cette séquence est écrite.>
 
+## Autonomie de l'IA
+
+<Réglé par `/kit:autonomie` ; avec Claude Code, ces limites sont appliquées par l'outil (`.claude/settings.json`). Toute autre IA les respecte de la même façon.>
+
+- Profil : <encadré / équilibré / autonome>
+- Écriture : <dossier du projet seulement>
+- Fichiers du projet : <modifiés sur accord / librement>
+- Commandes : <sur accord / celles du projet librement : …>
+- Git : <lecture seule / commit sur accord, pas de push / commit et push sur accord> — jamais de réécriture de l'historique partagé
+- Dépendances : <interdit / sur accord>
+
 ## Garde-fous (règles inviolables)
 
 Les règles qu'aucune session ne doit pouvoir enfreindre sont déclarées dans `documentation/garde-fous.json` : fichiers protégés et commandes interdites, chacun avec sa raison. Avec Claude Code, le plugin kit **refuse** l'action avant qu'elle ait lieu ; toute autre IA et toute personne doivent les respecter de la même façon.

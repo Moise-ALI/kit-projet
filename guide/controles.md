@@ -1,6 +1,29 @@
 # Les contrôles automatiques
 
-Le plugin ajoute à Claude Code quatre mécanismes qui fonctionnent sans qu'on y pense. Les deux premiers sont facultatifs : sans leur fichier, rien n'est bloqué ni lancé.
+Le kit règle d'abord ce que l'IA a le droit de faire, puis ajoute quatre mécanismes qui fonctionnent sans qu'on y pense. Les garde-fous et les capteurs sont facultatifs : sans leur fichier, rien n'est bloqué ni lancé.
+
+## Autonomie de l'IA
+
+Tous les développeurs ne peuvent pas laisser la même liberté à une IA sur leur poste. `/kit:autonomie` pose les questions et écrit les permissions de Claude Code, que l'outil applique lui-même :
+
+| | Encadré | Équilibré (recommandé) | Autonome |
+|---|---|---|---|
+| Écrire | Dans le projet seulement | Dans le projet seulement | Dans le projet seulement |
+| Lire hors du projet | Non | Sur accord | Sur accord |
+| Modifier les fichiers du projet | Sur accord | Librement | Librement |
+| Lancer des commandes | Sur accord | Tests et analyses du projet librement, le reste sur accord | Mode automatique |
+| Git | Lecture seule | Commit sur accord, pas de push | Commit et push sur accord |
+| Installer des dépendances | Interdit | Sur accord | Sur accord |
+
+Chaque ligne s'ajuste. Dans tous les cas, les dossiers d'identifiants (clés SSH, identifiants cloud) ne sont jamais lus et l'historique partagé n'est jamais réécrit.
+
+Trois niveaux, qui s'additionnent :
+
+- **le poste** (`~/.claude/settings.json`) : pour tous vos projets, quand votre organisation fixe des limites. `/kit:installer` vous le propose ;
+- **le projet, pour l'équipe** (`.claude/settings.json`, versionné) : la règle vaut pour tous ceux qui y travaillent, et elle est écrite dans `documentation/rules.md` pour les autres IA ;
+- **le projet, pour vous seul** (`.claude/settings.local.json`, non versionné).
+
+Une interdiction posée à un niveau ne peut pas être levée par un autre : un poste encadré reste encadré dans tous les projets. Pour une garantie forte sur les commandes shell elles-mêmes, `/kit:autonomie` peut aussi activer le sandbox de Claude Code, selon ce que votre système permet.
 
 ## Garde-fous : ce qui ne doit jamais arriver
 

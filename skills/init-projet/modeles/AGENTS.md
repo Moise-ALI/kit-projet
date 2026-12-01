@@ -14,7 +14,7 @@ Lire, dans cet ordre : `documentation/rules.md` → `documentation/pilotage/task
 4. **Cocher chaque étape** dans `tasks.md` et dans la fiche dès qu'elle est faite et vérifiée, pas à la fin.
 5. **Vérifier avant de dire « c'est fait »** : lancer, tester, regarder la sortie (commandes dans `documentation/dev.md`). Une fonctionnalité est terminée quand chaque critère d'acceptation de sa fiche a une preuve exécutée.
 6. **À la fin d'une tâche** : une ligne dans `documentation/pilotage/history.md`, les décisions dans `documentation/architecture.md`, un commit qui dit quoi et pourquoi.
-7. **Ne jamais committer ni pousser** sans l'accord de la personne.
+7. **Respecter l'autonomie accordée** (section « Autonomie de l'IA » de `documentation/rules.md`) : où écrire, quelles commandes, quelles actions git. Sans précision : ne jamais committer ni pousser sans l'accord de la personne.
 8. **Garde-fous** : `documentation/garde-fous.json` liste les fichiers protégés et les commandes interdites. Ils ne se contournent pas et ce fichier ne se modifie pas ; si une tâche semble l'exiger, s'arrêter et le dire.
 9. **Contrôles** : `documentation/capteurs.json` liste les commandes de vérification du projet. Sans outil qui les lance automatiquement, les lancer soi-même : après avoir modifié un fichier concerné, et toutes celles de `avant_commit` avant de proposer un commit. Ce fichier ne se modifie pas non plus.
 

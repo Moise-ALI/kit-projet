@@ -7,7 +7,7 @@ AGENTS.md                  point d'entrée de toute IA : quoi lire, dans quel or
 CLAUDE.md                  importe AGENTS.md et liste les commandes du kit (Claude Code seulement)
 documentation/
   README.md                carte du dossier, pour un humain
-  cadrage.md               pourquoi, pour qui, première version, jalons, risques
+  cadrage.md               cahier des charges : exigences, règles métier, jalons, risques, glossaire
   context.md               à quoi sert le projet, technologies, données, rôles, pièges
   architecture.md          organisation, rôle de chaque partie, procédures, DÉCISIONS
   dev.md                   installer, lancer, tester (variables : les noms, jamais les valeurs)
@@ -38,7 +38,7 @@ Ces fichiers sont à la fois **la documentation** du projet pour l'équipe, **la
 |---|---|---|
 | `cadrage.md` | `/kit:cadrage`, avec vous | Au démarrage, puis à chaque fin de jalon ou changement de périmètre |
 | `context.md`, `dev.md` | `/kit:init-projet`, puis au fil de l'eau | Quand une technologie, une commande ou un piège change |
-| `architecture.md` | `/kit:init-projet`, `/kit:finish` | À chaque décision qui engage la suite : quoi, pourquoi, ce qui a été écarté |
+| `architecture.md` | `/kit:init-projet`, `/kit:cadrage`, `/kit:finish` | À chaque décision qui engage la suite : quoi, pourquoi, ce qui a été écarté |
 | `rules.md` | `/kit:init-projet`, `/kit:retour` | Quand une règle se dégage (souvent après une erreur) |
 | `questions.md` | `/kit:cadrage`, `/kit:feature` | Quand une question relève du métier ; on la retire une fois tranchée |
 | `features/<nom>.md` | `/kit:feature`, `/kit:continue`, `/kit:finish` | Pendant toute la vie de la fonctionnalité |

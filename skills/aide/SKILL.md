@@ -20,7 +20,9 @@ Regarder l'état réel du dossier ouvert, sans rien modifier, et recommander **u
 |---|---|
 | Pas de `documentation/` ni d'`AGENTS.md` | `/kit:init-projet` (projet nouveau ou existant) |
 | Ancien dossier `claude/` | `/kit:init-projet`, mode migration |
+| `documentation/cadrage.md` avec des phases non cochées dans « État du cadrage » | `/kit:cadrage` (il reprend où il s'était arrêté) |
 | `documentation/` sans `cadrage.md`, et le projet a encore une feuille de route | `/kit:cadrage` |
+| Section « Autonomie de l'IA » de `documentation/rules.md` absente ou non remplie | `/kit:autonomie` |
 | Une tâche 🟡 en cours dans `documentation/pilotage/tasks.md` | `/kit:continue` (ou `/kit:validate` si toutes ses étapes sont cochées) |
 | Bug ouvert de priorité haute | `/kit:bug` pour le reprendre |
 | Rien en cours, backlog non vide | `/kit:feature <première du jalon en cours>` |

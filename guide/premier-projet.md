@@ -9,19 +9,30 @@
 
 ### Le cadrage
 
-C'est l'étape la plus importante, et celle où l'IA travaille le plus pour vous. Elle pose les questions par petits groupes, propose une réponse quand elle peut en déduire une, et accepte « je ne sais pas » : la question est alors notée dans `documentation/questions.md` au lieu d'être inventée.
+C'est l'étape la plus importante, et celle où l'IA travaille le plus pour vous : un entretien qui transforme une idée, même floue, en cahier des charges.
 
-On y parle, dans l'ordre :
+**Au départ**, trois réglages : le type de projet (application web, API, mobile, script, site, données ou IA, serveur), la profondeur (**rapide** pour un petit projet ou un prototype, **complète** pour un projet qui va durer ou implique d'autres personnes), et votre profil. Le profil change la manière, pas le fond : à une personne non technique, l'IA parle d'usage et recommande les choix techniques en expliquant leurs conséquences concrètes ; à un développeur expérimenté, elle va droit aux arbitrages.
 
-- du **problème** à résoudre, pour qui, et de ce qui se passe aujourd'hui sans le projet ;
-- de ce qui permettra de dire que **c'est réussi** ;
-- de ce que **la première version** doit contenir, et surtout de ce qu'elle ne contiendra pas ;
-- des **contraintes** : délai, technologies imposées, hébergement, données sensibles ;
-- de ce qui **inquiète** ou reste inconnu.
+**Ensuite, dix phases**, dans l'ordre : vision, utilisateurs et parcours, réussite, périmètre de la première version, données, règles métier, exigences de qualité (sécurité, performance, compatibilité…), contraintes, choix techniques, risques et jalons. Le type de projet ajoute ses propres questions (hors connexion pour le mobile, reprise sur erreur pour un script, référencement pour un site…).
 
-Le résultat est `documentation/cadrage.md`, découpé en **jalons** : chacun se termine par quelque chose qu'on peut montrer ou utiliser. Le premier est le plus petit parcours complet, même pauvre. Le backlog des fonctionnalités se range ensuite par jalon.
+**Comment ça se passe :**
 
-Rien n'est écrit sans votre validation. Le cadrage se révise à la fin de chaque jalon, ou quand une demande sort du périmètre.
+- les questions arrivent par petits groupes, à choix quand c'est possible, avec une réponse proposée que vous corrigez ;
+- « je ne sais pas » est une réponse valable : la question est notée dans `documentation/questions.md` avec la personne qui pourrait y répondre, et l'entretien continue ;
+- les réponses vagues (« rapide », « sécurisé ») sont transformées en chiffres ou en exemples ;
+- chaque phase est écrite dès qu'elle est finie : vous pouvez vous arrêter et reprendre plus tard, `/kit:cadrage` repart où il en était.
+
+**Le résultat :**
+
+- `documentation/cadrage.md`, le cahier des charges : exigences fonctionnelles (`EF-01`…), règles métier (`RM-01`…), exigences de qualité (`EQ-01`…), première version et exclusions, jalons, risques, glossaire ;
+- `documentation/architecture.md` : chaque choix technique noté en décision (`D-001`…) avec sa raison et les options écartées ;
+- le backlog rangé par **jalon** : chacun se termine par quelque chose qu'on peut montrer ou utiliser, le premier étant le plus petit parcours complet.
+
+Les numéros relient tout : une fiche de fonctionnalité dit quelles exigences elle couvre, et ses critères d'acceptation reprennent les règles métier concernées. Rien n'est écrit sans votre validation. Le cadrage se révise à la fin de chaque jalon, ou quand une demande sort du périmètre.
+
+### L'autonomie de l'IA
+
+À la fin du cadrage, `/kit:autonomie` règle ce que l'IA a le droit de faire dans ce projet : où elle peut écrire, quelles commandes elle lance seule, ce qu'elle peut faire avec git. Voir [Les contrôles automatiques](controles.md#autonomie-de-lia).
 
 ## Un projet existant
 
