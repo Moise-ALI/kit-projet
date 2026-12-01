@@ -10,7 +10,10 @@ Le kit devient partageable : neutre, documenté pour quelqu'un qui le découvre,
 - **Préférences personnelles neutres** : `global/CLAUDE.md` est un modèle à remplir ; `/kit:installer` pose les questions (prénom, profil, langue, ton, langue des commits) et vérifie la machine quel que soit le système.
 - **Rôles mainteneur / utilisateur** : `/kit:installer` note le rôle de la personne sur son clone. `/kit:retour` ne modifie le kit que pour le mainteneur ; un utilisateur range ses ajustements dans `~/.claude/` (préférences, skills personnels) ou rédige une proposition.
 - **L'atelier IA locale sort du kit** : il devient un dépôt et un plugin personnels, indépendants. Le kit ne parle plus d'IA locale ; une personne qui en veut une le demande à Claude.
-- README réécrit pour une première découverte.
+- **Mode d'emploi** : nouveau dossier `guide/` (installer par système, premier projet, cycle de travail, dossier `documentation/`, contrôles automatiques, usage avec une autre IA, questions fréquentes). Le README devient une porte d'entrée courte.
+- **`/kit:aide`** : répond aux questions sur le kit à partir du guide ; sans question, regarde l'état du projet et recommande la commande à lancer.
+- **Méthode utilisable sans Claude Code** : le modèle `AGENTS.md` décrit la marche à suivre pour chaque demande (point, fonctionnalité, bug, correctif, relecture, clôture, hors cadrage), pour Codex, Cursor, Copilot ou une personne.
+- **`/kit:init-projet` : mode « mise à niveau »** pour un projet déjà équipé : compare ses fichiers aux modèles actuels et propose les écarts, sans toucher au contenu rédigé.
 
 ## 1.0.0 — 2026-11-12
 

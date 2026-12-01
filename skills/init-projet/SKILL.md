@@ -12,6 +12,7 @@ Les modèles sont dans le dossier `modeles/` à côté de ce fichier. Ils sont g
 - **Nouveau** : ni `AGENTS.md` ni `documentation/` → créer tout.
 - **Existant sans système** : du contenu mais pas de `documentation/` → créer tout, en analysant l'existant (étape 3).
 - **Migration** : un ancien dossier `claude/` existe → suivre `migration.md` (dans ce dossier).
+- **Mise à niveau** : le projet est déjà équipé par le kit (`AGENTS.md` et `documentation/pilotage/` présents) → comparer chaque fichier au modèle actuel de `modeles/` : sections et fichiers manquants, `AGENTS.md` et `CLAUDE.md` du projet en retard sur le modèle (garder tout ce qui est propre au projet). Montrer la liste des écarts, appliquer ceux que l'utilisateur accepte, sans toucher au contenu rédigé, puis proposer un commit « Mise à niveau du pilotage (kit <version>) ».
 - **Dossier `documentation/` déjà présent mais sans rapport avec le kit** (documentation utilisateur, par exemple) : ne rien écraser ; proposer d'y ajouter les fichiers du kit à côté de l'existant, et demander.
 
 Annoncer le mode choisi et le plan avant d'écrire quoi que ce soit.
@@ -73,5 +74,5 @@ Les modèles sont neutres ; pour un serveur, les remplir ainsi :
 
 - Vérifier qu'aucun fichier ne contient encore de texte entre `<…>` laissé par un modèle.
 - **Cadrage** : ne pas remplir `cadrage.md` par déduction. Pour un projet nouveau, enchaîner sur `/kit:cadrage` ; pour un projet existant, le proposer. Sans cadrage, ne pas copier le fichier.
-- Résumer ce qui a été créé, les questions en suspens, et rappeler le cycle : `/kit:cadrage` (une fois, puis à chaque fin de jalon), puis `/kit:start` → `/kit:feature` → `/kit:continue` → `/kit:validate` → `/kit:finish` (et `/kit:bug`, `/kit:fix`).
+- Résumer ce qui a été créé, les questions en suspens, et rappeler le cycle : `/kit:cadrage` (une fois, puis à chaque fin de jalon), puis `/kit:start` → `/kit:feature` → `/kit:continue` → `/kit:validate` → `/kit:finish` (et `/kit:bug`, `/kit:fix`), et `/kit:aide` en cas de doute.
 - Proposer un commit « Documentation et pilotage du projet » contenant uniquement ces fichiers.

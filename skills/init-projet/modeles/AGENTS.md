@@ -18,6 +18,16 @@ Lire, dans cet ordre : `documentation/rules.md` → `documentation/pilotage/task
 8. **Garde-fous** : `documentation/garde-fous.json` liste les fichiers protégés et les commandes interdites. Ils ne se contournent pas et ce fichier ne se modifie pas ; si une tâche semble l'exiger, s'arrêter et le dire.
 9. **Contrôles** : `documentation/capteurs.json` liste les commandes de vérification du projet. Sans outil qui les lance automatiquement, les lancer soi-même : après avoir modifié un fichier concerné, et toutes celles de `avant_commit` avant de proposer un commit. Ce fichier ne se modifie pas non plus.
 
+## Selon la demande
+
+- **« Où en est-on ? »** : lire les fichiers ci-dessus et les 5 dernières lignes de `pilotage/history.md`, comparer avec `git log` et `git status`, puis résumer : tâche en cours, prochaine étape, bugs ouverts, alertes (historique en retard sur git, travail non commité).
+- **Nouvelle fonctionnalité** : fiche `features/<nom>.md` depuis `features/_template.md`, rattachée à un jalon, avec ses critères d'acceptation (chacun observable et prouvé par un test ou une recette) ; une ligne au backlog de `tasks.md` ; poser les questions ouvertes, puis proposer un plan en étapes cochables et attendre la validation.
+- **Bug** : l'inscrire dans `tasks.md` (section bugs), le reproduire, expliquer sa cause, proposer un plan qui commence par un test qui échoue ; attendre la validation.
+- **Petit correctif évident** (quelques lignes) : corriger, vérifier, une ligne `Correctif : …` dans `pilotage/history.md`.
+- **Avant de clore** : relire le diff au regard de `rules.md` et `architecture.md`, prouver chaque critère d'acceptation, lancer les contrôles `avant_commit`.
+- **Clore** : retirer la tâche d'« En cours », l'ajouter aux terminées, une ligne dans `history.md`, le détail dans la fiche ou `pilotage/archive/<année>.md` pour garder `tasks.md` court, proposer le commit et la tâche suivante.
+- **Demande hors du cadrage** : montrer ce qu'elle déplace dans `cadrage.md` et faire trancher avant de coder.
+
 ## Source de vérité
 
 <Fichier ou mécanisme central — détail et commandes dans `documentation/rules.md`.>
