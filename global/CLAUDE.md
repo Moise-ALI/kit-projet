@@ -31,7 +31,7 @@
 ## Cette machine
 
 <!-- Rempli par /kit:installer, vérifié sur la machine (une machine différente = des valeurs différentes) -->
-- Dépôt du kit : <chemin du clone de claude-kit> — rôle : <mainteneur (je fais évoluer ce dépôt) / utilisateur (je reçois ses mises à jour)>
+- Dépôt du kit : <chemin du clone de kit-projet> — rôle : <mainteneur (je fais évoluer ce dépôt) / utilisateur (je reçois ses mises à jour)>
 - Système : <Windows / macOS / Linux …>, shells disponibles : <…>
 - Outils notables : <git, gh, python, node…>
 - Pièges connus : <…>

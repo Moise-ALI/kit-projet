@@ -40,5 +40,5 @@ Pour chaque point retenu pour le kit :
 3. Augmenter `version` dans `.claude-plugin/plugin.json` (correctif → x.y.Z, nouveauté → x.Y.0, changement qui oblige les utilisateurs à agir → X.0.0) et ajouter une ligne en haut de `CHANGELOG.md`, écrite pour les utilisateurs du kit.
 4. `claude plugin validate <clone>` et, si les hooks ont changé, `claude plugin test <clone>`.
 5. Montrer le changement, puis commit + `git push` avec l'accord de la personne. Si le push est impossible (pare-feu, proxy) : laisser le commit local et le dire.
-6. Installer la nouvelle version sur cette machine : `claude plugin marketplace update claude-kit` (rafraîchit le catalogue seulement), puis `claude plugin update kit@claude-kit` (installe la version), puis `/reload-plugins` ou redémarrer. Vérifier que la nouvelle version apparaît dans `~/.claude/plugins/cache/claude-kit/kit/`.
+6. Installer la nouvelle version sur cette machine : `claude plugin marketplace update kit-projet` (rafraîchit le catalogue seulement), puis `claude plugin update kit@kit-projet` (installe la version), puis `/reload-plugins` ou redémarrer. Vérifier que la nouvelle version apparaît dans `~/.claude/plugins/cache/kit-projet/kit/`.
 7. Si le mode d'emploi (`README.md`, `guide/`) est concerné, le mettre à jour dans le même commit.

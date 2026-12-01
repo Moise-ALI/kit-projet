@@ -5,7 +5,7 @@ description: Installer ou mettre à jour le kit sur une machine — pose quelque
 
 Le modèle `global/CLAUDE.md` est neutre : chaque personne le remplit avec ses propres préférences. Ne rien supposer ; ce qui ne peut pas être vérifié se demande.
 
-1. **Clone du kit** : `claude plugin marketplace list` indique d'où vient le marketplace `claude-kit` ; c'est normalement le clone local. S'il n'y a pas de clone, renvoyer à l'installation du `README.md` du kit.
+1. **Clone du kit** : `claude plugin marketplace list` indique d'où vient le marketplace `kit-projet` ; c'est normalement le clone local. S'il n'y a pas de clone, renvoyer à l'installation du `README.md` du kit.
 2. **Rôle sur ce clone** :
    - **mainteneur** : la personne peut pousser sur le dépôt d'origine (c'est le sien, ou sa propre copie du kit) ; `/kit:retour` y écrira les améliorations du kit ;
    - **utilisateur** : elle reçoit les mises à jour sans les écrire ; ses ajustements personnels iront dans `~/.claude/`, pas dans le clone (sinon la prochaine mise à jour entre en conflit).
@@ -21,4 +21,4 @@ Le modèle `global/CLAUDE.md` est neutre : chaque personne le remplit avec ses p
    - pièges déjà connus (mémoire, ancien `CLAUDE.md`). Pas de supposition : une case inconnue reste vide.
 6. Aucun `<…>` ne doit rester dans le fichier final.
 7. Terminer par : où lire le mode d'emploi (`README.md` du clone), comment démarrer un projet (`/kit:init-projet` dans son dossier), et la mise à jour du kit :
-   `git -C <clone> pull`, `claude plugin marketplace update claude-kit`, `claude plugin update kit@claude-kit`, puis `/reload-plugins`.
+   `git -C <clone> pull`, `claude plugin marketplace update kit-projet`, `claude plugin update kit@kit-projet`, puis `/reload-plugins`.

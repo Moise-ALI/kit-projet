@@ -1,4 +1,4 @@
-# claude-kit
+# kit-projet
 
 Un kit de gestion de projet pour Claude Code. Il donne à chaque projet :
 
@@ -14,12 +14,12 @@ Il fonctionne sous Windows, macOS et Linux.
 Prérequis : Claude Code, `git`, et l'accès au dépôt privé (demander une invitation au mainteneur). Le plus simple pour l'accès est la CLI GitHub `gh` : `gh auth login` une fois, puis :
 
 ```
-gh repo clone Moise-ALI/claude-kit <dossier>
+gh repo clone Moise-ALI/kit-projet <dossier>
 claude plugin marketplace add <dossier>
-claude plugin install kit@claude-kit --scope user
+claude plugin install kit@kit-projet --scope user
 ```
 
-(Sans `gh` : `git clone https://github.com/Moise-ALI/claude-kit <dossier>`, avec un gestionnaire d'identifiants git.)
+(Sans `gh` : `git clone https://github.com/Moise-ALI/kit-projet <dossier>`, avec un gestionnaire d'identifiants git.)
 
 Puis, dans une session Claude Code : `/kit:installer`. Il pose quelques questions (prénom, profil, langue, ton) et crée vos préférences personnelles dans `~/.claude/CLAUDE.md`. Ce fichier reste sur votre machine.
 
@@ -29,8 +29,8 @@ Le marketplace pointe sur le clone local plutôt que sur l'adresse GitHub : la m
 
 ```
 git -C <dossier> pull
-claude plugin marketplace update claude-kit   # rafraîchit le catalogue
-claude plugin update kit@claude-kit           # installe la nouvelle version
+claude plugin marketplace update kit-projet   # rafraîchit le catalogue
+claude plugin update kit@kit-projet           # installe la nouvelle version
 ```
 
 puis `/reload-plugins` dans la session (ou relancer Claude Code). Les nouveautés sont dans [CHANGELOG.md](CHANGELOG.md).
@@ -76,7 +76,7 @@ Ce fichier fait exécuter des commandes sur la machine : comme `garde-fous.json`
 ## Organisation du dépôt
 
 ```
-.claude-plugin/   plugin.json (version) + marketplace.json (catalogue « claude-kit »)
+.claude-plugin/   plugin.json (version) + marketplace.json (catalogue « kit-projet »)
 skills/           une commande par dossier (SKILL.md)
   init-projet/modeles/   fichiers copiés dans chaque projet (AGENTS.md, CLAUDE.md, documentation/)
 agents/           sous-agents

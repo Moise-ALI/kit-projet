@@ -6,7 +6,7 @@ La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changemen
 
 Le kit devient partageable : neutre, documenté pour quelqu'un qui le découvre, installable sous Windows, macOS et Linux.
 
-- **Catalogue renommé** : `moise` devient `claude-kit`, le plugin s'installe par `kit@claude-kit`. Depuis 1.x : `claude plugin uninstall kit@moise`, `claude plugin marketplace remove moise`, puis l'installation du README.
+- **Catalogue renommé** : `moise` devient `kit-projet`, le plugin s'installe par `kit@kit-projet`. Depuis 1.x : `claude plugin uninstall kit@moise`, `claude plugin marketplace remove moise`, puis l'installation du README.
 - **Préférences personnelles neutres** : `global/CLAUDE.md` est un modèle à remplir ; `/kit:installer` pose les questions (prénom, profil, langue, ton, langue des commits) et vérifie la machine quel que soit le système.
 - **Rôles mainteneur / utilisateur** : `/kit:installer` note le rôle de la personne sur son clone. `/kit:retour` ne modifie le kit que pour le mainteneur ; un utilisateur range ses ajustements dans `~/.claude/` (préférences, skills personnels) ou rédige une proposition.
 - **L'atelier IA locale sort du kit** : il devient un dépôt et un plugin personnels, indépendants. Le kit ne parle plus d'IA locale ; une personne qui en veut une le demande à Claude.
