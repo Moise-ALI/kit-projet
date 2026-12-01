@@ -1,0 +1,39 @@
+# <Nom du projet> — consignes pour les assistants IA
+
+> Point d'entrée de toute IA de développement (Claude Code, Codex, autre). C'est un aiguillage : le détail est dans `documentation/`, qui sert aussi aux humains.
+
+## Avant toute modification
+
+Lire, dans cet ordre : `documentation/rules.md` → `documentation/pilotage/tasks.md` → `documentation/context.md`.
+
+## Méthode de travail
+
+1. **Une tâche à la fois**, celle marquée « En cours » dans `documentation/pilotage/tasks.md`. Rester dans son périmètre ; un besoin hors périmètre devient une nouvelle tâche, il ne se traite pas au passage.
+2. **Pas de code avant un plan validé** : une fonctionnalité a sa fiche dans `documentation/features/` (questions ouvertes, critères d'acceptation, plan en étapes cochables). Elle se rattache à un jalon de `documentation/cadrage.md` ; une demande hors cadrage se discute avant de se coder.
+3. **Un bug se reproduit avant de se corriger**, et on en explique la cause.
+4. **Cocher chaque étape** dans `tasks.md` et dans la fiche dès qu'elle est faite et vérifiée, pas à la fin.
+5. **Vérifier avant de dire « c'est fait »** : lancer, tester, regarder la sortie (commandes dans `documentation/dev.md`). Une fonctionnalité est terminée quand chaque critère d'acceptation de sa fiche a une preuve exécutée.
+6. **À la fin d'une tâche** : une ligne dans `documentation/pilotage/history.md`, les décisions dans `documentation/architecture.md`, un commit qui dit quoi et pourquoi.
+7. **Ne jamais committer ni pousser** sans l'accord de la personne.
+8. **Garde-fous** : `documentation/garde-fous.json` liste les fichiers protégés et les commandes interdites. Ils ne se contournent pas et ce fichier ne se modifie pas ; si une tâche semble l'exiger, s'arrêter et le dire.
+9. **Contrôles** : `documentation/capteurs.json` liste les commandes de vérification du projet. Sans outil qui les lance automatiquement, les lancer soi-même : après avoir modifié un fichier concerné, et toutes celles de `avant_commit` avant de proposer un commit. Ce fichier ne se modifie pas non plus.
+
+## Source de vérité
+
+<Fichier ou mécanisme central — détail et commandes dans `documentation/rules.md`.>
+
+## Technologies
+
+<Langages, cadres, base de données, outils>
+
+## Où trouver quoi
+
+| Besoin | Fichier |
+|---|---|
+| <besoin> | `<chemin>` |
+| Pourquoi, pour qui, jalons | `documentation/cadrage.md` |
+| Règles et interdits | `documentation/rules.md` |
+| Installer, lancer, tester | `documentation/dev.md` |
+| Décisions d'architecture | `documentation/architecture.md` (section Décisions) |
+| Fonctionnalités | `documentation/features/` |
+| Questions métier en attente | `documentation/questions.md` |

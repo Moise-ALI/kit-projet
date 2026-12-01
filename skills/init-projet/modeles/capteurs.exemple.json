@@ -1,0 +1,9 @@
+{
+  "apres_modification": [
+    { "nom": "syntaxe PHP", "fichiers": "**/*.php", "commande": ["php", "-l", "{fichier}"] },
+    { "nom": "gabarits Twig", "fichiers": "templates/**/*.twig", "commande": ["php", "bin/console", "lint:twig", "{fichier}"] }
+  ],
+  "avant_commit": [
+    { "nom": "audit des dépendances", "commande": ["composer", "audit"], "delai_s": 120 }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "fichiers_proteges": [
+    { "chemin": "src/Genere/*.php", "raison": "fichier généré : modifier la source puis régénérer" },
+    { "chemin": "public/depots/", "raison": "fichiers déposés par les utilisateurs" }
+  ],
+  "commandes_interdites": [
+    { "motif": "schema:update --force", "raison": "passer par une migration relue" },
+    { "regex": "git push .*--force", "raison": "ne jamais réécrire l'historique partagé" }
+  ]
+}

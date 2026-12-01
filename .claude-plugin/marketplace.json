@@ -1,0 +1,13 @@
+{
+  "name": "claude-kit",
+  "description": "Kit de gestion de projet pour Claude Code : cadrage, documentation versionnée, cycle de travail, contrôles automatiques.",
+  "owner": {
+    "name": "Moïse Ali"
+  },
+  "plugins": [
+    {
+      "name": "kit",
+      "source": "./"
+    }
+  ]
+}

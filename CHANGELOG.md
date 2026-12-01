@@ -1,0 +1,107 @@
+# Journal des versions
+
+La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changement qui oblige les utilisateurs à agir → X.0.0.
+
+## 2.0.0 — en cours
+
+Le kit devient partageable : neutre, documenté pour quelqu'un qui le découvre, installable sous Windows, macOS et Linux.
+
+- **Catalogue renommé** : `moise` devient `claude-kit`, le plugin s'installe par `kit@claude-kit`. Depuis 1.x : `claude plugin uninstall kit@moise`, `claude plugin marketplace remove moise`, puis l'installation du README.
+- **Préférences personnelles neutres** : `global/CLAUDE.md` est un modèle à remplir ; `/kit:installer` pose les questions (prénom, profil, langue, ton, langue des commits) et vérifie la machine quel que soit le système.
+- **Rôles mainteneur / utilisateur** : `/kit:installer` note le rôle de la personne sur son clone. `/kit:retour` ne modifie le kit que pour le mainteneur ; un utilisateur range ses ajustements dans `~/.claude/` (préférences, skills personnels) ou rédige une proposition.
+- **L'atelier IA locale sort du kit** : il devient un dépôt et un plugin personnels, indépendants. Le kit ne parle plus d'IA locale ; une personne qui en veut une le demande à Claude.
+- README réécrit pour une première découverte.
+
+## 1.0.0 — 2026-11-12
+
+Refonte : le kit devient un pur kit de gestion de projet, pour tout type de projet, avec des contrôles automatiques.
+
+- Le dossier de pilotage `claude/` devient **`documentation/`**, versionné avec le projet et lisible sans IA : documentation durable à la racine, suivi du travail dans `documentation/pilotage/` (tâches, historique, inbox, archive). Carte du dossier dans `documentation/README.md`.
+- **`AGENTS.md`** devient le point d'entrée de toute IA (Claude Code, Codex, autre) et décrit la méthode en clair ; `CLAUDE.md` l'importe et n'ajoute que les commandes du kit.
+- Modèles neutres (tout type de projet) : `context.md` et `architecture.md` ne supposent plus une application web.
+- **Garde-fous bloquants** : `documentation/garde-fous.json` déclare les fichiers protégés et les commandes interdites du projet ; le module `hooks/garde-fous.ts` refuse l'action avant qu'elle ait lieu (écritures et commandes shell), se protège lui-même et bloque tout si le fichier est illisible. Tests dans `hooks/garde-fous.test.ts`. Le moteur n'acceptant qu'un module par plugin, `hooks/kit.ts` devient le point d'entrée. Les commandes PowerShell sont surveillées comme celles de Bash, et sous Windows la casse d'un chemin (`D:\` ou `d:\`, `Documentation/`) ne permet pas de contourner une protection.
+- **Capteurs automatiques** : `documentation/capteurs.json` déclare les contrôles du projet ; le module `hooks/capteurs.ts` les lance après chaque modification d'un fichier concerné (l'erreur revient à l'assistant) et avant tout commit (un échec refuse le commit). `skills/init-projet/capteurs.md` aide à les choisir par technologie. Ce fichier est protégé comme `garde-fous.json`.
+- **Relecture sécurité systématique** : nouvel agent `kit:securite` (contexte vierge, lecture seule, rapport par gravité), lancé à chaque `/kit:validate` en même temps que le relecteur, qui ne garde que la qualité.
+- **Cadrage de projet** : nouvelle commande `/kit:cadrage` et `documentation/cadrage.md` (pourquoi, pour qui, réussite, première version et exclusions, contraintes, jalons, risques). Chaque fiche se rattache à un jalon ; une demande hors cadrage se tranche avant de se coder.
+- **Critères d'acceptation** : la section « Tests » des fiches devient une table de critères observables, chacun avec sa preuve. `/kit:validate` les prouve un par un, `/kit:finish` ne clôt pas tant qu'il en reste un sans preuve.
+- **Reprise automatique** : à l'ouverture d'une session, `hooks/reprise.ts` donne la tâche en cours, la prochaine étape, les bugs ouverts et la dernière action, sans attendre `/kit:start`.
+- **L'atelier IA locale devient un plugin à part** (`atelier@moise`, dossier `atelier/`), à installer seulement sur une machine qui a une IA locale. Ses outils passent de `mcp__kit__local_*` à `mcp__atelier__local_*` ; ses réglages se font par `/atelier:installer`. `/kit:installer` ne s'en occupe plus.
+- README : installation par clone local en HTTPS, section « Passer de 0.x à 1.0 ».
+- Reprend les versions 0.6.2 à 0.7.0 faites en parallèle sur une autre machine ; la variante « projet serveur » d'`init-projet` est réécrite pour `documentation/`.
+- `/kit:init-projet` : procédure `migration.md` pour passer d'un ancien `claude/` à `documentation/` ; `/kit:start` la propose quand il trouve un ancien dossier.
+
+## 0.7.0 — 2026-11-08
+
+- `init-projet` : variante « projet serveur » (dossier `serveur/` miroir de la machine, procédure de copie, règles SSH et pare-feu) ; `.gitattributes` en `eol=lf` pour les fichiers destinés à Linux.
+
+## 0.6.3 — 2026-11-03
+
+- Modèle `global/CLAUDE.md` (Méthode) : pour refaire « comme avant » un réglage apprécié, retrouver d'abord l'ancien (fichiers de config, profils, sauvegardes) au lieu d'enchaîner des propositions.
+
+## 0.6.2 — 2026-10-27
+
+- Réglage `comfyui_options` (ex. `["--fast", "fp16_accumulation"]`) passé au lancement de ComfyUI par le kit : Z-Image ≈ 30 % plus rapide à qualité équivalente (mesuré).
+- Fiche des modèles : section « Réglages de performance » (LM Studio déjà optimal avec `--gpu max --parallel 1`, Flash Attention et MTP actifs ; pièges de l'API REST et de `parallel` > 1).
+
+## 0.6.1 — 2026-10-25
+
+- `/kit:retour`, `/kit:installer`, README : `claude plugin marketplace update moise` ne fait que rafraîchir le catalogue ; ajouter `claude plugin update kit@moise` pour installer la nouvelle version (constaté : la version installée restait l'ancienne).
+
+## 0.6.0 — 2026-10-25
+
+- `/kit:start`, `/kit:bug`, `/kit:feature` : signaler le travail non commité étranger à la tâche et proposer de le commiter à part avant de commencer.
+- `/kit:finish` : nouvelle référence `separer-commits.md` pour séparer proprement la tâche d'un travail antérieur mêlé dans les mêmes fichiers (index temporaire, commit testé dans un worktree isolé avant de toucher la branche).
+- `/kit:validate` : avec une suite qui a déjà des échecs, comparer la liste des tests en échec avant/après, pas le total.
+
+## 0.5.1 — 2026-10-18
+
+- `/kit:retour` : améliorer le kit depuis n'importe quelle machine (clone de la machine courante), vérification du contenu employeur dans le diff, validation, installation sur la machine courante, repli si le push est impossible, mise à jour de la page Notion du kit.
+
+## 0.5.0 — 2026-10-18
+
+- `local_chercher` : recherche par le sens dans les `.md`/`.txt` d'un ou plusieurs dossiers (nomic-embed via LM Studio). Index incrémental par liste de dossiers dans `~/.claude/kit-index/` (vecteurs compressés), recalculé seulement pour les fichiers modifiés ; au plus deux passages par fichier. Testé : 65 fichiers / 617 passages en 6 s puis 0 s, bonne réponse en tête sur les deux questions de test.
+- Réglage `modele_embeddings` (facultatif).
+
+## 0.4.0 — 2026-10-18
+
+- `local_decrire_image` : modèle de vision local (Gemma 4 12B, réglage `modele_vision`) pour décrire une image, relever son texte, analyser une interface ou comparer avant/après. Testé : texte et comparaison très justes en 6-7 s ; jugements fins (contraste, alignement) à mesurer réellement.
+- gpt-oss-20b supprimé après évaluation.
+
+## 0.3.0 — 2026-10-18
+
+Atelier local, images pour le design :
+- `local_retoucher` : modifier une image par une consigne, avec image de référence facultative (FLUX.2 klein 4B, 4-5 s, retouches fidèles).
+- `local_detourer` : fond transparent (BiRefNet, 1 s).
+- `local_agrandir` : ×2/×3/×4 (Real-ESRGAN), transparence conservée.
+- `local_image` : moteur `flux2` en plus de Z-Image (titres lisibles).
+- FLUX.2 klein réutilise l'encodeur Qwen3 4B de Z-Image (8 Go de téléchargement évités).
+- Fiche des modèles : gpt-oss-20b testé (2,5× plus rapide mais faux sur le fond pour un état de tâches : le modèle par défaut reste Qwen 27B) ; modèles inutiles supprimés ; ce que les modèles d'image ne font pas bien (une interface se fait en HTML, une icône nette en SVG).
+
+## 0.2.2 — 2026-10-18
+
+- Lisibilité exigée : section « Lisibilité — le projet doit rester maintenable sans IA » dans le modèle `rules.md`, critère ajouté au relecteur, ligne dans les préférences globales.
+- `atelier-local` : le code ne se délègue pas (sauf code répétitif vérifiable mécaniquement ou confidentiel, traité comme un brouillon) ; tableau « Vérifier ce qui revient ».
+
+## 0.2.1 — 2026-10-18
+
+- Interrupteur par machine : les outils `local_*` ne sont proposés que si `~/.claude/kit-local.json` contient `"actif": true`. Sur une machine sans IA locale (poste de travail), zéro coût et aucune tentative inutile.
+- LM Studio fermé : son serveur est démarré automatiquement (`lms server start`).
+- `/kit:installer` détecte l'IA locale et règle l'interrupteur ; skill `atelier-local` : activer sur une nouvelle machine.
+
+## 0.2.0 — 2026-10-18
+
+Atelier IA locale :
+- Outils `mcp__kit__local_etat`, `local_modele`, `local_resumer`, `local_extraire`, `local_traduire`, `local_image`, servis par le plugin lui-même (`hooks/atelier-local.ts`, aucune installation de Python ou Node). LM Studio, Ollama (`ollama:<nom>`), ComfyUI + Z-Image ; découpage automatique des gros fichiers ; un seul gros modèle en mémoire (déchargements automatiques) ; bilan de tokens lus en local à chaque réponse.
+- Réglages par machine : `~/.claude/kit-local.json` (créé par `/kit:installer`).
+- Skill `atelier-local` : quand déléguer, quand garder, bonnes pratiques.
+- Fiche `local/modeles.md` : modèles disponibles, testés, à essayer.
+- Premier test : résumé local de 55 Ko (≈ 16 700 tokens) rendu en ≈ 600 tokens, 27 s, faits vérifiés exacts ; image 1024×640 en 14 s.
+
+## 0.1.0 — 2026-10-18
+
+Première version, issue de mon système `init.md` et de l'audit d'un projet qui l'utilisait depuis six mois :
+- `init-projet` : nouveau projet, projet existant ou migration d'un ancien système ; modèles `CLAUDE.md` + `claude/` (rules, context, architecture, tasks, history, dev, questions, features, inbox, archive).
+- Cycle : `start` (avec contrôle de dérive historique/git), `feature`, `continue`, `validate` (via le sous-agent relecteur), `finish` (archive pour garder `tasks.md` court), `bug` (reproduire, cause racine, test qui échoue d'abord), `fix` (petit correctif tracé).
+- `retour` : amélioration continue du projet et du kit.
+- `installer` : `~/.claude/CLAUDE.md` global depuis `global/CLAUDE.md`.
+- Agent `relecteur` : relecture indépendante en lecture seule.

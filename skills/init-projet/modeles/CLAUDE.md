@@ -1,0 +1,19 @@
+@AGENTS.md
+
+## Avec Claude Code (plugin kit)
+
+Les étapes de la méthode ont chacune leur commande :
+
+| Commande | Quand |
+|---|---|
+| `/kit:cadrage` | Cadrer le projet : première version, jalons ; à réviser à chaque fin de jalon |
+| `/kit:start` | Point complet : où en est-on ? (un résumé est donné tout seul à l'ouverture) |
+| `/kit:feature <nom>` | Nouvelle fonctionnalité (fiche + questions, puis plan) |
+| `/kit:continue` | Reprendre l'étape suivante de la tâche en cours |
+| `/kit:validate` | Contrôle avant de clore (relecteurs indépendants : qualité et sécurité) |
+| `/kit:finish` | Clore la tâche : historique, archive, suite |
+| `/kit:bug <symptôme>` | Déclarer un bug (diagnostic + plan, pas de code avant validation) |
+| `/kit:fix <quoi>` | Petit correctif direct, tracé dans l'historique |
+| `/kit:retour` | Fin de session : ce qu'on retient pour le projet ou pour le kit |
+
+Brouillon d'idée : déposer un `.md` libre dans `documentation/pilotage/inbox/`, puis `/kit:feature <nom>`.
