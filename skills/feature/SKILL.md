@@ -14,6 +14,7 @@ Arguments : $ARGUMENTS
    - Écrire les points flous dans « Questions ouvertes » plutôt que de supposer. Une question qui relève du métier va aussi dans `documentation/questions.md`.
    - Rattacher la fiche à un **jalon** et aux **exigences** (`EF-`, `EQ-`, `RM-`) de `documentation/cadrage.md` s'il existe ; les règles métier et exigences de qualité concernées deviennent des critères d'acceptation. Si la fonctionnalité n'entre dans aucun jalon ou figure dans les exclusions, le dire et proposer `/kit:cadrage` pour trancher avant d'aller plus loin.
    - Écrire les **critères d'acceptation** : un par comportement attendu et par cas limite, chacun observable et chacun avec sa preuve (test automatique à écrire, ou recette manuelle aux étapes précises). Préférer le test automatique dès que le projet a des tests.
+   - Ajouter les critères tirés des **exigences de qualité** (`EQ-`) qui concernent la fonctionnalité : pour un écran, accessibilité et adaptation aux tailles d'écran ; pour une action ou une donnée sensible, le contrôle d'accès et la validation des entrées ; toujours, les tests des règles métier. Une exigence jugée sans objet pour cette fiche se dit en une ligne.
 3. **Backlog** : ajouter dans `documentation/pilotage/tasks.md` :
    `- [ ] <Nom lisible> — jalon: <n°> — priorité: normale — dépend de: <…> — voir documentation/features/<nom>.md`
 4. **Questions** : les poser en liste numérotée. Attendre les réponses.

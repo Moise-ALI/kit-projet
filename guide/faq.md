@@ -34,7 +34,7 @@ Copier le dépôt dans un dépôt à vous, faire pointer le catalogue dessus (`c
 ## Coût et efficacité
 
 **Le kit consomme-t-il beaucoup de tokens ?**
-Il est conçu pour l'inverse : l'IA relit à chaque session quelques fichiers courts au lieu de réexplorer le code, les commandes ne chargent leurs instructions détaillées que lorsqu'on les lance, et `tasks.md` reste court parce que le détail part dans l'archive. La relecture de `/kit:validate` est la partie la plus coûteuse : elle se réserve à la fin d'une tâche.
+Il est conçu pour l'inverse : l'IA relit à chaque session quelques fichiers courts au lieu de réexplorer le code, les commandes ne chargent leurs instructions détaillées que lorsqu'on les lance, et `tasks.md` reste court parce que le détail part dans l'archive. Les sous-agents tournent sur le modèle le moins coûteux qui fait leur travail sans perte de qualité (rapide pour explorer, intermédiaire pour relire, le plus capable pour la sécurité), et le relecteur sécurité est sauté quand seul du texte de documentation change. La relecture de `/kit:validate` reste la partie la plus coûteuse : elle se réserve à la fin d'une tâche.
 
 **Dois-je tout faire passer par le cycle ?**
 Non. Une question, une exploration, un essai se font normalement. Le cycle sert à ce qui finit dans le code du projet. Pour une correction de deux lignes, `/kit:fix` suffit.

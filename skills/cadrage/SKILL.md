@@ -11,6 +11,7 @@ Le cadrage appartient à l'utilisateur et aux responsables du projet. Ton rôle 
 Fichiers d'appui, dans ce dossier, à lire au moment où ils servent :
 - `entretien.md` : les phases, leurs questions et ce que chacune produit ;
 - `types/<type>.md` : les questions propres à un type de projet ;
+- `exigences-par-defaut.md` : les exigences de qualité qui s'appliquent d'office selon le type (tests, sécurité selon l'OWASP, accessibilité, adaptation aux écrans…), y compris en mode rapide ;
 - `choix-techniques.md` : comment conduire un choix technique et l'écrire en décision.
 
 ## 0. Reprendre ou commencer

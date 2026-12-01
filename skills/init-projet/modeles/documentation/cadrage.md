@@ -61,7 +61,7 @@ Profondeur : <rapide / complète> — Type : <…> — Responsable : <prénom, r
 
 ## Exigences de qualité
 
-<Chacune mesurable : performance, sécurité, disponibilité, compatibilité, accessibilité, traçabilité.>
+<Chacune mesurable : performance, sécurité, disponibilité, compatibilité, accessibilité, traçabilité. Les exigences par défaut du type de projet (tests, sécurité selon l'OWASP, accessibilité, adaptation aux écrans…) y figurent d'office ; une exigence retirée reste barrée avec la raison et la décision.>
 
 | N° | Exigence | Comment on la vérifie |
 |---|---|---|

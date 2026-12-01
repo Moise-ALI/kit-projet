@@ -72,7 +72,20 @@ Comme les garde-fous, ce fichier fait exécuter des commandes sur votre machine 
 
 ## Relecteurs : un regard neuf
 
-`/kit:validate` confie la relecture du changement à deux sous-agents qui n'ont pas écrit le code et ne voient pas le raisonnement de celui qui l'a écrit : un relecteur qualité (règles, architecture, lisibilité) et un relecteur sécurité. Ils lisent et rendent un rapport ; ils ne modifient rien.
+`/kit:validate` confie la relecture du changement à deux sous-agents qui n'ont pas écrit le code et ne voient pas le raisonnement de celui qui l'a écrit. Ils lisent et rendent un rapport ; ils ne modifient rien.
+
+| Relecteur | Contrôle | Modèle |
+|---|---|---|
+| `kit:relecteur` | Règles du projet, architecture, exigences de qualité (tests, accessibilité, adaptation aux écrans), doublons, périmètre, lisibilité | Intermédiaire (Sonnet) : bon jugement à coût modéré |
+| `kit:securite` | Failles, au niveau fixé par les exigences de sécurité du projet (référentiels OWASP selon le type) | Le plus capable (Opus) : une faille manquée coûte plus cher que les tokens |
+
+Le relecteur sécurité est lancé dès que le changement touche autre chose que du texte de documentation (configuration et dépendances comprises). Pour une modification qui ne touche que de la prose, il est sauté et le rapport le dit.
+
+Un troisième sous-agent, `kit:explorateur`, sur un modèle rapide et économe (Haiku), lit beaucoup pour ne rendre qu'une synthèse : analyse d'un projet existant, recherche dans un gros code ou de longs journaux. La session principale garde ainsi son contexte pour le travail.
+
+## Exigences de qualité par défaut
+
+Sécurité, tests, accessibilité et adaptation aux écrans ne s'oublient pas : selon le type de projet, le cadrage les inscrit **d'office** dans le cahier des charges, avec leur référentiel (par exemple, pour une application web : Top 10 OWASP et ASVS, WCAG 2.2 niveau AA, affichage du téléphone à l'écran large). Elles ne se retirent que par une décision explicite et motivée. Les fiches de fonctionnalité en tirent leurs critères d'acceptation, et les relecteurs les vérifient à chaque validation.
 
 ## Reprise de session
 

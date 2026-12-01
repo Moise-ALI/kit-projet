@@ -61,7 +61,7 @@ Dans le dossier d'un projet, nouveau ou existant : `/kit:init-projet`. Perdu ? `
 guide/            mode d'emploi pour les utilisateurs
 skills/           une commande par dossier (SKILL.md)
   init-projet/modeles/   fichiers copiés dans chaque projet (AGENTS.md, CLAUDE.md, documentation/)
-agents/           sous-agents relecteurs (qualité, sécurité)
+agents/           sous-agents : relecteur (qualité), securite, explorateur (synthèses économes)
 hooks/            kit.ts (point d'entrée) → garde-fous.ts, capteurs.ts, reprise.ts (+ leurs tests)
 global/CLAUDE.md  modèle des préférences personnelles, rempli par /kit:installer
 CHANGELOG.md      journal des versions

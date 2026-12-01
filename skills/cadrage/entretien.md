@@ -59,6 +59,10 @@ Questions marquées ★ : posées aussi en mode rapide. Les autres : mode comple
 
 ## 7. Exigences de qualité
 
+★ **Commencer par les exigences par défaut** du type de projet (`exigences-par-defaut.md`) : les inscrire d'office, les présenter, et ne faire préciser que leurs paramètres (niveau de sécurité selon la sensibilité, navigateurs, tailles d'écran). Une exigence par défaut ne se retire que sur décision explicite et motivée de l'utilisateur.
+
+Puis compléter :
+
 - ★ Authentification : qui se connecte, comment (compte propre, compte de l'organisation, sans compte) ?
 - ★ Sensibilité : que se passerait-il si les données fuitaient, ou si l'outil était indisponible une journée ?
 - Performance : temps de réponse acceptable, nombre d'utilisateurs simultanés, volume traité.

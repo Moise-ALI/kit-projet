@@ -63,7 +63,7 @@ Les modèles sont neutres ; pour un serveur, les remplir ainsi :
 
 ## 3. Remplir avec le vrai projet
 
-1. Analyser l'existant (structure, dépendances, configuration, données, points d'entrée) ; pour un gros projet, déléguer l'exploration à un sous-agent et ne garder que la synthèse.
+1. Analyser l'existant (structure, dépendances, configuration, données, points d'entrée) ; confier l'exploration au sous-agent `kit:explorateur` (modèle économe, lecture seule) dès que le projet dépasse quelques dizaines de fichiers, et ne garder que sa synthèse.
 2. Remplir `context.md`, `architecture.md` (y compris les décisions déjà visibles dans le projet), `dev.md`.
 3. Identifier **la source de vérité** du projet (fichier ou mécanisme central) et l'écrire dans `rules.md`.
 4. Créer une fiche `features/<nom>.md` par grande fonctionnalité existante (statut ✅).
@@ -74,6 +74,6 @@ Les modèles sont neutres ; pour un serveur, les remplir ainsi :
 ## 4. Terminer
 
 - Vérifier qu'aucun fichier ne contient encore de texte entre `<…>` laissé par un modèle, sauf la section « Autonomie de l'IA » de `rules.md`, que remplit `/kit:autonomie`.
-- **Cadrage** : ne pas remplir `cadrage.md` par déduction. Pour un projet nouveau, enchaîner sur `/kit:cadrage` (il propose `/kit:autonomie` à la fin) ; pour un projet existant, proposer `/kit:autonomie` d'abord, puis le cadrage, puis `/kit:outiller`. Sans cadrage, ne pas copier le fichier.
+- **Cadrage** : ne pas remplir `cadrage.md` par déduction. Pour un projet nouveau, enchaîner sur `/kit:cadrage` (il propose `/kit:autonomie` à la fin) ; pour un projet existant, proposer `/kit:autonomie` d'abord, puis le cadrage, puis `/kit:outiller`. Même sans cadrage, copier `cadrage.md` avec au moins la section Exigences de qualité remplie par les exigences par défaut du type de projet (`skills/cadrage/exigences-par-defaut.md`, validées par l'utilisateur) et l'État du cadrage (phase 7 cochée) : tests, sécurité, accessibilité et adaptation aux écrans sont exigés dès le départ.
 - Résumer ce qui a été créé, les questions en suspens, et rappeler le cycle : `/kit:cadrage` (une fois, puis à chaque fin de jalon), puis `/kit:start` → `/kit:feature` → `/kit:continue` → `/kit:validate` → `/kit:finish` (et `/kit:bug`, `/kit:fix`), et `/kit:aide` en cas de doute.
 - Proposer un commit « Documentation et pilotage du projet » contenant uniquement ces fichiers.

@@ -9,6 +9,7 @@
 
 ## Obligations
 
+- Respecter les exigences de qualité de `documentation/cadrage.md` (`EQ-`) dans chaque changement : tests, sécurité, accessibilité, adaptation aux écrans selon le type de projet.
 - Cocher les étapes dans `documentation/pilotage/tasks.md` au fur et à mesure, pas à la fin.
 - Noter toute décision d'architecture non triviale dans `documentation/architecture.md` (Décisions).
 - Mettre à jour `documentation/context.md` si un comportement global change.

@@ -24,7 +24,7 @@ C'est l'étape la plus importante, et celle où l'IA travaille le plus pour vous
 
 **Le résultat :**
 
-- `documentation/cadrage.md`, le cahier des charges : exigences fonctionnelles (`EF-01`…), règles métier (`RM-01`…), exigences de qualité (`EQ-01`…), première version et exclusions, jalons, risques, glossaire ;
+- `documentation/cadrage.md`, le cahier des charges : exigences fonctionnelles (`EF-01`…), règles métier (`RM-01`…), exigences de qualité (`EQ-01`…, dont celles qui s'appliquent d'office selon le type : tests, sécurité selon l'OWASP, accessibilité, adaptation aux écrans), première version et exclusions, jalons, risques, glossaire ;
 - `documentation/architecture.md` : chaque choix technique noté en décision (`D-001`…) avec sa raison et les options écartées ;
 - le backlog rangé par **jalon** : chacun se termine par quelque chose qu'on peut montrer ou utiliser, le premier étant le plus petit parcours complet.
 

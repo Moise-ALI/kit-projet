@@ -2,7 +2,7 @@
 
 La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changement qui oblige les utilisateurs à agir → X.0.0.
 
-## 2.0.0 — en cours
+## 2.0.0 — 2026-12-01
 
 Le kit devient partageable : neutre, documenté pour quelqu'un qui le découvre, installable sous Windows, macOS et Linux.
 
@@ -17,6 +17,9 @@ Le kit devient partageable : neutre, documenté pour quelqu'un qui le découvre,
 - **`cadrage.md` devient un cahier des charges** : exigences fonctionnelles `EF-nn`, règles métier `RM-nn`, exigences de qualité `EQ-nn`, parcours, parties prenantes, glossaire, état du cadrage. Les fiches de fonctionnalité indiquent les exigences qu'elles couvrent. Les décisions d'`architecture.md` sont numérotées `D-nnn`, avec les options écartées et leur statut.
 - **`/kit:autonomie`** : règle ce que l'IA peut faire (écriture limitée au projet, lecture hors du projet, modification des fichiers, commandes, git en lecture seule / commit / push, installation de dépendances) par profil encadré, équilibré ou autonome, au niveau du poste, de l'équipe d'un projet ou de la personne. Écrit les permissions natives de Claude Code (correspondance dans `skills/autonomie/reglages.md`, règles Bash et PowerShell) et note le choix dans la nouvelle section « Autonomie de l'IA » de `rules.md`. Proposé par `/kit:installer` (poste), `/kit:cadrage` et `/kit:init-projet` (projet).
 - **`/kit:outiller`** : choisit l'outillage d'un projet (skills et sous-agents du projet, serveurs MCP, plugins, outils en ligne de commande, capteurs, garde-fous, intégration continue) avec, pour chaque outil, une grille « ça vaut le coup ? » (besoin, fréquence, gain, coût de contexte, maintenance, risque, alternative plus simple) et un verdict oui / plus tard / non. Bilan d'au plus 5 recommandations après le cadrage, revue en fin de jalon, avis avant toute installation demandée. Catalogue dans `skills/outiller/catalogue.md`, règles d'écriture des skills et agents de projet et choix de leur modèle dans `ecrire.md`. Nouveau fichier de projet `documentation/outillage.md` : ce qui est en place, remis à plus tard ou écarté, et pourquoi.
+- **Exigences de qualité par défaut** (`skills/cadrage/exigences-par-defaut.md`) : selon le type de projet, tests, sécurité (OWASP Top 10 et ASVS, API Security Top 10, MASVS, Top 10 LLM), accessibilité (WCAG 2.2 AA, RGAA), adaptation aux écrans, navigateurs, sauvegardes… sont inscrits d'office dans `cadrage.md` et ne se retirent que par une décision motivée. `/kit:init-projet` les inscrit même sans cadrage complet ; `/kit:feature` en tire des critères d'acceptation ; `rules.md` oblige à les respecter.
+- **Relecteurs et modèles** : `kit:relecteur` passe sur Sonnet et contrôle aussi les exigences de qualité (tests, accessibilité, écrans) ; `kit:securite` passe sur Opus et juge au niveau fixé par les exigences de sécurité du projet. Nouvel agent `kit:explorateur` (Haiku, lecture seule) pour les grosses lectures, utilisé par `/kit:init-projet` pour analyser un projet existant.
+- **`/kit:validate` économise** : le relecteur sécurité n'est plus lancé quand le diff ne contient que de la prose de documentation (hors `.claude/`) ; configuration, dépendances et scripts comptent comme du code. Le rapport dit quand il a été sauté.
 - **`/kit:init-projet` : mode « mise à niveau »** pour un projet déjà équipé : compare ses fichiers aux modèles actuels et propose les écarts, sans toucher au contenu rédigé.
 
 ## 1.0.0 — 2026-11-12

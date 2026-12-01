@@ -20,7 +20,7 @@
 - Refaire « comme avant » un réglage apprécié : retrouver d'abord l'ancien (fichiers de config, profils, sauvegardes) avant de proposer quoi que ce soit.
 - Code lisible par un humain sans IA : noms explicites, fonctions courtes, le simple plutôt que le malin, style du code existant, commentaires sur le pourquoi.
 - Une erreur ou une procédure qui revient → proposer `/kit:retour` pour l'inscrire au bon endroit.
-- Grosses lectures (tout un code, longs logs) → sous-agent qui ne renvoie que la synthèse.
+- Grosses lectures (tout un code, longs logs) → sous-agent `kit:explorateur` (modèle économe) qui ne renvoie que la synthèse.
 
 ## Git
 
