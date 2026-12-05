@@ -5,6 +5,9 @@ import type { Register } from 'claude-code'
 
 export const FICHIER_REGLES = 'documentation/garde-fous.json'
 export const FICHIER_CAPTEURS = 'documentation/capteurs.json'
+// Les hooks git du projet (conventions de commit) : un script lancé par git lui-même.
+export const HOOK_GIT = '.githooks/commit-msg'
+const DOSSIER_HOOKS_GIT = '.githooks/'
 
 type FichierProtege = { chemin: string; raison: string }
 type CommandeInterdite = { motif?: string; regex?: string; raison: string }
@@ -17,6 +20,9 @@ export type Regles = {
 // Insensible à la casse, comme les commandes PowerShell (Get-Content, get-content…).
 const COMMANDES_DE_LECTURE =
   /^(true|echo|cat|head|tail|less|more|wc|ls|stat|file|diff|grep|rg|git (diff|log|show|status|blame)|Get-Content|Get-Item|Get-ChildItem|Select-String|Test-Path|Write-Output)(\s|$)/i
+// Commandes qui nomment un fichier sans en changer le contenu : le versionner, le
+// rendre exécutable (un hook git qui ne l'est pas serait ignoré sans bruit).
+const COMMANDES_SANS_EFFET_SUR_LE_CONTENU = /^(git add|git update-index --chmod=\+x|chmod (u?\+x|755))(\s|$)/
 
 // Les deux shells de Claude Code : une règle qui ne surveillerait que Bash se
 // contournerait par PowerShell, le shell principal sous Windows.
@@ -92,7 +98,7 @@ export function estLectureSeule(commande: string): boolean {
   const sansRedirectionInoffensive = commande.replace(/\d?>\s*(\/dev\/null|\$null)|\d>&\d/gi, ' ')
   if (sansRedirectionInoffensive.includes('>')) return false
   const etapes = sansRedirectionInoffensive.split(/[;&|\n]+/).map(etape => etape.trim()).filter(Boolean)
-  return etapes.every(etape => COMMANDES_DE_LECTURE.test(etape))
+  return etapes.every(etape => COMMANDES_DE_LECTURE.test(etape) || COMMANDES_SANS_EFFET_SUR_LE_CONTENU.test(etape))
 }
 
 // Une commande shell peut modifier un fichier protégé (sed -i, rm, mv…) : on la
@@ -107,6 +113,15 @@ export function fichierProtegeNomme(regles: Regles, racine: string, commande: st
   return undefined
 }
 
+// Avec des hooks git, les contourner ou les débrancher reviendrait à lever les
+// conventions du projet : seule une personne le fait.
+const RAISON_HOOKS = 'les hooks git du projet (.githooks/) ne se contournent pas et ne se débranchent pas'
+export const COMMANDES_INTERDITES_AVEC_HOOKS: CommandeInterdite[] = [
+  { regex: '\\bgit\\b[^;&|\\n]*\\s--no-verify\\b', raison: RAISON_HOOKS },
+  { regex: '\\bgit\\b[^;&|\\n]*\\bcommit\\b[^;&|\\n]*\\s-[a-zA-Z]*n[a-zA-Z]*(\\s|$)', raison: `${RAISON_HOOKS} (-n vaut --no-verify)` },
+  { regex: '^(?!.*--get).*core\\.hooks[pP]ath(?!\\s*[= ]\\s*["\']?\\.githooks/?["\']?(\\s|$))', raison: `${RAISON_HOOKS} (core.hooksPath ne vaut que .githooks)` },
+]
+
 // ---------- branchement ----------
 
 const refus = (quoi: string, raison: string) => ({ deny: `Garde-fou : ${quoi} — ${raison}. ${CONSIGNE}` })
@@ -117,10 +132,13 @@ async function reglesDuProjet($: any): Promise<{ racine: string; regles: Regles 
   const base = enSlashs(racine).replace(/\/+$/, '')
   const aDesRegles = await $.fs.exists(`${base}/${FICHIER_REGLES}`)
   const aDesCapteurs = await $.fs.exists(`${base}/${FICHIER_CAPTEURS}`)
-  if (!aDesRegles && !aDesCapteurs) return undefined
-  const presents = [aDesRegles ? FICHIER_REGLES : '', aDesCapteurs ? FICHIER_CAPTEURS : ''].filter(Boolean)
+  const aDesHooks = await $.fs.exists(`${base}/${HOOK_GIT}`)
+  if (!aDesRegles && !aDesCapteurs && !aDesHooks) return undefined
+  const presents = [aDesRegles ? FICHIER_REGLES : '', aDesCapteurs ? FICHIER_CAPTEURS : '', aDesHooks ? DOSSIER_HOOKS_GIT : ''].filter(Boolean)
   const texte = aDesRegles ? await $.fs.read(`${base}/${FICHIER_REGLES}`) : '{}'
-  return { racine, regles: lireRegles(texte, presents) }
+  const regles = lireRegles(texte, presents)
+  if (aDesHooks) regles.commandes_interdites.push(...COMMANDES_INTERDITES_AVEC_HOOKS)
+  return { racine, regles }
 }
 
 // Un garde-fou en panne (fichier de règles illisible) refuse au lieu de laisser passer.

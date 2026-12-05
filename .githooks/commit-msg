@@ -1,0 +1,58 @@
+#!/bin/sh
+# Conventions de commit du projet (kit-projet, skills/init-projet/git.md).
+#
+# Lancé par git à chaque commit, pour tout le monde (personne, Claude, autre IA),
+# une fois activé dans le clone par :   git config core.hooksPath .githooks
+# L'intégration continue lance le même fichier sur chaque commit d'une demande de
+# fusion : c'est la seule définition des règles.
+#
+# Réglages du projet : choisis à l'initialisation, modifiés à la main uniquement.
+COMMITS_CONVENTIONNELS=oui   # oui / non : titre « <type>(<portée>): <description> »
+BRANCHES_TYPEES=oui          # oui / non : branche « <type>/<nom-court> »
+BRANCHE_PRINCIPALE=main      # jamais vérifiée ici : sa protection se règle sur le serveur
+TYPES_DE_COMMIT="feat fix docs style refactor perf test build ci chore revert"
+TYPES_DE_BRANCHE="feat fix docs style refactor perf test build ci chore revert conception"
+LONGUEUR_MAX=72
+
+# Usage : commit-msg <fichier du message>. Variable facultative KIT_BRANCHE : la
+# branche à vérifier, pour l'intégration continue où le dépôt n'est sur aucune branche.
+
+refuser() {
+  printf 'Commit refusé par les conventions du projet (.githooks/commit-msg) :\n  %s\n' "$1" >&2
+  printf 'Voir documentation/rules.md, section « Organisation git ».\n' >&2
+  exit 1
+}
+
+fichier=${1:-}
+[ -n "$fichier" ] && [ -r "$fichier" ] || refuser "message de commit illisible (« ${fichier} »)"
+
+# Titre : première ligne non vide, hors commentaires ajoutés par git.
+titre=$(grep -v '^#' "$fichier" | sed -e 's/[[:space:]]*$//' | grep -v '^[[:space:]]*$' | head -n 1)
+[ -n "$titre" ] || refuser "message vide"
+
+if [ "$COMMITS_CONVENTIONNELS" = oui ]; then
+  case $titre in
+    'Merge '* | 'Revert "'* | 'fixup! '* | 'squash! '* | 'amend! '*) ;;  # écrits par git lui-même
+    *)
+      types=$(printf '%s' "$TYPES_DE_COMMIT" | tr -s ' ' '|')
+      printf '%s\n' "$titre" | grep -Eq "^($types)(\([^()[:space:]][^()]*\))?!?: [^[:space:]]" ||
+        refuser "le titre « $titre » ne suit pas « <type>(<portée facultative>): <description> » ; types : $TYPES_DE_COMMIT"
+      # Longueur en caractères, pas en octets : on retire les octets de suite UTF-8.
+      longueur=$(printf '%s' "$titre" | LC_ALL=C tr -d '\200-\277' | wc -c | tr -d ' ')
+      [ "$longueur" -le "$LONGUEUR_MAX" ] ||
+        refuser "le titre fait $longueur caractères, $LONGUEUR_MAX au plus"
+      ;;
+  esac
+fi
+
+if [ "$BRANCHES_TYPEES" = oui ]; then
+  # Sans branche (rebase en cours, intégration continue sans KIT_BRANCHE) : rien à vérifier.
+  branche=${KIT_BRANCHE:-$(git symbolic-ref --quiet --short HEAD 2>/dev/null)}
+  if [ -n "$branche" ] && [ "$branche" != "$BRANCHE_PRINCIPALE" ]; then
+    types=$(printf '%s' "$TYPES_DE_BRANCHE" | tr -s ' ' '|')
+    printf '%s\n' "$branche" | grep -Eq "^($types)/[a-z0-9][a-z0-9._/-]*$" ||
+      refuser "la branche « $branche » ne suit pas « <type>/<nom-court> » (minuscules, chiffres, tirets) ; types : $TYPES_DE_BRANCHE. Renommer : git branch -m <type>/<nom-court>"
+  fi
+fi
+
+exit 0

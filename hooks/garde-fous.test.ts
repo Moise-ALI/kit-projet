@@ -124,3 +124,67 @@ test('un fichier de règles illisible bloque au lieu de laisser passer', async (
   expect(commande.deny).toContain('en panne')
   expect(executes).toEqual([])
 })
+
+// Un projet qui n'a que des hooks git (.githooks/commit-msg), sans garde-fous.json.
+function projetAvecHooks(on: any) {
+  const executes: string[] = []
+  on('session.cwd', () => ({ value: RACINE }))
+  on('fs.exists', (_: any, e: any) => ({ value: e.path.replace(/\\/g, '/').endsWith('.githooks/commit-msg') }))
+  on('fs.read', () => ({ value: '' }))
+  on('tool.call', (_: any, e: any) => {
+    executes.push(e.command ?? e.file_path)
+    return { result: {} }
+  })
+  return executes
+}
+
+test('les hooks git du projet ne se modifient pas, mais se versionnent et se rendent exécutables', async ($, on) => {
+  const executes = projetAvecHooks(on)
+
+  const ecriture = await $.tool.call({ tool: 'Edit', file_path: `${RACINE}/.githooks/commit-msg`, old_string: 'oui', new_string: 'non' })
+  const sed = await $.tool.call({ tool: 'Bash', command: "sed -i 's/=oui/=non/' .githooks/commit-msg" })
+  const ajout = await $.tool.call({ tool: 'Bash', command: 'git add .githooks/commit-msg' })
+  const executable = await $.tool.call({ tool: 'Bash', command: 'chmod +x .githooks/commit-msg' })
+
+  expect(ecriture.deny).toContain('à la main')
+  expect(sed.deny).toContain('à la main')
+  expect(ajout.deny).toBeUndefined()
+  expect(executable.deny).toBeUndefined()
+  expect(executes).toEqual(['git add .githooks/commit-msg', 'chmod +x .githooks/commit-msg'])
+})
+
+test('avec des hooks git, les contourner ou les débrancher est refusé', async ($, on) => {
+  const executes = projetAvecHooks(on)
+  const refusees = [
+    'git commit --no-verify -m "x"',
+    'git commit -n -m "x"',
+    'git commit -nm "x"',
+    'git push --no-verify',
+    'git config --unset core.hooksPath',
+    'git config core.hooksPath /dev/null',
+    'git -c core.hooksPath=autre commit -m "x"',
+    'git config core.hooksPath ""',
+  ]
+  for (const command of refusees) {
+    const fait = await $.tool.call({ tool: 'Bash', command })
+    expect(fait.deny).toContain('ne se contournent pas')
+  }
+  const permises = [
+    'git config core.hooksPath .githooks',
+    'git -c core.hooksPath=.githooks commit -m "feat: x"',
+    'git config --get core.hooksPath',
+    'git commit -m "feat: ajouter une option"',
+    'git commit --amend --no-edit',
+  ]
+  for (const command of permises) await $.tool.call({ tool: 'Bash', command })
+  expect(executes).toEqual(permises)
+})
+
+test('sans hooks git, ces commandes ne sont pas concernées', async ($, on) => {
+  const executes = projet(on, REGLES)
+
+  await $.tool.call({ tool: 'Bash', command: 'git commit --no-verify -m "x"' })
+  await $.tool.call({ tool: 'Bash', command: 'git config --unset core.hooksPath' })
+
+  expect(executes).toHaveLength(2)
+})

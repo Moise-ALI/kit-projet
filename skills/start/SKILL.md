@@ -13,7 +13,7 @@ Lis dans cet ordre, sans en sauter :
 
 Puis lance `git log --format="%ad %s" --date=short -10`. Si des commits sont plus récents que la dernière ligne de `history.md`, c'est une dérive : signale-la en une ligne et propose de la rattraper (une ligne par tâche, pas par commit).
 
-Lance aussi `git status --short`. Du travail non commité qui ne relève d'aucune tâche en cours se mélangerait au diff de la prochaine : signale-le dans **Alertes** et propose de le commiter à part avant de commencer.
+Lance aussi `git status --short`. Du travail non commité qui ne relève d'aucune tâche en cours se mélangerait au diff de la prochaine : signale-le dans **Alertes** et propose de le commiter à part avant de commencer (message et branche selon « Organisation git » de `rules.md`).
 
 Travail en parallèle (tâches déclarées avec `branche:`) : chaque branche a sa copie de `tasks.md`. Pour la vue d'ensemble, récupérer d'abord l'état du serveur (`git fetch --prune` ; en cas d'échec, le signaler dans **Alertes** : la vue peut être incomplète), puis lister les branches actives (`git for-each-ref --sort=-committerdate --count=20 refs/heads refs/remotes --format="%(refname:short)"`), lire la section « En cours » de chacune (`git show <branche>:documentation/pilotage/tasks.md`) et en faire la ligne **Équipe**. La « Prochaine étape » ne propose jamais une tâche du backlog déjà en cours sur une autre branche. Sur la branche courante, ne reprendre que la tâche qui y est déclarée, nom de branche comparé en entier.
 

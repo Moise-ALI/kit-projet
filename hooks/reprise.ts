@@ -6,6 +6,7 @@ import type { Register } from 'claude-code'
 const TACHES = 'documentation/pilotage/tasks.md'
 const HISTORIQUE = 'documentation/pilotage/history.md'
 const ANCIEN_DOSSIER = 'claude/tasks.md'
+const HOOK_GIT = '.githooks/commit-msg'
 const LONGUEUR_MAX_DES_TACHES = 150
 const LIGNES_MAX_DE_LA_TACHE = 12
 
@@ -54,7 +55,7 @@ export function tacheDeLaBranche(enCours: string[], branche?: string): string[] 
   return [`Aucune tâche en cours pour la branche ${branche} ; tâches déclarées sur d'autres branches :`, ...taches.map(t => t[0])]
 }
 
-export function resumerPilotage(taches: string, historique: string, branche?: string): string {
+export function resumerPilotage(taches: string, historique: string, branche?: string, alertes: string[] = []): string {
   const enCours = tacheDeLaBranche(section(taches, 'En cours'), branche)
   const etapeSuivante = enCours.find(ligne => /^\s*- \[ \]/.test(ligne))
   const bugsOuverts = section(taches, 'Bugs ouverts').filter(ligne => /^- \[ \]/.test(ligne)).length
@@ -66,6 +67,7 @@ export function resumerPilotage(taches: string, historique: string, branche?: st
     `Bugs ouverts : ${bugsOuverts}`,
     `Dernière action : ${derniereAction(historique)}`,
     estTropLong ? `Alerte : ${TACHES} dépasse ${LONGUEUR_MAX_DES_TACHES} lignes, proposer d'archiver les tâches terminées.` : '',
+    ...alertes.map(alerte => `Alerte : ${alerte}`),
     `Cet état date de l'ouverture de la session : relire ${TACHES} avant d'agir. Au premier échange, le rappeler à l'utilisateur en une ou deux lignes s'il reprend le travail. /kit:start fait le point complet (dérive avec git, travail non commité).`,
   ].filter(Boolean).join('\n')
 }
@@ -84,10 +86,25 @@ async function brancheCourante($: any): Promise<string | undefined> {
   }
 }
 
+// Un hook git n'agit que si le clone l'a activé : un clone neuf ne l'a jamais fait.
+async function alerteHooksInactifs($: any, racine: string): Promise<string | undefined> {
+  if (!(await $.fs.exists(`${racine}/${HOOK_GIT}`))) return undefined
+  try {
+    const fin = await $.process.run(['git', 'config', '--get', 'core.hooksPath'], { timeoutMs: 3000 })
+    if (/^\.githooks\/?$/.test(String(fin.stdout ?? '').trim())) return undefined
+  } catch {
+    // git introuvable : on ne peut pas vérifier, on prévient.
+  }
+  return "les hooks git du projet (.githooks/) ne sont pas activés dans ce clone : les conventions de commit ne sont pas vérifiées. Proposer à l'utilisateur `git config core.hooksPath .githooks`."
+}
+
 async function etatDuProjet($: any): Promise<string | undefined> {
   const racine = (await $.session.cwd()).replace(/\\/g, '/').replace(/\/+$/, '')
   const taches = await lireSiPresent($, `${racine}/${TACHES}`)
-  if (taches !== undefined) return resumerPilotage(taches, (await lireSiPresent($, `${racine}/${HISTORIQUE}`)) ?? '', await brancheCourante($))
+  if (taches !== undefined) {
+    const alertes = [await alerteHooksInactifs($, racine)].filter((alerte): alerte is string => alerte !== undefined)
+    return resumerPilotage(taches, (await lireSiPresent($, `${racine}/${HISTORIQUE}`)) ?? '', await brancheCourante($), alertes)
+  }
   const aUnAncienDossier = await $.fs.exists(`${racine}/${ANCIEN_DOSSIER}`)
   return aUnAncienDossier
     ? "# Projet à migrer (plugin kit)\nCe projet a encore l'ancien dossier `claude/`. Proposer `/kit:init-projet` (migration vers `documentation/`) avant de travailler."

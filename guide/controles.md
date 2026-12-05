@@ -1,6 +1,6 @@
 # Les contrôles automatiques
 
-Le kit règle d'abord ce que l'IA a le droit de faire, puis ajoute quatre mécanismes qui fonctionnent sans qu'on y pense. Les garde-fous et les capteurs sont facultatifs : sans leur fichier, rien n'est bloqué ni lancé.
+Le kit règle d'abord ce que l'IA a le droit de faire, puis ajoute cinq mécanismes qui fonctionnent sans qu'on y pense. Les garde-fous, le hook git et les capteurs sont facultatifs : sans leur fichier, rien n'est bloqué ni lancé.
 
 ## Autonomie de l'IA
 
@@ -69,6 +69,10 @@ Limite : le contrôle porte sur les outils de Claude Code. Une commande qui atte
 Les commandes sont lancées sans shell (une liste d'arguments, sans `|` ni `&&`) : la même écriture fonctionne sous Windows, macOS et Linux. `/kit:init-projet` propose des capteurs adaptés aux technologies du projet, après avoir vérifié que chaque outil est installé et passe sur le code actuel.
 
 Comme les garde-fous, ce fichier fait exécuter des commandes sur votre machine : il ne se modifie qu'à la main, et il se relit avant d'ouvrir un projet qu'on n'a pas écrit soi-même.
+
+## Conventions git : commits et branches
+
+Le hook git `.githooks/commit-msg` vérifie, à chaque commit et pour tout le monde, le format du message (Conventional Commits) et le nom de la branche (`<type>/<nom-court>`), selon les réglages en tête du fichier. Git le lance lui-même une fois le hook activé dans le clone ; la reprise de session signale un clone où il ne l'est pas. Comme les garde-fous, il ne se modifie qu'à la main, et le plugin refuse à l'IA de le contourner (`--no-verify`) ou de le débrancher (`core.hooksPath`). Détail : [Git](git.md).
 
 ## Relecteurs : un regard neuf
 

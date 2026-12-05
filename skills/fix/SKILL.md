@@ -10,4 +10,4 @@ argument-hint: <ce qui est à corriger>
 2. Corriger dans le respect de `documentation/rules.md`.
 3. Vérifier (lancer, tester, recharger la page) et le dire.
 4. Ajouter une ligne dans `documentation/pilotage/history.md` : `| AAAA-MM-JJ | Correctif : <quoi> | <cause + correction en une phrase> |`.
-5. Proposer un commit, dans la langue de commit de l'utilisateur, qui dit quoi et pourquoi (pas « [FIX] hotfix »).
+5. Proposer un commit au format de « Organisation git » dans `rules.md` (Conventional Commits : `fix(<portée>): <ce qui est corrigé>`, corps qui dit la cause), dans la langue de commit du projet ; jamais « [FIX] hotfix ». Si le projet travaille par branche, le correctif a sa branche `fix/<nom-court>` et suit l'intégration de `finish/integrer.md`.

@@ -9,6 +9,7 @@ Ce guide explique ce que le kit apporte et comment s'en servir au quotidien. Il 
 | [Le cycle de travail](cycle.md) | Les commandes du quotidien : reprendre, planifier, avancer, faire relire, clore |
 | [Le dossier documentation/](documentation.md) | À quoi sert chaque fichier, qui l'écrit, quand le mettre à jour |
 | [Les contrôles automatiques](controles.md) | Autonomie de l'IA, garde-fous, capteurs, relecteurs, reprise de session |
+| [Git](git.md) | Branches, messages de commit, demandes de fusion, intégration continue : ce que le kit demande et vérifie |
 | [Outiller un projet](outillage.md) | Skills, sous-agents, MCP, plugins : quoi ajouter, et si ça vaut le coup |
 | [Les grands projets](grands-projets.md) | Modules, conception, travail en parallèle, livraison, équipe d'agents |
 | [Avec une autre IA](autres-ia.md) | Suivre la méthode avec Codex, Cursor, Copilot… ou sans IA |

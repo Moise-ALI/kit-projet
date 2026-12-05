@@ -8,7 +8,7 @@ Sujet : $ARGUMENTS
 
 Une conception se fait **avant** le plan d'implémentation, quand se tromper coûterait cher. Pour une fonctionnalité simple, la fiche de `/kit:feature` suffit : le dire et ne pas alourdir.
 
-**Travail en parallèle** : la conception se fait sur sa propre branche (`conception-<sujet>`), déclarée et intégrée comme une tâche (`finish/integrer.md`) ; ses décisions y prennent un numéro provisoire étiqueté `D-?<branche>-<n>`.
+**Travail en parallèle** : la conception se fait sur sa propre branche (`conception/<sujet>`), déclarée et intégrée comme une tâche (`finish/integrer.md`) ; ses décisions y prennent un numéro provisoire étiqueté par le nom de la branche, `D-?conception-<sujet>-<n>`.
 
 **Reprendre** : si `documentation/conception/<sujet>.md` existe déjà, ne pas recommencer ; repartir de son statut (en cours → compléter ; en critique → traiter les objections sans réponse ; validé → proposer une révision seulement si quelque chose a changé).
 

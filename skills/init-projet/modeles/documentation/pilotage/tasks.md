@@ -6,7 +6,7 @@
 
 <!-- Une seule tâche à la fois. Travail en parallèle : une tâche par branche, et sur chaque branche
 cette section ne contient que la tâche de la branche (la vue d'ensemble se lit avec /kit:start). Format :
-- <Titre> — par: <prénom> — branche: <nom-de-branche> — voir `documentation/features/<nom>.md`
+- <Titre> — par: <prénom> — branche: <nom-de-branche, ex. feat/export-pdf> — voir `documentation/features/<nom>.md`
   - [ ] Étape 1 — …
 Projet mené seul sur une seule branche : « par » et « branche » sont facultatifs. -->
 

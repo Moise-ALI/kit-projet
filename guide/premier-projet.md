@@ -50,7 +50,7 @@ Si le projet a déjà un dossier `documentation/` sans rapport avec le kit (docu
 
 ## Ensuite
 
-Proposer un commit « Documentation et pilotage du projet » qui ne contient que ces fichiers : le dossier `documentation/` est versionné avec le code, c'est ce qui permet à n'importe qui (vous sur une autre machine, un collègue, une autre IA) de reprendre le projet.
+Proposer un commit qui ne contient que ces fichiers (« docs: mettre en place le pilotage du projet » si le projet a choisi Conventional Commits) : le dossier `documentation/` est versionné avec le code, c'est ce qui permet à n'importe qui (vous sur une autre machine, un collègue, une autre IA) de reprendre le projet.
 
 Puis passer au [cycle de travail](cycle.md) : `/kit:feature <nom>` pour la première fonctionnalité du jalon 1.
 

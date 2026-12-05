@@ -24,7 +24,7 @@
 
 ## Git
 
-- Messages de commit en <langue> : titre qui dit quoi (≤ 72 caractères) + corps qui dit pourquoi.
+- Messages de commit en <langue>, au format du projet (`documentation/rules.md` → « Organisation git ») ; à défaut, celui que suit déjà `git log`, sinon titre qui dit quoi (≤ 72 caractères) + corps qui dit pourquoi.
 - Jamais de secret, de donnée personnelle ou de donnée d'un employeur dans un dépôt public ou dans le kit.
 - Ne pas committer ni pousser sans mon accord.
 

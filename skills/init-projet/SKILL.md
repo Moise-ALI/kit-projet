@@ -12,7 +12,7 @@ Les modèles sont dans le dossier `modeles/` à côté de ce fichier. Ils sont g
 - **Nouveau** : ni `AGENTS.md` ni `documentation/` → créer tout.
 - **Existant sans système** : du contenu mais pas de `documentation/` → créer tout, en analysant l'existant (étape 3).
 - **Migration** : un ancien dossier `claude/` existe → suivre `migration.md` (dans ce dossier).
-- **Mise à niveau** : le projet est déjà équipé par le kit (`AGENTS.md` et `documentation/pilotage/` présents) → comparer chaque fichier au modèle actuel de `modeles/` : sections et fichiers manquants, `AGENTS.md` et `CLAUDE.md` du projet en retard sur le modèle (garder tout ce qui est propre au projet). Montrer la liste des écarts, appliquer ceux que l'utilisateur accepte, sans toucher au contenu rédigé, puis proposer un commit « Mise à niveau du pilotage (kit <version>) ».
+- **Mise à niveau** : le projet est déjà équipé par le kit (`AGENTS.md` et `documentation/pilotage/` présents) → comparer chaque fichier au modèle actuel de `modeles/` : sections et fichiers manquants, `AGENTS.md` et `CLAUDE.md` du projet en retard sur le modèle (garder tout ce qui est propre au projet). Une section « Organisation git » absente de `rules.md` se règle avec `git.md` (questions comprises). Montrer la liste des écarts, appliquer ceux que l'utilisateur accepte, sans toucher au contenu rédigé, puis proposer un commit au format du projet (`docs: mettre à niveau le pilotage (kit <version>)` avec Conventional Commits), sur une branche `docs/pilotage-kit-<version>` si la branche principale est protégée sur le serveur.
 - **Dossier `documentation/` déjà présent mais sans rapport avec le kit** (documentation utilisateur, par exemple) : ne rien écraser ; proposer d'y ajouter les fichiers du kit à côté de l'existant, et demander.
 
 Annoncer le mode choisi et le plan avant d'écrire quoi que ce soit.
@@ -30,6 +30,7 @@ documentation/dev.md                   ← installation, variables (noms seuleme
 documentation/rules.md                 ← interdictions, obligations, source de vérité, périmètre
 documentation/garde-fous.json          ← règles inviolables, imposées par le plugin (seulement s'il y en a)
 documentation/capteurs.json            ← contrôles automatiques : après modification, avant commit (seulement s'il y en a)
+.githooks/commit-msg                   ← conventions de commit et de branche, vérifiées par git (seulement si le projet en retient, voir git.md)
 documentation/outillage.md             ← skills, agents, MCP, plugins du projet et pourquoi (créé par /kit:outiller)
 documentation/questions.md             ← questions pour les responsables fonctionnels
 documentation/features/_template.md    ← modèle de fiche
@@ -71,11 +72,12 @@ Les modèles sont neutres ; pour un serveur, les remplir ainsi :
 4. Créer une fiche `features/<nom>.md` par grande fonctionnalité existante (statut ✅).
 5. Reconstituer `history.md` depuis `git log` si l'historique git existe (regrouper par tâche, pas un commit par ligne).
 6. Proposer les **capteurs** du projet en suivant `capteurs.md` (dans ce dossier).
-7. Lister ce qui n'a pas pu être déduit et **poser les questions** à l'utilisateur.
+7. Régler l'**organisation git** en suivant `git.md` (dans ce dossier) : hébergement, branche principale, travail direct ou une branche par tâche, format des commits, intégration continue. Rien n'est imposé : on regarde l'existant, on demande, on note le choix dans `rules.md`.
+8. Lister ce qui n'a pas pu être déduit et **poser les questions** à l'utilisateur.
 
 ## 4. Terminer
 
 - Vérifier qu'aucun fichier ne contient encore de texte entre `<…>` laissé par un modèle, sauf la section « Autonomie de l'IA » de `rules.md`, que remplit `/kit:autonomie`.
 - **Cadrage** : ne pas remplir `cadrage.md` par déduction. Pour un projet nouveau, enchaîner sur `/kit:cadrage` (il propose `/kit:autonomie` à la fin) ; pour un projet existant, proposer `/kit:autonomie` d'abord, puis le cadrage, puis `/kit:outiller`. Même sans cadrage, copier `cadrage.md` avec au moins la section Exigences de qualité remplie par les exigences par défaut du type de projet (`skills/cadrage/exigences-par-defaut.md`, validées par l'utilisateur) et l'État du cadrage (phase 7 cochée) : tests, sécurité, accessibilité et adaptation aux écrans sont exigés dès le départ.
 - Résumer ce qui a été créé, les questions en suspens, et rappeler le cycle : `/kit:cadrage` (une fois, puis à chaque fin de jalon), puis `/kit:start` → `/kit:feature` → `/kit:continue` → `/kit:validate` → `/kit:finish` (et `/kit:bug`, `/kit:fix`), et `/kit:aide` en cas de doute.
-- Proposer un commit « Documentation et pilotage du projet » contenant uniquement ces fichiers.
+- Proposer un commit contenant uniquement ces fichiers, au format retenu (« docs: mettre en place le pilotage du projet » avec Conventional Commits, « Documentation et pilotage du projet » sinon) ; sur une branche `docs/pilotage-kit` si le projet travaille par branche et que sa branche principale a déjà des commits (`git.md`).

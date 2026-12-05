@@ -1,0 +1,55 @@
+# Contrôles du kit : validation du plugin, tests des hooks, et conventions de
+# commit sur chaque demande de fusion. Mêmes commandes qu'en local (README).
+name: Contrôles
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Version fixée : une nouvelle version du CLI ne casse pas la CI à l'improviste.
+      # La relever volontairement, dans un commit « ci: », après avoir lancé les tests en local.
+      - name: Installer Claude Code
+        run: npm install --global @anthropic-ai/claude-code@2.1.337
+      - name: Valider le plugin
+        run: claude plugin validate .
+      - name: Tests des hooks du plugin
+        run: claude plugin test .
+
+  hook-git:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests du hook commit-msg (vrais commits)
+        run: sh skills/init-projet/modeles/githooks/commit-msg.test.sh
+      - name: Le hook du kit est bien celui qu'il distribue
+        run: |
+          cmp skills/init-projet/modeles/githooks/commit-msg .githooks/commit-msg
+          cmp skills/init-projet/modeles/githooks/verifier-demande.sh .githooks/verifier-demande.sh
+
+  convention-des-commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Commits et titre de la demande
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          TETE: ${{ github.event.pull_request.head.sha }}
+          BRANCHE: ${{ github.head_ref }}
+          TITRE_PR: ${{ github.event.pull_request.title }}
+        run: sh .githooks/verifier-demande.sh

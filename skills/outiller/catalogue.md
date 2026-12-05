@@ -35,6 +35,8 @@ Les mêmes contrôles que les capteurs `avant_commit`, lancés sur le serveur de
 
 - **Vaut le coup** : projet à plusieurs, ou branche principale protégée ; c'est la seule barrière qui tient pour tout le monde, IA ou non.
 - **Plus tard** : projet solo au tout début.
+- **Sans objet** : code hébergé nulle part, ou sur un serveur sans intégration continue ; les capteurs `avant_commit` en tiennent lieu.
+- Mise en place : `integration-continue.md` (GitHub Actions, GitLab CI, contrôle de la convention des commits).
 
 ## Skill de projet
 
