@@ -2,6 +2,19 @@
 
 La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changement qui oblige les utilisateurs à agir → X.0.0.
 
+## 2.2.0 — 2026-12-05
+
+L'organisation git choisie au lancement : branches, commits, demandes de fusion et intégration continue, sans imposer d'outil.
+
+- **Organisation git demandée, pas imposée** : `/kit:init-projet` regarde l'existant (serveur, branche principale, convention déjà suivie, outils `gh`/`glab`) puis pose quatre questions : hébergement (GitHub, GitLab, autre, aucun), manière de travailler (directement sur la branche principale ou une branche par tâche), format des commits, intégration continue. Recommandation selon le projet, réponses notées dans la nouvelle section « Organisation git » de `rules.md`. Procédure et conventions : `skills/init-projet/git.md`. Un projet déjà équipé se règle en mode « mise à niveau ».
+- **Conventional Commits** : `<type>(<portée>): <description>` dans la langue de commit du projet, corps qui dit pourquoi, ligne `Réf :` vers la fiche, les exigences et le ticket. `/kit:finish`, `/kit:fix`, le modèle `AGENTS.md` et les préférences globales suivent le format du projet.
+- **Branches typées** : `<type>/<nom-court>` (`feat/export-pdf`, `conception/architecture-initiale`, au lieu de `conception-<sujet>`) ; les numéros provisoires prennent le nom court (`D-?export-pdf-1`).
+- **Conventions vérifiées par le plugin** : nouveau module `hooks/conventions-git.ts`, piloté par `documentation/git.json` (modèle `git.exemple.json`). Avant chaque commit et chaque création de branche : titre conventionnel de 72 caractères au plus, nom de branche typé, pas de commit direct sur la branche principale (sauf le premier commit d'un dépôt vide). Bash et PowerShell, messages en `-m`, here-doc ou here-string ; messages écrits par git (fusion, `Revert`, `fixup!`) toujours acceptés. Chaque règle est facultative, sans fichier rien n'est vérifié, un fichier illisible bloque. Douze tests ajoutés.
+- **Demandes de fusion** : modèle `modeles/demande-de-fusion.md` (quoi et pourquoi, références, critères prouvés, relectures, impacts, pilotage), installé dans `.github/` ou `.gitlab/` selon l'hébergement. `finish/integrer.md` la remplit et la crée avec `gh` ou `glab` si l'autonomie le permet, sinon donne le texte à coller ; sans serveur, fusion locale. Si les commits directs sur la branche principale sont interdits, l'attribution des numéros définitifs passe par une branche `chore/numeros-<nom-court>`.
+- **Intégration continue** : `skills/outiller/integration-continue.md`, modèles GitHub Actions et GitLab CI qui relancent les capteurs `avant_commit` (rien de plus que ce qui se lance en local) et, en option, vérifient les messages de commit d'une demande de fusion. Sans serveur, les capteurs en tiennent lieu.
+- **Le kit a sa propre intégration continue** (`.github/workflows/controles.yml`) : `claude plugin validate .`, `claude plugin test .` et la convention des commits sur chaque demande de fusion. Ses commits suivent désormais Conventional Commits.
+- Guide : nouvelle page `git.md` ; `controles.md`, `grands-projets.md`, `README.md` mis à jour.
+
 ## 2.1.0 — 2026-12-01
 
 Les grands projets : ce que le kit ajoute quand un projet grandit, sans rien changer pour les petits.

@@ -1,0 +1,6 @@
+{
+  "branche_principale": "main",
+  "commits_conventionnels": true,
+  "branches_typees": true,
+  "commits_sur_principale": false
+}

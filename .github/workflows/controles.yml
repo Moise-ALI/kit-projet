@@ -1,0 +1,50 @@
+# Contrôles du kit : validation du plugin et tests des hooks, à chaque push sur
+# main et à chaque demande de fusion. Mêmes commandes qu'en local (README).
+name: Contrôles
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer Claude Code
+        run: npm install --global @anthropic-ai/claude-code
+      - name: Valider le plugin
+        run: claude plugin validate .
+      - name: Tests des hooks
+        run: claude plugin test .
+
+  convention-des-commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Titres de commit conventionnels
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          TETE: ${{ github.event.pull_request.head.sha }}
+          TITRE_PR: ${{ github.event.pull_request.title }}
+        run: |
+          motif='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^()[:space:]][^()]*\))?!?: [^[:space:]]'
+          git_lui_meme='^(Merge |Revert "|fixup! |squash! |amend! )'
+          erreurs=0
+          while IFS= read -r titre; do
+            if ! grep -Eq "$motif" <<<"$titre" && ! grep -Eq "$git_lui_meme" <<<"$titre"; then
+              echo "::error::Commit hors convention : $titre"; erreurs=1
+            fi
+          done < <(git log --format=%s "$BASE..$TETE"; printf '%s\n' "$TITRE_PR")
+          exit $erreurs

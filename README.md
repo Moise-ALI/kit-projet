@@ -5,7 +5,8 @@ Un kit de gestion de projet pour les assistants IA de code, outillé pour Claude
 - un **cadrage guidé** au démarrage, même quand l'idée est encore floue ;
 - un dossier **`documentation/` versionné**, qui sert à la fois de documentation pour l'équipe, de mémoire du projet et de consignes pour l'IA ;
 - un **cycle de travail** simple : une fonctionnalité à la fois, planifiée, relue, tracée ;
-- des **contrôles automatiques** : fichiers et commandes interdits, vérifications après chaque modification, relecture qualité et sécurité.
+- des **contrôles automatiques** : fichiers et commandes interdits, vérifications après chaque modification, relecture qualité et sécurité ;
+- une **organisation git choisie au lancement** : avec ou sans serveur de code, branches par tâche, Conventional Commits, demandes de fusion et intégration continue.
 
 Il fonctionne sous Windows, macOS et Linux. La méthode (`AGENTS.md` + `documentation/`) sert aussi avec d'autres assistants ; les commandes et les contrôles sont propres à Claude Code.
 
@@ -64,7 +65,7 @@ guide/            mode d'emploi pour les utilisateurs
 skills/           une commande par dossier (SKILL.md)
   init-projet/modeles/   fichiers copiés dans chaque projet (AGENTS.md, CLAUDE.md, documentation/)
 agents/           sous-agents : relecteur, securite, explorateur, contradicteur, testeur, ux, exploitation
-hooks/            kit.ts (point d'entrée) → garde-fous.ts, capteurs.ts, reprise.ts (+ leurs tests)
+hooks/            kit.ts (point d'entrée) → garde-fous.ts, conventions-git.ts, capteurs.ts, reprise.ts (+ leurs tests)
 global/CLAUDE.md  modèle des préférences personnelles, rempli par /kit:installer
 CHANGELOG.md      journal des versions
 ```
@@ -73,6 +74,6 @@ CHANGELOG.md      journal des versions
 
 Le kit a un mainteneur, qui le fait évoluer avec `/kit:retour`. Les autres utilisateurs gardent leurs ajustements chez eux (`~/.claude/`) ou proposent une idée au mainteneur : voir [guide/faq.md](guide/faq.md).
 
-Pour le mainteneur : `claude plugin validate .` et `claude plugin test .` (tests des hooks) avant chaque version ; toute évolution visible des utilisateurs met à jour `guide/` dans le même commit.
+Pour le mainteneur : `claude plugin validate .` et `claude plugin test .` (tests des hooks) avant chaque version, relancés par l'intégration continue à chaque push et demande de fusion ; toute évolution visible des utilisateurs met à jour `guide/` dans le même commit. Messages de commit au format Conventional Commits, vérifié sur chaque demande de fusion.
 
 Règle : le kit ne contient que de la **méthode**. Aucun nom, préférence personnelle, donnée ou secret propre à une personne, un projet ou un employeur.

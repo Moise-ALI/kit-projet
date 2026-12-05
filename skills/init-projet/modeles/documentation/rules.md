@@ -13,9 +13,20 @@
 - Cocher les étapes dans `documentation/pilotage/tasks.md` au fur et à mesure, pas à la fin.
 - Noter toute décision d'architecture non triviale dans `documentation/architecture.md` (Décisions).
 - Mettre à jour `documentation/context.md` si un comportement global change.
-- Message de commit qui dit **quoi et pourquoi**, dans la langue choisie pour le projet : <langue> (pas « fix », « hotfix »).
-- <Travail en parallèle, s'il y a lieu : branche principale, mise à jour des branches par rebase ou par fusion, demande de fusion relue ou non>
+- Commits, branches et demandes de fusion selon la section « Organisation git » ci-dessous.
 - <Obligations propres au projet>
+
+## Organisation git
+
+<Réglée par `/kit:init-projet` (procédure `skills/init-projet/git.md` du kit). Avec Claude Code, les conventions cochées dans `documentation/git.json` sont vérifiées par le plugin avant chaque commit et chaque création de branche ; toute autre IA et toute personne les suivent de la même façon.>
+
+- Hébergement : <GitHub / GitLab / autre serveur / aucun>
+- Branche principale : <main>
+- Manière de travailler : <directement sur la branche principale / une branche par tâche, fusionnée par demande de fusion (relue par : …)>
+- Mise à jour d'une branche de tâche : <fusion de la branche principale / rebase>
+- Messages de commit : <Conventional Commits — `<type>(<portée>): <description>`, description en <langue>, corps qui dit pourquoi, ligne `Réf :` vers la fiche et les exigences / libres : titre qui dit quoi (≤ 72 caractères), corps qui dit pourquoi, en <langue> (pas « fix », « hotfix »)>
+- Noms de branche : <`<type>/<nom-court>` (`feat/export-pdf`, `fix/tri-releves`) / libres>
+- Intégration continue : <ce qui tourne, à quel moment, exigé ou non avant fusion / aucune : les contrôles `avant_commit` en tiennent lieu>
 
 ## Lisibilité — le projet doit rester maintenable sans IA
 
