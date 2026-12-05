@@ -37,27 +37,27 @@ Le kit installe un modèle de demande de fusion (`.github/pull_request_template.
 
 ## Le contrôle automatique
 
-Quand le projet retient des conventions, elles sont écrites dans `documentation/git.json` :
+Quand le projet retient des conventions, le kit installe un **hook git**, `.githooks/commit-msg` : un petit script versionné avec le projet, que git lance lui-même à chaque commit. Il vérifie le titre du message et le nom de la branche, et refuse le commit avec la raison s'ils ne suivent pas les conventions. Il s'applique à **tout le monde** (vous, Claude, une autre IA, un collègue) et fonctionne sous Windows, macOS et Linux.
 
-```json
-{
-  "branche_principale": "main",
-  "commits_conventionnels": true,
-  "branches_typees": true,
-  "commits_sur_principale": false
-}
+Ses réglages sont en tête du fichier :
+
+```sh
+COMMITS_CONVENTIONNELS=oui
+BRANCHES_TYPEES=oui
+BRANCHE_PRINCIPALE=main
+TYPES_DE_COMMIT="feat fix docs style refactor perf test build ci chore revert"
 ```
 
-Le plugin vérifie alors, avant que la commande ne parte :
+- **Chaque clone l'active une fois** : `git config core.hooksPath .githooks`. `/kit:init-projet` le fait ; sur un autre poste, la reprise de session vous le rappelle tant que ce n'est pas fait.
+- **L'IA ne peut ni le modifier, ni le contourner** (`--no-verify`), ni le débrancher : le plugin le refuse. Vous seul changez ses réglages, à la main.
+- Les messages écrits par git lui-même (fusion, annulation, `fixup!`) passent toujours.
 
-- le titre de chaque commit (`commits_conventionnels`) ;
-- le nom de chaque branche créée (`branches_typees`) ;
-- qu'aucun commit ne se fait directement sur la branche principale (`commits_sur_principale: false`), sauf le tout premier commit d'un dépôt vide.
+## La branche principale
 
-Chaque règle est facultative. Sans le fichier, rien n'est vérifié. Les messages écrits par git lui-même (fusion, annulation, `fixup!`) passent toujours. Comme pour les garde-fous, le contrôle porte sur les commandes lancées par Claude Code : pour une règle qui tient face à tout le monde, c'est l'intégration continue qui la vérifie.
+Le kit ne bloque pas les commits sur la branche principale depuis votre poste : livraisons, mises à niveau ou résolution de conflits en ont parfois besoin. Avec un serveur de code, c'est **le serveur** qui protège la branche principale (Settings → Branches sur GitHub, Settings → Repository → Protected branches sur GitLab) : pas de push direct, intégration continue exigée avant toute fusion. Cette règle s'applique à tout le monde et ne se contourne pas ; c'est un réglage que vous faites vous-même, pas l'IA.
+
+Une fois la branche protégée, ce qui doit aller sur la branche principale (livraison, numéros définitifs) passe par une courte demande de fusion : le kit s'en charge.
 
 ## L'intégration continue
 
-Elle relance sur le serveur, à chaque push et à chaque demande de fusion, **les mêmes contrôles que vos capteurs `avant_commit`** : rien de plus que ce que vous pouvez lancer chez vous. `/kit:outiller` l'écrit pour GitHub Actions ou GitLab CI, avec en option la vérification des messages de commit, puis la fait tourner une première fois sur une demande de fusion pour la voir passer.
-
-Pour rendre ces contrôles obligatoires avant toute fusion, protégez la branche principale dans les réglages du dépôt. C'est un réglage que vous faites vous-même, pas l'IA.
+Elle relance sur le serveur, à chaque push et à chaque demande de fusion, **les mêmes contrôles que vos capteurs `avant_commit`** : rien de plus que ce que vous pouvez lancer chez vous. Avec un hook git, elle vérifie aussi chaque commit et le titre de la demande **avec ce même hook** : une seule définition des règles, et les commits faits sans le hook sont rattrapés. `/kit:outiller` l'écrit pour GitHub Actions ou GitLab CI, puis la fait tourner une première fois sur une demande de fusion pour la voir passer.

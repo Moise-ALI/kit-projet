@@ -144,3 +144,33 @@ test('une seule tâche en cours, déclarée sur une autre branche, n\'est pas pr
   expect(texte).toContain('Aucune tâche en cours pour la branche import-excel')
   expect(texte).not.toContain('Prochaine étape : - [ ] Étape 2')
 })
+
+// git répond selon la question : la branche, ou le réglage core.hooksPath.
+const git = (on: any, hooksPath: string) =>
+  on('process.run', (_: any, e: any) => ({
+    value: { exitCode: e.argv.includes('core.hooksPath') && !hooksPath ? 1 : 0, stdout: e.argv.includes('core.hooksPath') ? `${hooksPath}\n` : 'main\n', stderr: '' },
+  }))
+
+test('des hooks git présents mais pas activés dans le clone déclenchent une alerte', async ($, on) => {
+  projet(on, { 'documentation/pilotage/tasks.md': TACHES, '.githooks/commit-msg': '#!/bin/sh' })
+  git(on, '')
+
+  const texte = await reprise($)
+
+  expect(texte).toContain('Alerte : les hooks git du projet (.githooks/) ne sont pas activés')
+  expect(texte).toContain('git config core.hooksPath .githooks')
+})
+
+test('des hooks git activés, ou absents, ne déclenchent pas d\'alerte', async ($, on) => {
+  projet(on, { 'documentation/pilotage/tasks.md': TACHES, '.githooks/commit-msg': '#!/bin/sh' })
+  git(on, '.githooks')
+
+  expect(await reprise($)).not.toContain('hooks git')
+})
+
+test('sans hooks git dans le projet, rien n\'est vérifié', async ($, on) => {
+  projet(on, { 'documentation/pilotage/tasks.md': TACHES })
+  git(on, '')
+
+  expect(await reprise($)).not.toContain('hooks git')
+})

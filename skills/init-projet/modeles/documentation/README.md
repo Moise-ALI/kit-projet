@@ -13,7 +13,6 @@ Ce dossier est versionné avec le code. Il sert à deux lecteurs : une personne 
 | `rules.md` | Ce qui est interdit et obligatoire dans ce projet |
 | `garde-fous.json` | Les règles inviolables : fichiers protégés, commandes interdites (modifié à la main uniquement) |
 | `capteurs.json` | Les contrôles automatiques : commandes lancées après une modification et avant un commit (modifié à la main uniquement) |
-| `git.json` | Les conventions git vérifiées automatiquement : format des commits, noms de branche, commits directs sur la branche principale |
 | `features/` | Une fiche par fonctionnalité : besoin, comportement attendu, critères d'acceptation et leurs preuves, décisions |
 | `questions.md` | Questions métier en attente de réponse |
 | `outillage.md` | Les outils mis en place pour travailler avec une IA (skills, agents, MCP, plugins) et pourquoi |

@@ -9,7 +9,7 @@ Quand le projet travaille par branche (`rules.md` → « Organisation git ») ou
 
 ## Pendant la tâche
 
-Une nouvelle décision, exigence ou règle prend un **numéro provisoire étiqueté** par le nom court de la branche (sans son type : `feat/export-pdf` → `export-pdf`) : `D-?export-pdf-1`, `D-?export-pdf-2`, `EF-?export-pdf-1`… Chaque renvoi (fiche, conception, code) utilise cette étiquette exacte, pour qu'on sache à l'intégration lequel devient quoi.
+Une nouvelle décision, exigence ou règle prend un **numéro provisoire étiqueté** par le nom complet de la branche, `/` remplacés par `-` (`feat/export-pdf` → `feat-export-pdf`) : `D-?feat-export-pdf-1`, `D-?feat-export-pdf-2`, `EF-?feat-export-pdf-1`… Garder le type évite que `conception/export-pdf` et `feat/export-pdf` produisent la même étiquette. Chaque renvoi (fiche, conception, code) utilise cette étiquette exacte, pour qu'on sache à l'intégration lequel devient quoi.
 
 ## À la clôture
 
@@ -26,6 +26,11 @@ Une nouvelle décision, exigence ou règle prend un **numéro provisoire étique
 
 ## Après la fusion : numéros définitifs
 
-Les numéros définitifs s'attribuent **après** la fusion, sur la branche principale à jour (`git pull` juste avant), par un commit dédié (`chore: attribuer les numéros définitifs de <tâche>`) ; si les commits directs sur la branche principale sont interdits (`documentation/git.json`), ce commit passe par une branche `chore/numeros-<nom-court>` et une courte demande de fusion : pour chaque étiquette provisoire, dans l'ordre, prendre le numéro suivant libre et remplacer l'étiquette partout. Attribuer avant la fusion laisserait deux branches mises à jour le même jour prendre le même numéro sans conflit visible.
+Les numéros définitifs s'attribuent **après** la fusion, sur la branche principale à jour, **une attribution à la fois** : deux attributions menées en même temps prendraient le même « numéro suivant libre » sans conflit visible.
+
+1. `git pull` sur la branche principale.
+2. **Branche principale protégée sur le serveur** : l'attribution passe par une branche `chore/numeros` et une courte demande de fusion. Avant de la créer, vérifier qu'aucune autre n'est en cours : `git ls-remote --heads origin "chore/numeros*"` ne doit rien renvoyer ; sinon, attendre sa fusion puis reprendre à l'étape 1. Créer la branche et la **pousser aussitôt** : c'est elle qui sert de verrou aux autres.
+3. Pour chaque étiquette provisoire présente sur la branche principale (`D-?…`, `EF-?…`), dans l'ordre, prendre le numéro suivant libre et remplacer l'étiquette partout. On peut regrouper les étiquettes de plusieurs tâches fusionnées dans une même attribution : moins de demandes de fusion, même résultat.
+4. Commit dédié : `chore: attribuer les numéros définitifs (<tâches>)`. Sans protection, directement sur la branche principale, puis push ; avec protection, demande de fusion, fusionnée avant toute autre attribution.
 
 Puis la branche de la tâche peut être supprimée.

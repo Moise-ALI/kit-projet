@@ -1,6 +1,6 @@
 # Les contrôles automatiques
 
-Le kit règle d'abord ce que l'IA a le droit de faire, puis ajoute cinq mécanismes qui fonctionnent sans qu'on y pense. Les garde-fous, les conventions git et les capteurs sont facultatifs : sans leur fichier, rien n'est bloqué ni lancé.
+Le kit règle d'abord ce que l'IA a le droit de faire, puis ajoute cinq mécanismes qui fonctionnent sans qu'on y pense. Les garde-fous, le hook git et les capteurs sont facultatifs : sans leur fichier, rien n'est bloqué ni lancé.
 
 ## Autonomie de l'IA
 
@@ -72,7 +72,7 @@ Comme les garde-fous, ce fichier fait exécuter des commandes sur votre machine 
 
 ## Conventions git : commits et branches
 
-`documentation/git.json` déclare les conventions git retenues par le projet : format Conventional Commits pour les messages, noms de branche `<type>/<nom-court>`, commits directs interdits sur la branche principale. Le plugin vérifie chaque commit et chaque création de branche **avant** que la commande ne parte, et donne la raison d'un refus. Chaque règle est facultative ; sans le fichier, rien n'est vérifié. Détail : [Git](git.md).
+Le hook git `.githooks/commit-msg` vérifie, à chaque commit et pour tout le monde, le format du message (Conventional Commits) et le nom de la branche (`<type>/<nom-court>`), selon les réglages en tête du fichier. Git le lance lui-même une fois le hook activé dans le clone ; la reprise de session signale un clone où il ne l'est pas. Comme les garde-fous, il ne se modifie qu'à la main, et le plugin refuse à l'IA de le contourner (`--no-verify`) ou de le débrancher (`core.hooksPath`). Détail : [Git](git.md).
 
 ## Relecteurs : un regard neuf
 

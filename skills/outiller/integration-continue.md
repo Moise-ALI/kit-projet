@@ -11,6 +11,12 @@ L'intégration continue relance sur le serveur de code, à chaque push et à cha
 3. Lancer chaque commande une fois en local sur le code actuel : un contrôle qui échoue déjà bloquerait toutes les demandes de fusion.
 4. Aucun secret dans le fichier : ceux dont un contrôle a besoin se déclarent dans les réglages du serveur (secrets du dépôt) et se lisent par leur nom. Un contrôle qui n'a pas besoin de secret n'en reçoit aucun.
 
+## Convention des commits
+
+Si le projet a un hook `.githooks/commit-msg` (`skills/init-projet/git.md`), l'intégration continue vérifie chaque commit et le titre de chaque demande de fusion **avec ce même fichier**, par `.githooks/verifier-demande.sh` (modèle : `skills/init-projet/modeles/githooks/`, copié avec le hook). Rien n'est recopié dans le fichier de CI : changer une règle, c'est changer le hook, et le poste comme le serveur suivent. Ce contrôle rattrape aussi les commits faits sans le hook (clone où il n'est pas activé, `--no-verify`).
+
+Il lui faut tout l'historique de la demande : un clone superficiel fait **échouer** le contrôle, il ne le fait pas passer.
+
 ## GitHub Actions — `.github/workflows/controles.yml`
 
 ```yaml
@@ -38,32 +44,25 @@ jobs:
       - name: <nom du capteur>
         run: <commande du capteur>
 
-  # Seulement si documentation/git.json demande les commits conventionnels.
+  # Seulement si le projet a un hook .githooks/commit-msg.
   convention-des-commits:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - name: Titres de commit conventionnels
+      - name: Commits et titre de la demande
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           TETE: ${{ github.event.pull_request.head.sha }}
+          BRANCHE: ${{ github.head_ref }}
           TITRE_PR: ${{ github.event.pull_request.title }}
-        run: |
-          motif='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^()[:space:]][^()]*\))?!?: [^[:space:]]'
-          git_lui_meme='^(Merge |Revert "|fixup! |squash! |amend! )'
-          erreurs=0
-          while IFS= read -r titre; do
-            if ! grep -Eq "$motif" <<<"$titre" && ! grep -Eq "$git_lui_meme" <<<"$titre"; then
-              echo "::error::Commit hors convention : $titre"; erreurs=1
-            fi
-          done < <(git log --format=%s "$BASE..$TETE"; printf '%s\n' "$TITRE_PR")
-          exit $erreurs
+        run: sh .githooks/verifier-demande.sh
 ```
 
 - Les versions des actions (`@v4`) se vérifient au moment de l'écrire : prendre la version majeure courante de chaque action officielle.
-- Le titre de la demande de fusion est lu par une variable d'environnement, jamais injecté dans le script : un titre peut contenir du code.
+- Le titre et la branche de la demande sont passés par des variables d'environnement, jamais injectés dans le script : ils peuvent contenir du code.
+- Le déclencheur est `pull_request` (jamais `pull_request_target`, qui donnerait des droits à une demande venue d'ailleurs) et les droits sont en lecture seule.
 - Pour exiger ces contrôles avant toute fusion : réglages du dépôt → règles de la branche principale → contrôles obligatoires. C'est une action de la personne, pas de l'IA.
 
 ## GitLab CI — `.gitlab-ci.yml`
@@ -81,17 +80,17 @@ controles:
     - <commande du capteur 1>
     - <commande du capteur 2>
 
+# Seulement si le projet a un hook .githooks/commit-msg.
 convention-des-commits:
   image: { name: alpine/git, entrypoint: [""] }
+  variables:
+    GIT_DEPTH: 0            # tout l'historique : sinon le contrôle échoue
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   script:
-    - git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
-    - |
-      motif='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^()[:space:]][^()]*\))?!?: [^[:space:]]'
-      git log --format=%s "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME..HEAD" \
-        | grep -Ev '^(Merge |Revert "|fixup! |squash! |amend! )' \
-        | grep -Ev "$motif" && { echo "Commits hors convention ci-dessus"; exit 1; } || exit 0
+    - export BASE="$CI_MERGE_REQUEST_DIFF_BASE_SHA" TETE="$CI_COMMIT_SHA"
+    - export BRANCHE="$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME" TITRE_PR="$CI_MERGE_REQUEST_TITLE"
+    - sh .githooks/verifier-demande.sh
 ```
 
 ## Après l'avoir écrite

@@ -65,7 +65,8 @@ guide/            mode d'emploi pour les utilisateurs
 skills/           une commande par dossier (SKILL.md)
   init-projet/modeles/   fichiers copiés dans chaque projet (AGENTS.md, CLAUDE.md, documentation/)
 agents/           sous-agents : relecteur, securite, explorateur, contradicteur, testeur, ux, exploitation
-hooks/            kit.ts (point d'entrée) → garde-fous.ts, conventions-git.ts, capteurs.ts, reprise.ts (+ leurs tests)
+hooks/            kit.ts (point d'entrée) → garde-fous.ts, capteurs.ts, reprise.ts (+ leurs tests)
+.githooks/        hook git du kit lui-même (copie de skills/init-projet/modeles/githooks/)
 global/CLAUDE.md  modèle des préférences personnelles, rempli par /kit:installer
 CHANGELOG.md      journal des versions
 ```
@@ -74,6 +75,6 @@ CHANGELOG.md      journal des versions
 
 Le kit a un mainteneur, qui le fait évoluer avec `/kit:retour`. Les autres utilisateurs gardent leurs ajustements chez eux (`~/.claude/`) ou proposent une idée au mainteneur : voir [guide/faq.md](guide/faq.md).
 
-Pour le mainteneur : `claude plugin validate .` et `claude plugin test .` (tests des hooks) avant chaque version, relancés par l'intégration continue à chaque push et demande de fusion ; toute évolution visible des utilisateurs met à jour `guide/` dans le même commit. Messages de commit au format Conventional Commits, vérifié sur chaque demande de fusion.
+Pour le mainteneur : `git config core.hooksPath .githooks` une fois dans le clone (Conventional Commits, branches `<type>/<nom-court>`) ; `claude plugin validate .`, `claude plugin test .` et `sh skills/init-projet/modeles/githooks/commit-msg.test.sh` avant chaque version, relancés par l'intégration continue sur chaque demande de fusion. La branche `main` est protégée : tout passe par une demande de fusion. Toute évolution visible des utilisateurs met à jour `guide/` dans le même commit.
 
 Règle : le kit ne contient que de la **méthode**. Aucun nom, préférence personnelle, donnée ou secret propre à une personne, un projet ou un employeur.

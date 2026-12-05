@@ -12,7 +12,7 @@ Les modèles sont dans le dossier `modeles/` à côté de ce fichier. Ils sont g
 - **Nouveau** : ni `AGENTS.md` ni `documentation/` → créer tout.
 - **Existant sans système** : du contenu mais pas de `documentation/` → créer tout, en analysant l'existant (étape 3).
 - **Migration** : un ancien dossier `claude/` existe → suivre `migration.md` (dans ce dossier).
-- **Mise à niveau** : le projet est déjà équipé par le kit (`AGENTS.md` et `documentation/pilotage/` présents) → comparer chaque fichier au modèle actuel de `modeles/` : sections et fichiers manquants, `AGENTS.md` et `CLAUDE.md` du projet en retard sur le modèle (garder tout ce qui est propre au projet). Une section « Organisation git » absente de `rules.md` se règle avec `git.md` (questions comprises). Montrer la liste des écarts, appliquer ceux que l'utilisateur accepte, sans toucher au contenu rédigé, puis proposer un commit « Mise à niveau du pilotage (kit <version>) ».
+- **Mise à niveau** : le projet est déjà équipé par le kit (`AGENTS.md` et `documentation/pilotage/` présents) → comparer chaque fichier au modèle actuel de `modeles/` : sections et fichiers manquants, `AGENTS.md` et `CLAUDE.md` du projet en retard sur le modèle (garder tout ce qui est propre au projet). Une section « Organisation git » absente de `rules.md` se règle avec `git.md` (questions comprises). Montrer la liste des écarts, appliquer ceux que l'utilisateur accepte, sans toucher au contenu rédigé, puis proposer un commit au format du projet (`docs: mettre à niveau le pilotage (kit <version>)` avec Conventional Commits), sur une branche `docs/pilotage-kit-<version>` si la branche principale est protégée sur le serveur.
 - **Dossier `documentation/` déjà présent mais sans rapport avec le kit** (documentation utilisateur, par exemple) : ne rien écraser ; proposer d'y ajouter les fichiers du kit à côté de l'existant, et demander.
 
 Annoncer le mode choisi et le plan avant d'écrire quoi que ce soit.
@@ -30,7 +30,7 @@ documentation/dev.md                   ← installation, variables (noms seuleme
 documentation/rules.md                 ← interdictions, obligations, source de vérité, périmètre
 documentation/garde-fous.json          ← règles inviolables, imposées par le plugin (seulement s'il y en a)
 documentation/capteurs.json            ← contrôles automatiques : après modification, avant commit (seulement s'il y en a)
-documentation/git.json                 ← conventions git vérifiées par le plugin (seulement si le projet en retient, voir git.md)
+.githooks/commit-msg                   ← conventions de commit et de branche, vérifiées par git (seulement si le projet en retient, voir git.md)
 documentation/outillage.md             ← skills, agents, MCP, plugins du projet et pourquoi (créé par /kit:outiller)
 documentation/questions.md             ← questions pour les responsables fonctionnels
 documentation/features/_template.md    ← modèle de fiche
