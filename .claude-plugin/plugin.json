@@ -1,7 +1,7 @@
 {
   "name": "kit",
-  "version": "2.2.0",
-  "description": "Kit de gestion de projet : cadrage guidé, documentation/ versionnée et AGENTS.md, cycle start/feature/continue/validate/finish/bug/fix, garde-fous bloquants, capteurs automatiques, conventions git (Conventional Commits, branches, demandes de fusion, intégration continue), relecteurs qualité et sécurité.",
+  "version": "2.3.0",
+  "description": "Kit de gestion de projet : cadrage guidé, documentation/ versionnée et AGENTS.md, cycle start/feature/continue/validate/finish/bug/fix, calendrier des jalons et sprints au choix, garde-fous bloquants, capteurs automatiques, conventions git (Conventional Commits, branches, demandes de fusion, intégration continue), relecteurs qualité et sécurité.",
   "license": "MIT",
   "author": {
     "name": "Moïse Ali"

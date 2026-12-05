@@ -7,6 +7,8 @@ const TACHES = 'documentation/pilotage/tasks.md'
 const HISTORIQUE = 'documentation/pilotage/history.md'
 const ANCIEN_DOSSIER = 'claude/tasks.md'
 const HOOK_GIT = '.githooks/commit-msg'
+const PLANNING = 'documentation/pilotage/planning.md'
+const UN_JOUR_MS = 86_400_000
 const LONGUEUR_MAX_DES_TACHES = 150
 const LIGNES_MAX_DE_LA_TACHE = 12
 
@@ -55,7 +57,7 @@ export function tacheDeLaBranche(enCours: string[], branche?: string): string[] 
   return [`Aucune tâche en cours pour la branche ${branche} ; tâches déclarées sur d'autres branches :`, ...taches.map(t => t[0])]
 }
 
-export function resumerPilotage(taches: string, historique: string, branche?: string, alertes: string[] = []): string {
+export function resumerPilotage(taches: string, historique: string, branche?: string, alertes: string[] = [], complements: string[] = []): string {
   const enCours = tacheDeLaBranche(section(taches, 'En cours'), branche)
   const etapeSuivante = enCours.find(ligne => /^\s*- \[ \]/.test(ligne))
   const bugsOuverts = section(taches, 'Bugs ouverts').filter(ligne => /^- \[ \]/.test(ligne)).length
@@ -66,6 +68,7 @@ export function resumerPilotage(taches: string, historique: string, branche?: st
     `Prochaine étape : ${etapeSuivante?.trim() ?? 'aucune étape non cochée'}`,
     `Bugs ouverts : ${bugsOuverts}`,
     `Dernière action : ${derniereAction(historique)}`,
+    ...complements,
     estTropLong ? `Alerte : ${TACHES} dépasse ${LONGUEUR_MAX_DES_TACHES} lignes, proposer d'archiver les tâches terminées.` : '',
     ...alertes.map(alerte => `Alerte : ${alerte}`),
     `Cet état date de l'ouverture de la session : relire ${TACHES} avant d'agir. Au premier échange, le rappeler à l'utilisateur en une ou deux lignes s'il reprend le travail. /kit:start fait le point complet (dérive avec git, travail non commité).`,
@@ -86,6 +89,32 @@ async function brancheCourante($: any): Promise<string | undefined> {
   }
 }
 
+// Le sprint en cours de planning.md (« - Sprint : », « - Au : », « - Objectif : »), et une
+// alerte si sa date de fin est passée : un sprint sans revue n'engage pas de nouveau travail.
+export function etatDuSprint(planning: string, aujourdhui: string): { ligne?: string; alerte?: string } {
+  const lignes = section(planning, 'Sprint en cours').map(ligne => ligne.trim())
+  const champ = (nom: string) => lignes.map(ligne => new RegExp(`^-\\s*${nom}\\s*:\\s*(.+)$`).exec(ligne)?.[1]?.trim()).find(Boolean)
+  const numero = champ('Sprint')
+  const fin = champ('Au')
+  if (!numero || numero.startsWith('<') || !fin || !/^\d{4}-\d{2}-\d{2}$/.test(fin)) return {}
+  const objectif = champ('Objectif') ?? 'non écrit'
+  const jours = Math.round((Date.parse(fin) - Date.parse(aujourdhui)) / UN_JOUR_MS)
+  if (jours < 0)
+    return {
+      ligne: `Sprint en cours : ${numero} — objectif : ${objectif} — terminé le ${fin}`,
+      alerte: `le sprint ${numero} s'est terminé le ${fin} et n'a pas eu sa revue : proposer \`/kit:sprint revue\` avant d'engager du travail.`,
+    }
+  const echeance = jours === 0 ? "dernier jour aujourd'hui" : `fin le ${fin}, dans ${jours} jour${jours > 1 ? 's' : ''}`
+  return { ligne: `Sprint en cours : ${numero} — objectif : ${objectif} — ${echeance}` }
+}
+
+// La date du jour sur la machine, au format des fichiers du kit (AAAA-MM-JJ).
+function aujourdhui(): string {
+  const date = new Date()
+  const deuxChiffres = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${deuxChiffres(date.getMonth() + 1)}-${deuxChiffres(date.getDate())}`
+}
+
 // Un hook git n'agit que si le clone l'a activé : un clone neuf ne l'a jamais fait.
 async function alerteHooksInactifs($: any, racine: string): Promise<string | undefined> {
   if (!(await $.fs.exists(`${racine}/${HOOK_GIT}`))) return undefined
@@ -102,8 +131,10 @@ async function etatDuProjet($: any): Promise<string | undefined> {
   const racine = (await $.session.cwd()).replace(/\\/g, '/').replace(/\/+$/, '')
   const taches = await lireSiPresent($, `${racine}/${TACHES}`)
   if (taches !== undefined) {
-    const alertes = [await alerteHooksInactifs($, racine)].filter((alerte): alerte is string => alerte !== undefined)
-    return resumerPilotage(taches, (await lireSiPresent($, `${racine}/${HISTORIQUE}`)) ?? '', await brancheCourante($), alertes)
+    const sprint = etatDuSprint((await lireSiPresent($, `${racine}/${PLANNING}`)) ?? '', aujourdhui())
+    const alertes = [sprint.alerte, await alerteHooksInactifs($, racine)].filter((alerte): alerte is string => alerte !== undefined)
+    const complements = sprint.ligne ? [sprint.ligne] : []
+    return resumerPilotage(taches, (await lireSiPresent($, `${racine}/${HISTORIQUE}`)) ?? '', await brancheCourante($), alertes, complements)
   }
   const aUnAncienDossier = await $.fs.exists(`${racine}/${ANCIEN_DOSSIER}`)
   return aUnAncienDossier
