@@ -84,7 +84,7 @@ Taille : <petit / moyen / grand> — Profondeur : <rapide / complète> — Type 
 
 ## Jalons
 
-> Un jalon se termine par quelque chose qu'on peut montrer ou utiliser. Un seul jalon « en cours » à la fois.
+> Un jalon se termine par quelque chose qu'on peut montrer ou utiliser. Un seul jalon « en cours » à la fois. Les dates (visées et réelles) et le rythme de travail sont dans `pilotage/planning.md`, pas ici.
 
 | N° | Jalon | Ce qu'on pourra montrer à la fin | Exigences | État |
 |---|---|---|---|---|

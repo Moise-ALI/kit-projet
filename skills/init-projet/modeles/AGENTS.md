@@ -28,6 +28,7 @@ Lire, dans cet ordre : `documentation/rules.md` → `documentation/pilotage/task
 - **Clore** : retirer la tâche d'« En cours », l'ajouter aux terminées, une ligne dans `history.md`, le détail dans la fiche ou `pilotage/archive/<année>.md` pour garder `tasks.md` court, proposer le commit et la tâche suivante.
 - **Changement d'envergure** (plusieurs modules, nouvelle interface, migration, difficile à défaire) : document de conception dans `documentation/conception/` avant le plan, au moins deux options étudiées, puis le faire critiquer (contradiction, tests, sécurité) et valider.
 - **Livraison** (fin de jalon, mise en production) : vérifier que chaque exigence du jalon est faite et prouvée, lancer tous les contrôles, relire l'ensemble du diff depuis la dernière livraison, mettre à jour `dev.md` et les notes de version (`CHANGELOG.md`), puis laisser la personne décider.
+- **Sprints** (si `documentation/pilotage/planning.md` en déclare) : *planifier* = un objectif qu'on peut montrer, les tâches du jalon en cours marquées `sprint: <n>` dans `tasks.md` jusqu'à la capacité des sprints précédents, les dates dans `planning.md` ; *revue* à la date de fin = fait / pas fait, objectif atteint, fin visée du jalon réestimée, une ligne dans « Sprints passés » ; *rétrospective* = une seule action d'amélioration. Une demande nouvelle n'entre pas dans le sprint en cours sans décision de la personne.
 - **Demande hors du cadrage** : montrer ce qu'elle déplace dans `cadrage.md` et faire trancher avant de coder.
 
 ## Source de vérité
@@ -44,6 +45,7 @@ Lire, dans cet ordre : `documentation/rules.md` → `documentation/pilotage/task
 |---|---|
 | <besoin> | `<chemin>` |
 | Pourquoi, pour qui, jalons | `documentation/cadrage.md` |
+| Dates, rythme, sprints | `documentation/pilotage/planning.md` |
 | Règles et interdits | `documentation/rules.md` |
 | Installer, lancer, tester | `documentation/dev.md` |
 | Décisions d'architecture | `documentation/architecture.md` (section Décisions) |

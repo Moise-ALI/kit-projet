@@ -8,6 +8,7 @@ Le kit sert aussi bien un script d'une semaine qu'un système mené par une équ
 | Découpage | Un seul bloc | Un seul bloc ou quelques parties | Modules, chacun avec sa fiche |
 | Conception avant le plan | Pour un changement d'envergure, s'il y en a | Pour les changements d'envergure | Conception d'ensemble au départ, puis pour les changements d'envergure |
 | Travail en parallèle | Non | Parfois | Une tâche par personne et par branche |
+| Calendrier | Dates sur les jalons si vous en avez | Dates recommandées, sprints au choix | Dates et sprints recommandés |
 | Fin de jalon | `/kit:finish` | `/kit:livrer` proposé | `/kit:livrer` proposé |
 | Rôles d'équipe | Relecteur, sécurité (et contradicteur, testeur lors d'une conception) | + contradicteur, testeur | Tous ceux qui ont un objet |
 

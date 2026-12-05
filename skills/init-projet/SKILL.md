@@ -38,6 +38,7 @@ documentation/modules/<nom>.md          ← une fiche par module (projet grand, 
 documentation/conception/<sujet>.md     ← documents de conception (créés par /kit:concevoir)
 documentation/pilotage/tasks.md        ← en cours, bugs ouverts, backlog (COURT)
 documentation/pilotage/history.md      ← une ligne par tâche, bug ou correctif terminé
+documentation/pilotage/planning.md     ← dates des jalons, rythme et sprints (créé par /kit:cadrage s'il y a des dates ou des sprints)
 documentation/pilotage/inbox/          ← brouillons libres
 documentation/pilotage/archive/        ← tâches et bugs terminés (détail), par année
 ```

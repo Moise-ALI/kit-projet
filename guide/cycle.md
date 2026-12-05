@@ -14,7 +14,7 @@
    └──────────── /kit:finish     historique, commit, suite
 ```
 
-À côté du cycle : `/kit:bug` pour un dysfonctionnement à diagnostiquer, `/kit:fix` pour un petit correctif évident, `/kit:retour` en fin de session.
+À côté du cycle : `/kit:bug` pour un dysfonctionnement à diagnostiquer, `/kit:fix` pour un petit correctif évident, `/kit:retour` en fin de session. Avec des sprints, `/kit:sprint` encadre le cycle : planification au début, revue et rétrospective à la fin.
 
 Principe constant : **l'IA propose, vous validez.** Aucune ligne de code avant un plan accepté, aucun commit sans votre accord.
 
@@ -66,6 +66,10 @@ Au démarrage, l'entretien qui produit le cahier des charges (voir [Premier proj
 ### `/kit:concevoir <sujet>` — concevoir avant de planifier
 
 Pour un changement d'envergure (plusieurs modules, nouvelle interface, migration, difficile à défaire) : un document de conception avec au moins deux options, critiqué par le contradicteur et le testeur avant validation. `/kit:feature` le propose de lui-même quand c'est justifié. Voir [Les grands projets](grands-projets.md#la-conception).
+
+### `/kit:sprint` — travailler en sprints
+
+Seulement si le projet l'a choisi : planifier deux semaines autour d'un objectif qu'on peut montrer, faire la revue à la fin (et réestimer la date du jalon), puis une courte rétrospective. Voir [Calendrier et sprints](planning.md).
 
 ### `/kit:livrer` — livrer un jalon
 
