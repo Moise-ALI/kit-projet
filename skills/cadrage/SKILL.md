@@ -69,5 +69,6 @@ Dernière phase de `entretien.md`. Chaque jalon se termine par quelque chose qu'
 1. Relire `cadrage.md` et dire ce qui a changé depuis (jalon atteint ou non, nouveau besoin, risque levé ou apparu, questions répondues).
 2. Une demande hors de « Première version → Contient » ne s'ajoute pas en silence : montrer ce qu'elle déplace ou retarde, et faire trancher. Une exclusion levée se retire de « Ne contient pas ».
 3. Une nouvelle exigence prend le numéro suivant ; une exigence abandonnée est barrée avec sa raison, jamais renumérotée (les fiches y renvoient).
-4. Mettre à jour les états des jalons et le backlog, et le calendrier de `pilotage/planning.md` (fin visée des jalons suivants, révisée avec ce qu'on a appris du rythme réel) ; noter dans `architecture.md` (Décisions) toute décision qui engage la suite.
-5. En fin de jalon, proposer `/kit:outiller` pour revoir l'outillage (retirer ce qui n'a pas servi, reconsidérer les « plus tard »).
+4. Projet moyen ou grand, en fin de jalon : demander à `kit:produit` les priorités du jalon suivant (besoin, périmètre, ce qui peut attendre) avant de ranger le backlog ; une demande hors périmètre passe aussi par lui, puis par `kit:contradicteur` qui peut bloquer (`skills/outiller/matrice-decision.md`) ; seule la personne tranche.
+5. Mettre à jour les états des jalons et le backlog, et le calendrier de `pilotage/planning.md` (fin visée des jalons suivants, révisée avec ce qu'on a appris du rythme réel) ; noter dans `architecture.md` (Décisions) toute décision qui engage la suite.
+6. En fin de jalon, proposer `/kit:outiller` pour revoir l'outillage (retirer ce qui n'a pas servi, reconsidérer les « plus tard »).

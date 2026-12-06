@@ -30,7 +30,7 @@ Un résumé court est déjà donné tout seul à l'ouverture d'une session ; `/k
 
 Crée la fiche `documentation/features/<nom>.md` : description, fichiers concernés, cas limites, **critères d'acceptation** (un par comportement attendu, chacun avec sa preuve : un test ou une recette précise). Il vérifie qu'elle entre dans un jalon du cadrage ; sinon, il le dit et propose d'en discuter avant d'aller plus loin.
 
-Il pose ensuite ses questions et attend vos réponses, puis propose un plan en étapes cochables. Rien n'est codé avant votre validation.
+Sur un projet moyen ou grand, il demande d'abord l'avis de l'agent produit (besoin, plus petit périmètre utile, priorité) et, si la fiche touche une décision d'architecture, de l'agent architecte. Il pose ensuite ses questions, seulement celles qui changent le livrable, attend vos réponses, puis propose un plan en étapes cochables. Rien n'est codé avant votre validation.
 
 Astuce : une idée encore floue peut être déposée en vrac dans `documentation/pilotage/inbox/` (un fichier `.md` libre) ; `/kit:feature <nom>` s'en servira comme brouillon.
 
@@ -65,7 +65,7 @@ Au démarrage, l'entretien qui produit le cahier des charges (voir [Premier proj
 
 ### `/kit:concevoir <sujet>` — concevoir avant de planifier
 
-Pour un changement d'envergure (plusieurs modules, nouvelle interface, migration, difficile à défaire) : un document de conception avec au moins deux options, critiqué par le contradicteur et le testeur avant validation. `/kit:feature` le propose de lui-même quand c'est justifié. Voir [Les grands projets](grands-projets.md#la-conception).
+Pour un changement d'envergure (plusieurs modules, nouvelle interface, migration, difficile à défaire) : un document de conception avec au moins deux options, critiqué par l'architecte, le contradicteur et le testeur avant validation. `/kit:feature` le propose de lui-même quand c'est justifié. Voir [Les grands projets](grands-projets.md#la-conception).
 
 ### `/kit:sprint` — travailler en sprints
 

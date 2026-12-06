@@ -107,6 +107,10 @@ Le kit fournit des relecteurs spécialisés, chacun avec un mandat étroit, un c
 | Testeur | `kit:testeur` (Sonnet) | `/kit:concevoir`, `/kit:livrer`, fiche importante | Moyens et grands |
 | UX et accessibilité | `kit:ux` (Sonnet) | Fiche qui change des écrans, `/kit:livrer` | Projets avec interface |
 | Exploitation | `kit:exploitation` (Sonnet) | `/kit:livrer`, `/kit:concevoir` si déploiement ou migration | Projets mis en production |
+| Produit | `kit:produit` (Sonnet) | `/kit:feature`, `/kit:sprint planifier`, révision du cadrage | Moyens et grands |
+| Architecte | `kit:architecte` (Opus) | `/kit:feature` si la fiche modifie une décision ou un contrat de module, `/kit:concevoir` | Moyens et grands |
+
+Qui est consulté, qui peut bloquer et qui décide, pour chaque type de décision, et comment les agents sont convoqués (un seul orchestrateur, aucun dialogue entre agents, deux tours au plus, un seul décideur humain) : `matrice-decision.md`. Un agent propre au projet y prend sa ligne, notée dans `documentation/outillage.md`. Le même fichier donne le nombre de lancements par fiche selon la taille du projet : c'est le coût à mettre en face.
 
 - **Vaut le coup** : selon la taille et le type du projet (colonne de droite). Noter dans `outillage.md` les rôles retenus et à quels moments ils interviennent, si le projet s'écarte de ces moments par défaut.
 - **Pas la peine** : un rôle sans objet (UX pour un script, exploitation pour un outil qui ne se déploie pas), ou convoqué sur chaque petite tâche : chaque lancement coûte un contexte complet.
