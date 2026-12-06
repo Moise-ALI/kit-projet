@@ -2,6 +2,15 @@
 
 La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changement qui oblige les utilisateurs à agir → X.0.0.
 
+## 2.4.0 — 2026-12-06
+
+Les tickets, pour ceux qui suivent le projet hors du dépôt, sans perdre la source de vérité.
+
+- **`/kit:tickets [mettre en place | synchroniser | importer]`** : relie `tasks.md` à GitHub Issues, GitLab, Linear ou Jira, au choix, ou à rien. `tasks.md` décide (titre, état, jalon, sprint, priorité), le ticket recopie ; un ticket ouvert ailleurs entre dans `tasks.md` par l'import, après tri par la personne ; les échanges restent sur le ticket. Plan montré avant tout envoi, aucune suppression (un abandon se ferme avec sa raison), synchronisation depuis la branche principale seulement.
+- **Correspondances et commandes** par outil (`skills/tickets/outils.md`) : jalon → milestone avec la date visée de `planning.md`, sprint → label ou cycle, bug → label ; commandes `gh` vérifiées, `glab` à vérifier sur la version installée, Linear et Jira par leur serveur MCP officiel.
+- Nouvelle section « Suivi des tickets » dans `rules.md`, demandée par `/kit:init-projet` avec l'organisation git. Référence `ticket:` sur les lignes de `tasks.md`, ligne « Ticket » dans les fiches, `Closes #12` dans le modèle de demande de fusion. `/kit:feature`, `/kit:bug`, `/kit:finish` et `/kit:sprint` proposent la synchronisation quand le projet l'a choisi ; `/kit:outiller` sait quand un gestionnaire de tickets vaut le coup.
+- Guide : nouvelle page `tickets.md`.
+
 ## 2.3.0 — 2026-12-05
 
 Le « quand » du projet : un calendrier des jalons et, si on le choisit, des sprints, sans outil extérieur.

@@ -10,6 +10,7 @@ Ce guide explique ce que le kit apporte et comment s'en servir au quotidien. Il 
 | [Le dossier documentation/](documentation.md) | À quoi sert chaque fichier, qui l'écrit, quand le mettre à jour |
 | [Les contrôles automatiques](controles.md) | Autonomie de l'IA, garde-fous, capteurs, relecteurs, reprise de session |
 | [Calendrier et sprints](planning.md) | Dates des jalons, sprints de deux semaines, revue et rétrospective : seulement si vous le choisissez |
+| [Les tickets](tickets.md) | Relier le suivi à GitHub Issues, GitLab, Linear ou Jira, sans perdre la source de vérité |
 | [Git](git.md) | Branches, messages de commit, demandes de fusion, intégration continue : ce que le kit demande et vérifie |
 | [Outiller un projet](outillage.md) | Skills, sous-agents, MCP, plugins : quoi ajouter, et si ça vaut le coup |
 | [Les grands projets](grands-projets.md) | Modules, conception, travail en parallèle, livraison, équipe d'agents |

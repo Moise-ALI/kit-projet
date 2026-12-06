@@ -38,6 +38,7 @@ Pour un projet qui n'a pas choisi les sprints au cadrage. Un **petit projet** n'
    - `tasks.md` : ajouter `— sprint: <n>` aux lignes engagées (et `— taille: S|M|L` si le projet estime) ;
    - `planning.md` : section « Sprint en cours » (numéro, dates, objectif, et la ligne « Engagées » : nombre et titres courts des tâches et bugs engagés, qui reste telle quelle jusqu'à la revue : c'est le « prévu »), et le jalon en cours passé à 🟡 avec sa date de début s'il démarre ;
    - régénérer le diagramme de `planning.md` (voir « Le diagramme ») ;
+   - avec un gestionnaire de tickets, proposer la synchronisation (`/kit:tickets`) : les tickets engagés reçoivent le sprint, selon les correspondances de `rules.md`.
    - committer et pousser (voir « Où écrire »).
 7. Proposer `/kit:feature` sur la première tâche engagée (ou `/kit:continue` si elle a déjà sa fiche et son plan).
 

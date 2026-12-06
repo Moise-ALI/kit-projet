@@ -50,6 +50,7 @@ Dans le dossier d'un projet, nouveau ou existant : `/kit:init-projet`. Perdu ? `
 | `/kit:validate` | Relecture par deux relecteurs indépendants (qualité, sécurité), critères prouvés |
 | `/kit:finish` | Clore : historique, archive, commit, suite |
 | `/kit:sprint [planifier \| revue \| retro]` | Projet en sprints (au choix) : objectif et tâches des deux semaines, revue, rétrospective, calendrier des jalons révisé |
+| `/kit:tickets` | Gestionnaire de tickets au choix (GitHub Issues, GitLab, Linear, Jira) : importer, synchroniser, `tasks.md` restant la référence |
 | `/kit:livrer [jalon]` | Fin de jalon ou mise en production : vérification d'ensemble, relectures, notes de version |
 | `/kit:bug <symptôme>` | Reproduire, cause racine, test qui échoue d'abord |
 | `/kit:fix <quoi>` | Petit correctif tracé |
