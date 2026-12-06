@@ -14,4 +14,4 @@ description: Contrôle de la tâche en cours avant de la clore — confie la rel
 ⚠️ **À vérifier** (décision humaine) : …
 ❌ **Problème** (à corriger avant de clore) : … — les failles d'abord, avec leur gravité
 
-S'il y a des ❌, proposer les corrections ; ne pas lancer `/kit:finish`.
+S'il y a des ❌, proposer les corrections ; ne pas lancer `/kit:finish`. Un ❌ ne se lève que par une correction, ou par l'acceptation écrite et signée de la personne dans la fiche (`skills/outiller/matrice-decision.md`) ; jamais par toi.

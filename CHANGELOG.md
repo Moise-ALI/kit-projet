@@ -2,6 +2,23 @@
 
 La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changement qui oblige les utilisateurs à agir → X.0.0.
 
+## 2.6.0 — 2026-12-06
+
+Des avis d'experts aux bons moments, et une seule personne qui décide.
+
+- **Deux nouveaux agents** : `kit:produit` (Sonnet) dit quel besoin une demande sert, le plus petit périmètre utile (dedans, dehors, plus tard), sa priorité, les critères d'acceptation vus de l'utilisateur et les questions de délimitation ; `kit:architecte` (Opus) situe un changement dans la structure, dit quelles décisions `D-` et quels contrats il touche, rédige la décision à écrire et dit si une conception est nécessaire. Chacun a un mandat, un déclencheur et un livrable d'une page ; seul l'architecte peut bloquer (décision ou contrat contredit sans révision).
+- **Matrice de décision** (`skills/outiller/matrice-decision.md`) : pour chaque type de décision (cadrage initial, révision, fiche, conception et choix difficile à défaire, sprint, clôture, livraison), la commande qui la prend, les agents consultés, ceux qui peuvent bloquer, la taille de projet à partir de laquelle ils sont convoqués, et qui décide ; ce qui lève chaque type de blocage ; le nombre de lancements par fiche. Règles : un seul orchestrateur (la session de la commande), aucun dialogue entre agents, des avis et pas de décisions, un seul décideur humain (le responsable nommé au cadrage, une fois pour toutes), deux tours au plus.
+- **Questions de délimitation** avant chaque décision (pour qui, livrable, dedans et dehors, contraintes, ce qui est difficile à défaire, qui décide) : seules celles qui n'ont pas de réponse écrite sont posées, en une fois.
+- `/kit:feature` (avis produit et architecte avant l'inscription au backlog, questions de délimitation), `/kit:concevoir` (architecte dans la critique, tours bornés), `/kit:cadrage` (produit en fin de jalon et pour une demande hors périmètre), `/kit:sprint planifier` (priorités avant l'objectif), `/kit:validate` et `/kit:livrer` (qui lève un bloquant) ; catalogue de `/kit:outiller` ; guide `grands-projets.md` (« Qui décide », avec la matrice résumée) et `cycle.md` ; README.
+
+Relecture du contradicteur avant publication, corrigée :
+- **Seule la personne lève un bloquant** : l'orchestrateur ne répond à un 🔴 ou un ❌ que « corrigé » ou « question pour la personne » ; l'acceptation telle quelle est écrite et signée par le décideur.
+- **Chaque blocage a sa sortie** : hors cadrage → révision du cadrage ; décision contredite → nouvelle décision qui la remplace ; contrat contredit → contrat révisé dans `modules/` ; jamais une ligne dans la fiche. Le deuxième tour ne sert qu'aux bloquants corrigeables, avec le texte exact des bloquants et la proposition corrigée, pour dire « levé » ou « non levé ».
+- **La matrice dit ce que font les commandes** : cadrage initial et révision séparés, choix technique difficile à défaire rattaché à `/kit:concevoir`, testeur et UX de la fiche sur demande, `/kit:validate` et `/kit:livrer` alignés.
+- **Moins de lancements** : architecte de `/kit:feature` seulement pour un projet moyen ou grand, sur un déclencheur vérifiable (décision ou contrat nommé), pas quand une conception est recommandée, en Sonnet si possible ; aucun avis pour une fiche tirée d'une conception validée ; questions de délimitation seulement si elles changent le livrable, et pas pour un petit projet sauf nécessité ; décompte des lancements par taille.
+- **Mandats sans recouvrement** : le produit ne bloque plus (le rattachement au cadrage est vérifié par la commande), ne traite que le parcours principal et laisse les cas d'erreur au testeur ; l'architecte nomme l'irréversible et laisse l'essai au contradicteur. Produit sans `Bash`. Décision rédigée au format de la table d'`architecture.md`, statut « À confirmer ».
+- Avis produit avant l'inscription au backlog et avant l'objectif du sprint ; descriptions et guides à jour.
+
 ## 2.5.0 — 2026-12-06
 
 Le déploiement : du script manuel au déploiement continu, avec un accord humain avant la production et un retour arrière essayé.

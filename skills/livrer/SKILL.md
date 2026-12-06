@@ -53,7 +53,7 @@ Rendre un rapport :
 ✅ **Prêt** / ❌ **Pas prêt** — en une ligne, puis :
 - ce qui est livré (exigences, fiches) ;
 - les contrôles et leur résultat ;
-- les points des relecteurs, sans les adoucir, les bloquants d'abord ;
+- les points des relecteurs, sans les adoucir, les bloquants d'abord ; un bloquant ne se lève que par une correction ou l'acceptation écrite et signée de la personne dans le rapport (`skills/outiller/matrice-decision.md`) ;
 - les précautions pour le déploiement.
 
 ## 7. Après l'accord de l'utilisateur

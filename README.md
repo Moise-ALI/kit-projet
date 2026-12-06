@@ -68,7 +68,7 @@ Dans le dossier d'un projet, nouveau ou existant : `/kit:init-projet`. Perdu ? `
 guide/            mode d'emploi pour les utilisateurs
 skills/           une commande par dossier (SKILL.md)
   init-projet/modeles/   fichiers copiés dans chaque projet (AGENTS.md, CLAUDE.md, documentation/)
-agents/           sous-agents : relecteur, securite, explorateur, contradicteur, testeur, ux, exploitation
+agents/           sous-agents : relecteur, securite, explorateur, contradicteur, testeur, ux, exploitation, produit, architecte
 hooks/            kit.ts (point d'entrée) → garde-fous.ts, capteurs.ts, reprise.ts (+ leurs tests)
 .githooks/        hook git du kit lui-même (copie de skills/init-projet/modeles/githooks/)
 global/CLAUDE.md  modèle des préférences personnelles, rempli par /kit:installer

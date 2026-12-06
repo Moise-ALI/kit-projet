@@ -63,6 +63,23 @@ Le kit ne joue pas une équipe avec des personnages : il convoque des regards in
 | Testeur | Stratégie de test, cas limites, critères mal prouvés | Sonnet |
 | UX et accessibilité | Parcours, textes, WCAG, tailles d'écran, à la lecture du code | Sonnet |
 | Exploitation | Déploiement, migrations, surveillance, retour arrière | Sonnet |
+| Produit | Besoin, plus petit périmètre utile, priorités, critères vus de l'utilisateur, questions de délimitation | Sonnet |
+| Architecte | Place d'un changement dans la structure, décisions et contrats touchés, décision rédigée | Opus |
 | Explorateur | Lit beaucoup, rend une synthèse | Haiku |
+
+### Qui décide
+
+Les agents donnent des **avis**, vous décidez. Pour chaque type de décision (cadrage, fiche, conception, choix technique, sprint, clôture, livraison), le kit sait qui consulter, qui peut **bloquer** (la proposition n'est pas « prête » tant que l'objection n'a pas de réponse, mais vous pouvez passer outre par écrit) et qui tranche. Les agents ne se parlent jamais : la session qui exécute la commande les convoque, rassemble leurs avis et vous montre leurs désaccords. Deux tours au plus, puis la décision vous revient. Seule la personne qui décide peut accepter une objection bloquante telle quelle, par écrit. Une demande hors cadrage se règle en révisant le cadrage ; une décision d'architecture contredite, par une nouvelle décision qui la remplace. Avant chaque décision, les **questions de délimitation** qui manquent et qui changent le livrable vous sont posées en une fois : pour qui, quel livrable, ce qui est dedans et dehors, les contraintes, ce qui sera difficile à défaire.
+
+| Décision | Agents consultés (**peut bloquer** en gras) | Pour quels projets |
+|---|---|---|
+| Cadrage, révision | **contradicteur**, produit | Moyens et grands |
+| Fiche de fonctionnalité | produit, **architecte** si une décision d'architecture est touchée | Moyens et grands |
+| Conception, choix difficile à défaire | **architecte** (moyens et grands), **contradicteur**, testeur, **sécurité** et **exploitation** selon le sujet | Tous |
+| Sprint | produit | Moyens et grands |
+| Clôture d'une tâche | **relecteur**, **sécurité** | Tous |
+| Livraison | **sécurité**, **exploitation**, testeur, UX | Tous |
+
+Le décideur est le responsable du projet nommé dans le cadrage, ou celui du module concerné.
 
 `/kit:outiller` choisit les rôles utiles selon la taille et le type du projet ; un rôle propre à votre métier (conformité d'un secteur, règles comptables) se crée comme sous-agent du projet.
