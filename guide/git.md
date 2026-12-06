@@ -1,8 +1,8 @@
 # Git : branches, commits, demandes de fusion, intégration continue
 
-Chaque projet s'organise à sa façon : certains n'ont pas de serveur de code, d'autres sont menés seuls sur une seule branche, d'autres à plusieurs avec relecture obligatoire. Le kit **n'impose aucun outil** : `/kit:init-projet` regarde ce qui existe déjà, pose quatre questions et note vos choix dans `documentation/rules.md` (section « Organisation git »). Tout fonctionne aussi sans GitHub ni GitLab.
+Chaque projet s'organise à sa façon : certains n'ont pas de serveur de code, d'autres sont menés seuls sur une seule branche, d'autres à plusieurs avec relecture obligatoire. Le kit **n'impose aucun outil** : `/kit:init-projet` regarde ce qui existe déjà, pose quelques questions et note vos choix dans `documentation/rules.md` (section « Organisation git »). Tout fonctionne aussi sans GitHub ni GitLab.
 
-## Les quatre questions
+## Les questions
 
 | Question | Choix | Ce que le kit recommande |
 |---|---|---|
@@ -10,6 +10,7 @@ Chaque projet s'organise à sa façon : certains n'ont pas de serveur de code, d
 | Comment travaillez-vous ? | Directement sur la branche principale, ou une branche par tâche fusionnée par demande de fusion | Seul sur un petit projet : directement. À plusieurs, ou sur un projet moyen ou grand : une branche par tâche |
 | Format des messages de commit ? | Conventional Commits, ou libre | Conventional Commits |
 | Intégration continue ? | Maintenant, plus tard, non | À plusieurs : maintenant. Seul au début : plus tard |
+| Déploiement ? | Aucun, manuel par un script, continu | Le script d'abord ; voir [Déployer](deploiement.md) |
 
 Un projet existant se règle avec `/kit:init-projet` en mode « mise à niveau ».
 

@@ -7,7 +7,8 @@ Un kit de gestion de projet pour les assistants IA de code, outillé pour Claude
 - un **cycle de travail** simple : une fonctionnalité à la fois, planifiée, relue, tracée ;
 - un **calendrier** des jalons et, si on le choisit, des **sprints** de deux semaines avec revue et rétrospective ;
 - des **contrôles automatiques** : fichiers et commandes interdits, vérifications après chaque modification, relecture qualité et sécurité ;
-- une **organisation git choisie au lancement** : avec ou sans serveur de code, branches par tâche, Conventional Commits, demandes de fusion et intégration continue.
+- une **organisation git choisie au lancement** : avec ou sans serveur de code, branches par tâche, Conventional Commits, demandes de fusion et intégration continue ;
+- un **déploiement** au choix, du script manuel au déploiement continu, avec accord humain avant la production et retour arrière essayé.
 
 Il fonctionne sous Windows, macOS et Linux. La méthode (`AGENTS.md` + `documentation/`) sert aussi avec d'autres assistants ; les commandes et les contrôles sont propres à Claude Code.
 

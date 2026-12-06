@@ -26,6 +26,7 @@ on:
   push:
     branches: [main]          # la branche principale de rules.md
   pull_request:
+  workflow_call:              # réutilisé par le pipeline de déploiement, s'il existe
 
 permissions:
   contents: read
@@ -60,12 +61,15 @@ jobs:
         run: sh .githooks/verifier-demande.sh
 ```
 
+- Avec un pipeline de déploiement (`deploiement-continu.md`), retirer le déclencheur `push` de ce fichier : le déploiement l'appelle par `workflow_call`, sinon les contrôles tournent deux fois à chaque fusion.
 - Les versions des actions (`@v4`) se vérifient au moment de l'écrire : prendre la version majeure courante de chaque action officielle.
 - Le titre et la branche de la demande sont passés par des variables d'environnement, jamais injectés dans le script : ils peuvent contenir du code.
 - Le déclencheur est `pull_request` (jamais `pull_request_target`, qui donnerait des droits à une demande venue d'ailleurs) et les droits sont en lecture seule.
 - Pour exiger ces contrôles avant toute fusion : réglages du dépôt → règles de la branche principale → contrôles obligatoires. C'est une action de la personne, pas de l'IA.
 
 ## GitLab CI — `.gitlab-ci.yml`
+
+Avec un déploiement, prendre plutôt le fichier complet de `deploiement-continu.md` § 5, qui reprend ces contrôles.
 
 ```yaml
 workflow:
@@ -102,4 +106,4 @@ convention-des-commits:
 
 ## Déploiement continu
 
-Déployer automatiquement est une autre décision, prise au cadrage ou par `/kit:concevoir` (environnements, secrets, retour arrière), et relue par `kit:exploitation`. Ce fichier ne couvre que les contrôles.
+Déployer automatiquement est une autre décision, prise au lancement ou au cadrage (environnements, accord avant la production, retour arrière), et relue par `kit:exploitation` : voir `deploiement-continu.md`. Ce fichier ne couvre que les contrôles ; le pipeline de déploiement les réutilise (déclencheur `workflow_call:` sur GitHub) au lieu de les recopier.

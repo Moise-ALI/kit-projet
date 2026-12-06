@@ -38,6 +38,16 @@ Les mêmes contrôles que les capteurs `avant_commit`, lancés sur le serveur de
 - **Sans objet** : code hébergé nulle part, ou sur un serveur sans intégration continue ; les capteurs `avant_commit` en tiennent lieu.
 - Mise en place : `integration-continue.md` (GitHub Actions, GitLab CI, contrôle de la convention des commits).
 
+## Déploiement
+
+Mettre une version en recette ou en production : à la main par un script versionné, ou automatiquement par le serveur de code (recette à chaque fusion, production sur une étiquette de version, après accord humain).
+
+- **Script manuel, vaut le coup** : dès le premier déploiement. C'est le socle de tout le reste et la procédure de secours.
+- **Déploiement continu, vaut le coup** : déploiements fréquents, plusieurs personnes, besoin de savoir ce qui tourne où ; avec une intégration continue qui tourne déjà et un retour arrière essayé.
+- **Plus tard** : tant que le script n'a pas déployé à la main sans accroc.
+- **Sans objet** : projet qui ne se déploie pas.
+- Mise en place : `deploiement-continu.md` (environnements, GitHub Actions, GitLab CI, secrets, accord avant la production, retour arrière), relu par `kit:exploitation`.
+
 ## Gestionnaire de tickets
 
 GitHub Issues, GitLab, Linear ou Jira, reliés à `tasks.md` par `/kit:tickets` (`tasks.md` décide, le ticket recopie).

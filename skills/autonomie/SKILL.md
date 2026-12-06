@@ -30,8 +30,9 @@ Proposer d'abord un **profil** (outil de questions à choix), puis le détail po
 | Lancer des commandes | Sur accord, à chaque fois | Celles du projet (tests, analyse) librement, le reste sur accord | Le mode automatique de Claude Code, s'il est disponible |
 | Git | Lecture seule (état, historique, différences) | Commit sur accord, pas de push | Commit et push sur accord |
 | Installer des dépendances, télécharger | Interdit | Sur accord | Sur accord |
+| Déployer (seulement si le projet se déploie) | Interdit | Interdit | Recette seulement ; production sur accord donné pour chaque déploiement |
 
-Toujours interdit, quel que soit le profil : réécrire l'historique partagé (`push --force`, `reset --hard` sur une branche partagée), lire les dossiers d'identifiants (clés SSH, identifiants cloud, trousseaux).
+Toujours interdit, quel que soit le profil : donner l'accord exigé par un environnement de déploiement ; réécrire l'historique partagé (`push --force`, `reset --hard` sur une branche partagée), lire les dossiers d'identifiants (clés SSH, identifiants cloud, trousseaux).
 
 Si l'utilisateur ne sait pas ce que son organisation autorise, recommander **encadré** au niveau poste et l'inviter à vérifier.
 

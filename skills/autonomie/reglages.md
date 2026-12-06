@@ -68,6 +68,16 @@ Selon la réponse :
 | Commit sur accord, pas de push | `Bash(git add *)`, `Bash(git commit *)` | `Bash(git push *)` |
 | Commit et push sur accord | `Bash(git add *)`, `Bash(git commit *)`, `Bash(git push *)` | — |
 
+## Déploiement
+
+Seulement si le projet se déploie (`rules.md` → « Environnements et déploiement »). Les gestes qui déclenchent un déploiement passent par les identifiants de la personne : le serveur de code ne distingue pas l'IA.
+
+| Réponse | Réglage |
+|---|---|
+| Interdit | `deny` : `Bash(gh workflow run *)`, `Bash(gh run rerun *)`, `Bash(glab ci run *)`, `Bash(glab job play *)`, `Bash(git push --tags*)`, `Bash(git push --follow-tags*)`, et la commande du script de déploiement (`Bash(bin/deployer *)`) ; plus, au niveau projet, les garde-fous de `skills/outiller/deploiement-continu.md` § 8 (une étiquette poussée par `git push origin v1.2.0` échappe aux règles par préfixe) |
+| Recette seulement | Les mêmes `deny`, sauf `ask` : `Bash(bin/deployer recette *)` |
+| Production sur accord | `ask` : ces commandes ; garder le garde-fou `pending_deployments` : l'accord d'un environnement reste humain |
+
 ## Dépendances et réseau
 
 | Réponse | Réglage |

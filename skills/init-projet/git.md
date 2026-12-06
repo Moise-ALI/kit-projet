@@ -22,6 +22,7 @@ Outil de questions à choix si disponible, la recommandation en premier, « autr
 | Comment travaillez-vous ? | **Directement sur la branche principale** / **Une branche par tâche, fusionnée par demande de fusion** | Seul sur un petit projet : directement. À plusieurs, projet moyen ou grand : une branche par tâche |
 | Format des messages de commit ? | **Conventional Commits** / libre (quoi et pourquoi) | Conventional Commits, sauf si le projet suit déjà une autre convention |
 | Intégration continue ? (seulement avec GitHub ou GitLab) | Maintenant / plus tard / non | À plusieurs : maintenant, une fois les capteurs choisis. Seul au tout début : plus tard |
+| Déploiement ? (seulement si le projet tourne ailleurs que sur le poste ; pas en mode rapide pour un petit projet : écrire « aucun, à revoir au jalon de mise en ligne ») | Aucun / manuel, par un script / continu ; et quels environnements (recette, production) | Manuel par script d'abord ; continu une fois que le script a déployé à la main et que l'intégration continue tourne |
 
 Sans serveur de code, « une branche par tâche » reste possible : la fusion se fait alors en local, avec l'accord de la personne, au lieu d'une demande de fusion.
 
@@ -40,6 +41,7 @@ Sans serveur de code, « une branche par tâche » reste possible : la fusion se
    - GitHub : `.github/pull_request_template.md` ;
    - GitLab : `.gitlab/merge_request_templates/Default.md`.
 5. **Intégration continue** : « maintenant » → suivre `skills/outiller/integration-continue.md` après le choix des capteurs ; « plus tard » → la noter dans `documentation/outillage.md` avec son déclencheur.
+6. **Environnements et déploiement** : la section du même nom de `rules.md` (environnements, niveau, qui donne l'accord pour la production). « Manuel » ou « continu » → suivre `skills/outiller/deploiement-continu.md` quand le projet a quelque chose à déployer (souvent plus tard, au jalon qui met en ligne) ; d'ici là, le noter dans `outillage.md` avec ce déclencheur. « Aucun » → la section le dit en une ligne, et la section « Déploiement et retour arrière » de `dev.md` n'est pas créée.
 
 Avec « directement sur la branche principale » et des messages libres, il n'y a ni hook ni fichier à créer : seule la section de `rules.md` est remplie.
 

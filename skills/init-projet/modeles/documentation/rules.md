@@ -29,6 +29,17 @@
 - Types autorisés : <ceux du kit / ajouts propres au projet : …>
 - Intégration continue : <ce qui tourne, à quel moment, exigé ou non avant fusion / aucune : les contrôles `avant_commit` en tiennent lieu>
 
+## Environnements et déploiement
+
+<Réglé par `/kit:init-projet` (question « Déploiement ? » de `skills/init-projet/git.md`) ; mise en place : `skills/outiller/deploiement-continu.md`. Procédure et retour arrière dans `dev.md`.>
+
+- Environnements : <local seulement / recette : où, qui y accède, quelles données / production : où>
+- Déploiement : <aucun / manuel, par le script <chemin> / continu : recette à chaque fusion sur la branche principale, production sur une étiquette `v*`>
+- Accord avant la production : <qui le donne, et comment : règle de l'environnement sur le serveur de code (prouvée le <date>) / étiquettes `v*` protégées / production lancée à la main par la personne>
+- Interruption à chaque déploiement : <aucune / quelques secondes / fenêtre : <jours, heures>, prévenir : <qui>>
+- Secrets : <rangés par environnement sur le serveur de code / sur la machine cible ; noms listés dans `dev.md`>
+- Retour arrière : <procédure dans `dev.md` ; dernier essai noté là aussi>
+
 ## Suivi des tickets
 
 <Réglé par `/kit:tickets`. `documentation/pilotage/tasks.md` reste la seule source de vérité : les tickets en sont le reflet, les tickets ouverts ailleurs y entrent par l'import, après tri.>
@@ -64,6 +75,7 @@ Un développeur qui découvre le projet doit pouvoir s'y retrouver seul, avec `d
 - Commandes : <sur accord / celles du projet librement : …>
 - Git : <lecture seule / commit sur accord, pas de push / commit et push sur accord> — jamais de réécriture de l'historique partagé
 - Dépendances : <interdit / sur accord>
+- Déploiement : <interdit / recette seulement / production sur accord donné pour chaque déploiement> — jamais l'accord exigé par un environnement
 
 ## Garde-fous (règles inviolables)
 

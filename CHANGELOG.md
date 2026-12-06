@@ -2,6 +2,28 @@
 
 La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changement qui oblige les utilisateurs à agir → X.0.0.
 
+## 2.5.0 — 2026-12-06
+
+Le déploiement : du script manuel au déploiement continu, avec un accord humain avant la production et un retour arrière essayé.
+
+- **Question au lancement** : `/kit:init-projet` demande, avec l'organisation git, si le projet se déploie, sur quels environnements (recette, production) et à quel niveau (aucun, manuel par un script, continu). Réponses dans la nouvelle section « Environnements et déploiement » de `rules.md` ; procédure, secrets par nom et retour arrière dans la nouvelle section « Déploiement et retour arrière » de `dev.md`. La mise à niveau d'un projet existant la pose aussi.
+- **`skills/outiller/deploiement-continu.md`** : choix du niveau (le script d'abord, le pipeline ensuite), conditions avant d'écrire un pipeline (vérification après déploiement, migrations compatibles avec la version précédente, secrets aux droits minimum), modèles GitHub Actions (recette à chaque fusion, production sur étiquette `v*` derrière l'environnement `production` et son accord, retour arrière par redéploiement d'une étiquette vérifiée, contrôles réutilisés par `workflow_call`) et GitLab CI (`when: manual`, environnements protégés, `resource_group`, « Rollback »). Réglages du serveur de code expliqués, faits par la personne.
+- **Retour arrière essayé** : en recette avant la première mise en production et après tout changement du pipeline, noté dans `dev.md`. `/kit:livrer` répond « pas prêt » sans cet essai et vérifie qu'une version a tourné en recette ; l'agent `kit:exploitation` relit le pipeline (accord, secrets, chevauchements, vérification) et bloque un retour arrière jamais essayé.
+- L'IA ne lance pas de déploiement en production, ne pose pas l'étiquette qui le déclenche et ne touche pas aux réglages d'environnement sans autorisation explicite de `rules.md` ; elle ne donne jamais l'accord de l'environnement `production`.
+- Catalogue de `/kit:outiller` : entrée « Déploiement » (vaut le coup / plus tard / sans objet). Guide : nouvelle page `deploiement.md` ; `git.md`, `README.md` mis à jour.
+
+Relectures du contradicteur et de `kit:exploitation` avant publication, corrigées :
+- **GitLab** : le modèle est un `.gitlab-ci.yml` complet (règles de pipeline qui acceptent les étiquettes, contrôles dans leur propre étape et sur étiquette, `needs`, historique complet), à valider par `glab ci lint` ; un extrait recollé ne créait jamais le job de production.
+- **Accord selon l'offre** : environnements, secrets par environnement et accord ne sont pas dans toutes les offres GitHub et GitLab pour un dépôt privé. Repli décrit (étiquettes protégées, ou production manuelle), cas noté dans `rules.md`, et le garde-fou se **prouve** par un essai au lieu d'être supposé. *Prevent self-review* seulement à partir de deux décideurs.
+- **L'IA et le déploiement** : ligne « Déploiement » dans « Autonomie de l'IA » (`/kit:autonomie` : interdit par défaut, recette seulement, production sur accord à chaque fois), règles `deny` correspondantes, garde-fous proposés contre l'approbation par l'API, `gh workflow run`, `gh run rerun`, le push d'étiquette et les jobs manuels GitLab ; la barrière du serveur ne distingue pas l'IA de la personne, c'est écrit.
+- **Production depuis la branche principale seulement** (`git merge-base --is-ancestor`), motif d'étiquette `v[0-9]*` partout ; `/kit:livrer` fait passer en recette le commit qui sera étiqueté.
+- **Contrat du script de déploiement** : arguments vérifiés, version récupérée par le script de la branche principale, version précédente conservée pour un retour arrière sans reconstruction, verrou sur la cible, sauvegarde avant migration, migrations avant la bascule et compatibles avec la version précédente, empreinte de la cible fixée, aucun secret affiché.
+- **Vérification qui compare la version en ligne** à celle attendue (au lieu d'un `curl` qui passait avec l'ancienne version et ne relançait pas sur connexion refusée).
+- **Retour arrière** : le job prend l'environnement en entrée, s'exécute depuis la branche principale avec le script actuel ; l'essai en recette passe par ce même job. Rollback GitLab et ses limites expliqués. L'essai note le commit du script et du pipeline, que `/kit:livrer` et `kit:exploitation` comparent à `git log`.
+- **Surveillance** : journaux, alerte et suivi après mise en production dans `dev.md`.
+- `concurrency` décrit justement (un en cours, un en attente, le plus récent remplace), `resource_group` et son ordre, clé SSH en variable *File*, `persist-credentials: false`, journaux publics d'un dépôt public, actions tierces épinglées par SHA, `workflow_call:` dans le modèle d'intégration continue et contrôles qui ne tournent plus deux fois.
+- **Moins de cérémonie** : sans recette, essai sur une copie ou « risque accepté » daté ; pas de question de déploiement en mode rapide pour un petit projet ; pas de section de déploiement dans `dev.md` au niveau « aucun » ; champ « interruption et fenêtre » dans `rules.md`.
+
 ## 2.4.0 — 2026-12-06
 
 Les tickets, pour ceux qui suivent le projet hors du dépôt, sans perdre la source de vérité.
