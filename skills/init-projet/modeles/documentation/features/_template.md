@@ -5,6 +5,7 @@
 **Jalon** : <numéro et nom du jalon de `cadrage.md`, ou « hors jalon »>
 **Exigences couvertes** : <numéros `EF-`, `EQ-`, `RM-` de `cadrage.md`, ou « aucune (technique) »>
 **Dépend de** : <fiche(s) à faire avant, ou « aucune »>
+**Ticket** : <#12, ABC-12, ou « aucun »>
 
 ## Description
 

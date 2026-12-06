@@ -14,6 +14,7 @@ Les étapes de la méthode ont chacune leur commande :
 | `/kit:validate` | Contrôle avant de clore (relecteurs indépendants : qualité et sécurité) |
 | `/kit:finish` | Clore la tâche : historique, archive, suite |
 | `/kit:sprint [planifier \| revue \| retro]` | Projet en sprints : planifier les deux semaines, faire la revue et la rétrospective |
+| `/kit:tickets` | Relier tasks.md à un gestionnaire de tickets (GitHub Issues, GitLab, Linear, Jira) : importer, synchroniser |
 | `/kit:livrer` | Fin de jalon ou mise en production : vérification d'ensemble, relectures, notes de version |
 | `/kit:bug <symptôme>` | Déclarer un bug (diagnostic + plan, pas de code avant validation) |
 | `/kit:fix <quoi>` | Petit correctif direct, tracé dans l'historique |

@@ -12,6 +12,7 @@ Symptôme signalé : $ARGUMENTS
      - Symptôme : <…>
      - Fichiers probables : <à déterminer>
    ```
+   Si le bug vient d'un ticket, le citer (`ticket: #12`) ; sinon, avec un gestionnaire de tickets réglé pour les bugs (`rules.md` → Suivi des tickets), proposer de créer son ticket, et lui seul, par `/kit:tickets` (plan montré, symptôme reformulé pour un lecteur extérieur, recherche par `kit-id` d'abord : valable aussi sur une branche de tâche).
 2. **Reproduire avant de corriger** : identifier les fichiers en lisant le code (sans rien modifier), puis rejouer le scénario (test, script isolé, requête). Un bug non reproduit n'est pas compris.
 3. **Cause racine** : expliquer en 2-3 phrases pourquoi ça arrive, pas seulement où.
 4. **Plan** :

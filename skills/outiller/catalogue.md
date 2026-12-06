@@ -38,6 +38,14 @@ Les mêmes contrôles que les capteurs `avant_commit`, lancés sur le serveur de
 - **Sans objet** : code hébergé nulle part, ou sur un serveur sans intégration continue ; les capteurs `avant_commit` en tiennent lieu.
 - Mise en place : `integration-continue.md` (GitHub Actions, GitLab CI, contrôle de la convention des commits).
 
+## Gestionnaire de tickets
+
+GitHub Issues, GitLab, Linear ou Jira, reliés à `tasks.md` par `/kit:tickets` (`tasks.md` décide, le ticket recopie).
+
+- **Vaut le coup** : d'autres personnes suivent le projet hors du dépôt, ou des tickets arrivent déjà d'ailleurs (utilisateurs qui signalent des bugs).
+- **Pas la peine** : projet mené seul, que personne ne suit hors du dépôt.
+- Pour GitHub et GitLab, la commande `gh` ou `glab` suffit ; Linear et Jira passent par leur serveur MCP officiel (voir « Serveur MCP »).
+
 ## Skill de projet
 
 Une procédure que Claude exécute à la demande, rangée dans le projet (`.claude/skills/<nom>/SKILL.md`, versionné).

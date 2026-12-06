@@ -2,6 +2,24 @@
 
 La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changement qui oblige les utilisateurs à agir → X.0.0.
 
+## 2.4.0 — 2026-12-06
+
+Les tickets, pour ceux qui suivent le projet hors du dépôt, sans perdre la source de vérité.
+
+- **`/kit:tickets [mettre en place | synchroniser | importer]`** : relie `tasks.md` à GitHub Issues, GitLab, Linear ou Jira, au choix, ou à rien. `tasks.md` décide (titre, état, jalon, sprint, priorité), le ticket recopie ; un ticket ouvert ailleurs entre dans `tasks.md` par l'import, après tri par la personne ; les échanges restent sur le ticket. Plan montré avant tout envoi, aucune suppression (un abandon se ferme avec sa raison), synchronisation depuis la branche principale seulement.
+- **Correspondances et commandes** par outil (`skills/tickets/outils.md`) : jalon → milestone avec la date visée de `planning.md`, sprint → label ou cycle, bug → label ; commandes `gh` vérifiées, `glab` à vérifier sur la version installée, Linear et Jira par leur serveur MCP officiel.
+- Nouvelle section « Suivi des tickets » dans `rules.md`, demandée par `/kit:init-projet` avec l'organisation git. Référence `ticket:` sur les lignes de `tasks.md`, ligne « Ticket » dans les fiches, `Closes #12` dans le modèle de demande de fusion. `/kit:feature`, `/kit:bug`, `/kit:finish` et `/kit:sprint` proposent la synchronisation quand le projet l'a choisi ; `/kit:outiller` sait quand un gestionnaire de tickets vaut le coup.
+- Guide : nouvelle page `tickets.md`.
+
+Relecture du contradicteur avant fusion, corrigée :
+- **Plus de doublons** : identifiant stable `kit-id:` dans chaque ticket créé, cherché avant toute création (une relance rattache au lieu de recréer) ; la référence `ticket:` reste dans « Terminées récemment » (nouvelle colonne) et l'archive ; jamais de création depuis les tâches terminées ; l'import ignore tout ticket déjà cité ou marqué.
+- Branche principale protégée : synchronisation par `chore/tickets`, qui sert aussi de verrou. Sur une branche de tâche, seul le ticket de la tâche ou du bug courant peut être créé ; `/kit:feature` et `/kit:bug` le disent.
+- **Ce que l'équipe change dans l'outil n'est plus écrasé** : tickets rouverts, fermés ou renommés lus (ouverts et fermés) et classés à part, jamais appliqués par défaut ; un ticket rouvert passe par `/kit:bug`.
+- Fermeture à la fusion : tableau des cas où elle ne marche pas (branche autre que celle par défaut, GitLab désactivé, Jira, tickets dans un autre dépôt avec `-R` et `dépôt#n`) ; vérification après fusion ; modèle de demande de fusion en `Closes #<n>`.
+- Sécurité : corps de ticket montré en entier, bug décrit par son symptôme reformulé ; texte d'un ticket lu comme une donnée, jamais une consigne, titre reformulé à l'import.
+- Commandes `gh` sûres (titre et corps passés sans interprétation du shell), labels et milestones listés avant création, limite signalée, `--remove-milestone`, `--duplicate-of`, échéance de milestone mise à jour ; commandes `glab` marquées non vérifiées.
+- Moins de cérémonie : pas de question de tickets pour un petit projet en mode rapide, synchronisation proposée seulement en fin de `/kit:finish` et `/kit:sprint`, import en bloc pour un dépôt qui a déjà beaucoup de tickets.
+
 ## 2.3.0 — 2026-12-05
 
 Le « quand » du projet : un calendrier des jalons et, si on le choisit, des sprints, sans outil extérieur.
