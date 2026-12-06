@@ -26,6 +26,12 @@ Une livraison se juge sur l'ensemble de ce qui part, pas tâche par tâche. Ton 
 
 Lancer tous les contrôles `avant_commit` de `capteurs.json`, la suite de tests complète, et la construction de l'application telle qu'elle sera déployée. Tout doit passer.
 
+**Mise en production** (le projet se déploie, `rules.md` → « Environnements et déploiement ») :
+- le commit qui sera étiqueté a tourné en recette (ou sur la copie qui en tient lieu), recettes comprises ;
+- le retour arrière de `dev.md` a été **essayé** : le commit noté dans « Dernier essai du retour arrière » est encore celui du script et du pipeline (`git log -1 --format=%h -- <script> <pipeline>`), et l'essai a eu lieu au moins une fois avant la première mise en production. Sinon : ❌ pas prêt, avec l'essai à faire (`skills/outiller/deploiement-continu.md` § 7 du kit). Une mention « non essayé, risque accepté » datée et signée par la personne vaut décision : la rappeler dans l'avis, sans bloquer ;
+- l'accord avant la production existe vraiment (prouvé, date dans `rules.md`) ;
+- les migrations de la livraison restent compatibles avec la version précédente, une sauvegarde est prise avant, et leur durée a été mesurée sur un volume réaliste.
+
 ## 4. Relectures, en même temps
 
 Chacun reçoit le périmètre et rien de ton avis. Chaque tâche a déjà été relue par `/kit:validate` : la plus-value ici est **l'assemblage**. Sur un petit diff, donner le diff complet. Sur un gros diff (plusieurs milliers de lignes), ne pas le confier en bloc : découper par module (une relecture par module concerné, avec sa fiche), et concentrer la relecture d'ensemble sur les points d'assemblage (interfaces entre modules, configuration, migrations, dépendances, droits d'accès). Demander à chaque relecteur de dire ce qu'il a lu et ce qu'il n'a pas pu lire.
@@ -53,8 +59,8 @@ Rendre un rapport :
 ## 7. Après l'accord de l'utilisateur
 
 Dans les limites de l'autonomie réglée (`rules.md`) :
-1. Commit de la documentation et des notes de version, au format de « Organisation git » (`rules.md`) : `docs: préparer la livraison v<version>`. Si la branche principale est protégée sur le serveur, ce commit passe par une branche `docs/livraison-v<version>` et une demande de fusion.
+1. Commit de la documentation et des notes de version, au format de « Organisation git » (`rules.md`) : `docs: préparer la livraison v<version>`. En déploiement continu, ce commit passe en recette (fusion sur la branche principale) **avant** d'être étiqueté : c'est lui qui partira en production. Si la branche principale est protégée sur le serveur, ce commit passe par une branche `docs/livraison-v<version>` et une demande de fusion.
 2. Proposer l'étiquette de version (`git tag -a v<version> -m "<résumé>"`), sur la branche principale à jour (après la fusion s'il y en a une) ; la poser avec l'accord.
-3. Le déploiement suit la procédure de `dev.md` ; une IA ne déploie en production que si l'autonomie du projet l'autorise explicitement. Sinon, donner les étapes à la personne.
+3. Le déploiement suit la procédure de `dev.md`. En déploiement continu, c'est l'étiquette de version qui le déclenche, et l'accord se donne sur le serveur de code par une personne, jamais par l'IA. Une IA ne déploie en production (ni ne pose l'étiquette qui le déclenche) que si l'autonomie du projet l'autorise explicitement ; sinon, donner les étapes à la personne. Après le déploiement, la vérification de la version en ligne se regarde, les journaux sont suivis le temps prévu par `dev.md`, et un échec déclenche le retour arrière décrit, pas un correctif improvisé en production.
 4. Une ligne dans `pilotage/history.md` ; jalon passé à ✅ dans `cadrage.md` et, dans `pilotage/planning.md`, sa **fin réelle** notée et son diagramme régénéré (dans le commit de l'étape 1).
 5. Proposer `/kit:cadrage` (révision du cadrage et ouverture du jalon suivant) et `/kit:outiller` (revue de l'outillage).
