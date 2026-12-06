@@ -9,6 +9,8 @@ const ANCIEN_DOSSIER = 'claude/tasks.md'
 const HOOK_GIT = '.githooks/commit-msg'
 const PLANNING = 'documentation/pilotage/planning.md'
 const UN_JOUR_MS = 86_400_000
+// Les noms usuels d'une branche principale ; le planning n'y est pas une copie en retard.
+const BRANCHES_PRINCIPALES = /^(main|master|trunk|develop)$/
 const LONGUEUR_MAX_DES_TACHES = 150
 const LIGNES_MAX_DE_LA_TACHE = 12
 
@@ -89,20 +91,51 @@ async function brancheCourante($: any): Promise<string | undefined> {
   }
 }
 
-// Le sprint en cours de planning.md (« - Sprint : », « - Au : », « - Objectif : »), et une
-// alerte si sa date de fin est passée : un sprint sans revue n'engage pas de nouveau travail.
-export function etatDuSprint(planning: string, aujourdhui: string): { ligne?: string; alerte?: string } {
+// Une date AAAA-MM-JJ qui existe vraiment (le 2026-02-30 n'existe pas), en millisecondes.
+function dateValide(texte: string | undefined): number | undefined {
+  const morceaux = /^(\d{4})-(\d{2})-(\d{2})$/.exec(texte ?? '')
+  if (!morceaux) return undefined
+  const [annee, mois, jour] = morceaux.slice(1).map(Number)
+  const ms = Date.UTC(annee, mois - 1, jour)
+  const relue = new Date(ms)
+  return relue.getUTCFullYear() === annee && relue.getUTCMonth() === mois - 1 && relue.getUTCDate() === jour ? ms : undefined
+}
+
+const estUnModele = (valeur: string | undefined) => !valeur || valeur.startsWith('<') || valeur.startsWith('AAAA')
+
+// Le sprint en cours de planning.md (« - Sprint : », « - Du : », « - Au : », « - Objectif : »),
+// et une alerte si sa date de fin est passée, ou si elle est illisible (sinon la fin du sprint
+// ne serait jamais signalée). Sur une branche de tâche, le planning lu est la copie de la
+// branche : la revue a pu être faite depuis sur la branche principale.
+export function etatDuSprint(planning: string, aujourdhui: string, surUneBrancheDeTache = false): { ligne?: string; alerte?: string } {
   const lignes = section(planning, 'Sprint en cours').map(ligne => ligne.trim())
-  const champ = (nom: string) => lignes.map(ligne => new RegExp(`^-\\s*${nom}\\s*:\\s*(.+)$`).exec(ligne)?.[1]?.trim()).find(Boolean)
+  const champ = (nom: string) =>
+    lignes.map(ligne => new RegExp(`^[-*]\\s*\\**${nom}\\**\\s*:\\s*\\**\\s*(.+)$`).exec(ligne)?.[1]?.trim()).find(Boolean)
+  const date = (nom: string) => champ(nom)?.match(/^\S+/)?.[0]
   const numero = champ('Sprint')
-  const fin = champ('Au')
-  if (!numero || numero.startsWith('<') || !fin || !/^\d{4}-\d{2}-\d{2}$/.test(fin)) return {}
-  const objectif = champ('Objectif') ?? 'non écrit'
-  const jours = Math.round((Date.parse(fin) - Date.parse(aujourdhui)) / UN_JOUR_MS)
+  if (estUnModele(numero)) return {}
+  const fin = date('Au')
+  if (estUnModele(fin) && estUnModele(date('Du'))) return {}
+  const msFin = dateValide(fin)
+  if (msFin === undefined)
+    return {
+      alerte: `${PLANNING} : la date de fin du sprint ${numero} est illisible (« ${champ('Au') ?? 'absente'} », attendu « - Au : AAAA-MM-JJ ») ; la corriger, sinon la fin du sprint ne sera pas signalée.`,
+    }
+  const objectifEcrit = champ('Objectif')
+  const objectif = estUnModele(objectifEcrit) ? 'non écrit' : objectifEcrit
+  const aujourdhuiMs = Date.parse(aujourdhui)
+  const msDebut = dateValide(date('Du'))
+  if (msDebut !== undefined && msDebut > aujourdhuiMs) {
+    const dans = Math.round((msDebut - aujourdhuiMs) / UN_JOUR_MS)
+    return { ligne: `Sprint ${numero} prévu : commence le ${date('Du')}, dans ${dans} jour${dans > 1 ? 's' : ''} — objectif : ${objectif}` }
+  }
+  const jours = Math.round((msFin - aujourdhuiMs) / UN_JOUR_MS)
   if (jours < 0)
     return {
       ligne: `Sprint en cours : ${numero} — objectif : ${objectif} — terminé le ${fin}`,
-      alerte: `le sprint ${numero} s'est terminé le ${fin} et n'a pas eu sa revue : proposer \`/kit:sprint revue\` avant d'engager du travail.`,
+      alerte:
+        `le sprint ${numero} s'est terminé le ${fin} et n'a pas eu sa revue : proposer \`/kit:sprint revue\`.` +
+        (surUneBrancheDeTache ? ' (Planning lu sur cette branche de tâche : vérifier d\'abord sur la branche principale, la revue y a peut-être été faite ; il suffit alors de mettre la branche à jour.)' : ''),
     }
   const echeance = jours === 0 ? "dernier jour aujourd'hui" : `fin le ${fin}, dans ${jours} jour${jours > 1 ? 's' : ''}`
   return { ligne: `Sprint en cours : ${numero} — objectif : ${objectif} — ${echeance}` }
@@ -131,10 +164,12 @@ async function etatDuProjet($: any): Promise<string | undefined> {
   const racine = (await $.session.cwd()).replace(/\\/g, '/').replace(/\/+$/, '')
   const taches = await lireSiPresent($, `${racine}/${TACHES}`)
   if (taches !== undefined) {
-    const sprint = etatDuSprint((await lireSiPresent($, `${racine}/${PLANNING}`)) ?? '', aujourdhui())
+    const branche = await brancheCourante($)
+    const surUneBrancheDeTache = branche !== undefined && !BRANCHES_PRINCIPALES.test(branche)
+    const sprint = etatDuSprint((await lireSiPresent($, `${racine}/${PLANNING}`)) ?? '', aujourdhui(), surUneBrancheDeTache)
     const alertes = [sprint.alerte, await alerteHooksInactifs($, racine)].filter((alerte): alerte is string => alerte !== undefined)
     const complements = sprint.ligne ? [sprint.ligne] : []
-    return resumerPilotage(taches, (await lireSiPresent($, `${racine}/${HISTORIQUE}`)) ?? '', await brancheCourante($), alertes, complements)
+    return resumerPilotage(taches, (await lireSiPresent($, `${racine}/${HISTORIQUE}`)) ?? '', branche, alertes, complements)
   }
   const aUnAncienDossier = await $.fs.exists(`${racine}/${ANCIEN_DOSSIER}`)
   return aUnAncienDossier

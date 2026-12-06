@@ -15,9 +15,9 @@ Sans date ni sprint, il n'y a pas de fichier `planning.md`, et rien ne change da
 
 ## Le calendrier des jalons
 
-Pour chaque jalon : date de début, **fin visée**, **fin réelle**. La fin visée part de la disponibilité réelle des personnes (« 3 jours par semaine ») et d'une date imposée s'il y en a une ; elle est une estimation, révisée à chaque revue de sprint ou fin de jalon. Une date imposée qui ne tient plus est signalée franchement, avec les options : réduire le périmètre, accepter la nouvelle date, ou ajouter du temps.
+Pour chaque jalon : date de début, **fin visée**, **fin réelle**. La fin visée part de la disponibilité réelle des personnes (« 3 jours par semaine ») et d'une date imposée s'il y en a une ; c'est une **estimation**, marquée « sans mesure » tant qu'aucun sprint ni jalon ne l'a confrontée au rythme réel, puis donnée en fourchette jusqu'au troisième sprint, et révisée à chaque revue de sprint ou fin de jalon. Une date imposée qui ne tient plus est signalée franchement, avec les options : réduire le périmètre, accepter la nouvelle date, ou ajouter du temps.
 
-Le fichier contient aussi un **diagramme de calendrier** (Mermaid, affiché par GitHub, GitLab et la plupart des éditeurs), régénéré depuis les tableaux à chaque mise à jour :
+Le fichier contient aussi un **diagramme de calendrier** (Mermaid, affiché par GitHub, GitLab et la plupart des éditeurs), régénéré depuis les tableaux à la planification, à la revue et à la livraison :
 
 ```mermaid
 gantt
@@ -39,18 +39,23 @@ Un sprint est une période fixe, **deux semaines** par défaut, avec un **object
 
 | Moment | Ce qui se passe |
 |---|---|
-| **Planifier** | Un objectif en une phrase ; les tâches du jalon en cours qui le servent, jusqu'à la capacité mesurée sur les sprints précédents ; les dates. Les tâches engagées sont marquées `sprint: <n>` dans `tasks.md`. |
-| **Pendant** | Une demande nouvelle va au backlog : elle n'entre dans le sprint que si vous le décidez, en sortant autant de travail qu'elle en ajoute. À l'ouverture de chaque session, le plugin rappelle le sprint en cours et les jours restants. |
+| **Planifier** | Un objectif en une phrase ; les tâches du jalon en cours qui le servent, jusqu'à la capacité des sprints précédents (comptée par jour de disponibilité, pour suivre absences et changements d'équipe) ; les dates. Les tâches engagées sont marquées `sprint: <n>` dans `tasks.md` et listées dans `planning.md` : c'est le « prévu » de la revue. |
+| **Pendant** | Une demande nouvelle va au backlog : elle n'entre dans le sprint que si vous le décidez, en sortant autant de travail qu'elle en ajoute ; un bug urgent peut y entrer, et compte alors dans le « fait ». À l'ouverture de chaque session, le plugin rappelle le sprint en cours et les jours restants. |
 | **Revue** | À la date de fin : fait, pas fait, objectif atteint ou non (montré pour de vrai, pas décrit). Ce qui n'est pas fait repart au sprint suivant, au backlog ou est abandonné : vous choisissez. La fin visée du jalon est réestimée. |
-| **Rétrospective** | Dix minutes, trois questions, **une seule action** d'amélioration pour le sprint suivant, rangée au bon endroit avec `/kit:retour`, et vérifiée à la rétrospective d'après. |
+| **Rétrospective** | Dix minutes, trois questions, **une seule action** d'amélioration pour le sprint suivant, notée dans `planning.md` et vérifiée à la rétrospective d'après (`/kit:retour` seulement si elle devient une règle durable). |
+| **Annuler** | Quand l'objectif n'a plus de sens : le sprint est clos avec sa raison, ses tâches retournent au backlog, il ne compte pas dans la capacité. |
 
-Si la date de fin est passée sans revue, la reprise de session le signale : on fait la revue avant d'engager du travail.
+Seul sur le projet ? Revue et rétrospective font une seule étape de cinq minutes.
+
+Si la date de fin est passée sans revue, la reprise de session le signale et propose la revue ; une date mal écrite dans `planning.md` est signalée aussi, plutôt qu'ignorée.
+
+**Avec des branches** : planifier, faire la revue et annuler se font sur la branche principale à jour, committés et poussés aussitôt (par une courte demande de fusion si elle est protégée). Une branche de tâche n'écrit rien dans `planning.md` ; ses tâches finies comptent quand elles sont fusionnées.
 
 ## Où c'est écrit
 
 | Quoi | Où |
 |---|---|
 | Contenu des jalons | `documentation/cadrage.md` |
-| Dates des jalons, rythme, sprint en cours, sprints passés | `documentation/pilotage/planning.md` (seul endroit où une date est écrite) |
+| Dates des jalons, rythme, sprint en cours, sprints passés | `documentation/pilotage/planning.md` (seul endroit des dates de jalons et de sprints ; `cadrage.md` y renvoie pour une date imposée) |
 | Tâches engagées dans le sprint | `documentation/pilotage/tasks.md` (`sprint: <n>` sur la ligne du backlog) |
-| Revues de sprint | une ligne dans `documentation/pilotage/history.md` |
+| Tâches et bugs faits dans un sprint, revues | `documentation/pilotage/history.md` (`(sprint <n>)` sur la ligne ; ce fichier n'est jamais tronqué) |

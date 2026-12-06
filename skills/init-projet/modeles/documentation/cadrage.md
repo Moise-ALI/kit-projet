@@ -80,7 +80,7 @@ Taille : <petit / moyen / grand> — Profondeur : <rapide / complète> — Type 
 
 ## Contraintes
 
-<Délai, budget et coûts récurrents, technologies imposées ou interdites, hébergement, maintenance après livraison, systèmes extérieurs, règles de l'organisation.>
+<Délai (la date imposée et sa raison vont dans `pilotage/planning.md`, pas ici : écrire seulement « date imposée : voir planning.md »), budget et coûts récurrents, technologies imposées ou interdites, hébergement, maintenance après livraison, systèmes extérieurs, règles de l'organisation.>
 
 ## Jalons
 

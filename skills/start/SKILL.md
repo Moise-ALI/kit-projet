@@ -22,7 +22,7 @@ Si `documentation/pilotage/tasks.md` dépasse ~150 lignes, signale-le et propose
 Réponds avec exactement :
 
 **Jalon** : [jalon 🟡 de `documentation/cadrage.md`, ce qu'il reste pour l'atteindre, et sa fin visée de `planning.md` s'il y en a une — ligne omise si le projet n'a pas de cadrage]
-**Sprint** : [sprints seulement : numéro, objectif, jours restants jusqu'à la date de fin, tâches `sprint: <n>` faites / engagées — ligne omise sinon]
+**Sprint** : [sprints seulement : numéro, objectif, jours restants jusqu'à la date de fin, faites (lignes `(sprint <n>)` de `history.md`) / engagées (ligne « Engagées » de `planning.md`), lus sur la branche principale à jour si le projet travaille par branche — ligne omise sinon]
 **Tâche en cours** : [titre 🟡 de la branche courante, ou « Aucune — voir backlog » ; s'il y en a plusieurs, lister les autres avec leur personne et leur branche]
 **Dernière action** : [dernière ligne de history.md]
 **Prochaine étape** : [prochaine case non cochée, ou première tâche du backlog — avec des sprints, la première tâche engagée dans le sprint en cours]

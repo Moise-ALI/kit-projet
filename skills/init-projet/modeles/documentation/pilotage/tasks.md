@@ -29,6 +29,6 @@ Avec des sprints (planning.md), une tâche engagée porte aussi « — sprint: <
 
 ## ✅ Terminées récemment
 
-<!-- Les 10 dernières au plus, une ligne chacune ; les plus anciennes sont dans archive/. Une tâche engagée dans un sprint garde « (sprint <n>) » après son titre. -->
+<!-- Les 10 dernières au plus, une ligne chacune ; les plus anciennes sont dans archive/. Le compte d'un sprint se fait dans history.md (« (sprint <n>) »), pas ici. -->
 | Date | Tâche |
 |---|---|

@@ -18,6 +18,7 @@ Une nouvelle décision, exigence ou règle prend un **numéro provisoire étique
    - `history.md` et « Terminées récemment » : garder **toutes** les lignes, triées par date, sans doublon ; puis ne garder que les 10 plus récentes dans « Terminées récemment ».
    - « En cours » : la version de la branche principale, **moins** la tâche close.
    - Backlog : la version de la branche principale, en appliquant les seuls changements faits par la tâche.
+   - `planning.md` : la version de la branche principale ; une branche de tâche n'y écrit rien (planification, revue et dates réelles se font sur la branche principale, voir `/kit:sprint`).
    - `cadrage.md`, `architecture.md`, fiches de modules : garder les deux apports.
 3. **Relancer les tests et les contrôles** : l'assemblage peut casser ce qui marchait séparément.
 4. **Proposer la fusion** selon l'organisation et l'autonomie du projet :
