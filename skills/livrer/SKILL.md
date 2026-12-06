@@ -56,5 +56,5 @@ Dans les limites de l'autonomie réglée (`rules.md`) :
 1. Commit de la documentation et des notes de version, au format de « Organisation git » (`rules.md`) : `docs: préparer la livraison v<version>`. Si la branche principale est protégée sur le serveur, ce commit passe par une branche `docs/livraison-v<version>` et une demande de fusion.
 2. Proposer l'étiquette de version (`git tag -a v<version> -m "<résumé>"`), sur la branche principale à jour (après la fusion s'il y en a une) ; la poser avec l'accord.
 3. Le déploiement suit la procédure de `dev.md` ; une IA ne déploie en production que si l'autonomie du projet l'autorise explicitement. Sinon, donner les étapes à la personne.
-4. Une ligne dans `pilotage/history.md` ; jalon passé à ✅ dans `cadrage.md` (dans le commit de l'étape 1).
+4. Une ligne dans `pilotage/history.md` ; jalon passé à ✅ dans `cadrage.md` et, dans `pilotage/planning.md`, sa **fin réelle** notée et son diagramme régénéré (dans le commit de l'étape 1).
 5. Proposer `/kit:cadrage` (révision du cadrage et ouverture du jalon suivant) et `/kit:outiller` (revue de l'outillage).

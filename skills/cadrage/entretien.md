@@ -75,7 +75,7 @@ Puis compléter :
 
 ## 8. Contraintes et environnement
 
-- ★ Délai : une date imposée ? Pourquoi celle-là ?
+- ★ Délai : une date imposée ? Pourquoi celle-là ? (La date s'écrit dans `pilotage/planning.md`, phase 10 ; `cadrage.md` y renvoie.)
 - Budget, et coûts récurrents acceptables (hébergement, services payants).
 - ★ Technologies imposées ou interdites (par l'organisation, l'équipe, l'existant).
 - ★ Où le projet tournera-t-il (poste de l'utilisateur, serveur de l'organisation, cloud, boutique d'applications) ?
@@ -102,5 +102,7 @@ Suivre `choix-techniques.md`. Pour un projet existant, relever les choix déjà 
 - ★ Découper en jalons (voir `SKILL.md`, étape 3) et rattacher chaque exigence `EF` à un jalon ou à « hors première version ».
 - Projet moyen ou grand : pour chaque jalon, comment il sera **testé** dans son ensemble (recette, environnement de test, données) et **livré** (où, par qui, avec quel retour arrière). Ce sont les conditions de `/kit:livrer`.
 - Projet grand : quels modules chaque jalon fait avancer, et ce qui peut avancer **en parallèle** (par qui) sans se gêner.
+- ★ **Calendrier** : pour chaque jalon, une date de fin visée, ou « pas de date ». Partir de la date imposée s'il y en a une (phase 8), et de la disponibilité réelle des personnes (« Léa, 3 jours par semaine ») : proposer une estimation argumentée, la personne corrige ; elle s'écrit « (estimation sans mesure) » jusqu'au premier sprint ou jalon terminé. Une date imposée qui ne tient pas avec le périmètre se dit maintenant, pas au jalon 3.
+- ★ **Rythme** : travailler en **sprints** (périodes fixes de deux semaines par défaut, chacune avec un objectif qu'on peut montrer, une revue et une rétrospective) ? Recommandation selon la taille : **petit** → non, les jalons et leurs dates suffisent ; **moyen** → au choix, le proposer en expliquant ce que ça apporte et ce que ça coûte (deux courts moments toutes les deux semaines) ; **grand** → oui. Si oui : durée, premier jour, jours sans travail connus. Petit projet en mode rapide : ces deux questions n'en font qu'une (« des dates sur les jalons ? »), sans sprints.
 
-**Alimente** : `cadrage.md` → Risques et inconnues, Jalons ; `pilotage/tasks.md` → backlog par jalon.
+**Alimente** : `cadrage.md` → Risques et inconnues, Jalons ; `pilotage/tasks.md` → backlog par jalon ; `pilotage/planning.md` → Rythme, Calendrier des jalons et son diagramme (modèle du kit ; pas de fichier si aucun jalon n'a de date et qu'il n'y a pas de sprints).

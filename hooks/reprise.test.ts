@@ -1,4 +1,5 @@
 import { expect, test } from 'claude-code/testing'
+import { etatDuSprint } from './reprise'
 
 const TACHES = `# Tâches
 
@@ -173,4 +174,81 @@ test('sans hooks git dans le projet, rien n\'est vérifié', async ($, on) => {
   git(on, '')
 
   expect(await reprise($)).not.toContain('hooks git')
+})
+
+const planning = (fin: string, numero = '3', debut = '2026-12-07') => `# Planning
+
+## Sprint en cours
+
+<!-- Format lu par le plugin -->
+- Sprint : ${numero}
+- Du : ${debut}
+- Au : ${fin}
+- Objectif : importer un relevé et voir ses erreurs
+
+## Sprints passés
+`
+
+test('le sprint en cours se lit avec ses jours restants', () => {
+  expect(etatDuSprint(planning('2026-12-18'), '2026-12-14')).toEqual({
+    ligne: 'Sprint en cours : 3 — objectif : importer un relevé et voir ses erreurs — fin le 2026-12-18, dans 4 jours',
+  })
+  expect(etatDuSprint(planning('2026-12-18'), '2026-12-17').ligne).toContain('dans 1 jour')
+  expect(etatDuSprint(planning('2026-12-18'), '2026-12-18').ligne).toContain("dernier jour aujourd'hui")
+})
+
+test('un sprint dont la date de fin est passée déclenche une alerte de revue', () => {
+  const etat = etatDuSprint(planning('2026-12-18'), '2026-12-21')
+  expect(etat.ligne).toContain('terminé le 2026-12-18')
+  expect(etat.alerte).toContain('/kit:sprint revue')
+})
+
+test('sans sprint en cours, ou avec le modèle pas encore rempli, rien n\'est dit', () => {
+  expect(etatDuSprint('', '2026-12-14')).toEqual({})
+  expect(etatDuSprint('# Planning\n\n## Sprint en cours\n\n## Sprints passés\n', '2026-12-14')).toEqual({})
+  expect(etatDuSprint(planning('AAAA-MM-JJ', '<n>'), '2026-12-14')).toEqual({})
+})
+
+test('une date de fin écrite autrement reste lue, ou est signalée illisible', () => {
+  const avec = (ligneAu: string) => planning('2026-12-18').replace('- Au : 2026-12-18', ligneAu)
+  expect(etatDuSprint(avec('- Au : 2026-12-18 (imposée)'), '2026-12-21').alerte).toContain('/kit:sprint revue')
+  expect(etatDuSprint(avec('- **Au** : 2026-12-18'), '2026-12-21').alerte).toContain('/kit:sprint revue')
+  expect(etatDuSprint(avec('- Au : 18/12/2026'), '2026-12-14').alerte).toContain('illisible')
+  expect(etatDuSprint(avec('- Au : 2026-13-45'), '2026-12-14').alerte).toContain('illisible')
+  expect(etatDuSprint(avec('- Au : 2026-02-30'), '2026-12-14').alerte).toContain('illisible')
+  expect(etatDuSprint(avec(''), '2026-12-14').alerte).toContain('illisible')
+})
+
+test('un sprint qui n\'a pas commencé est annoncé, pas montré en cours', () => {
+  expect(etatDuSprint(planning('2026-12-18'), '2026-12-01')).toEqual({
+    ligne: 'Sprint 3 prévu : commence le 2026-12-07, dans 6 jours — objectif : importer un relevé et voir ses erreurs',
+  })
+})
+
+test('un objectif laissé au modèle se dit non écrit', () => {
+  const sansObjectif = planning('2026-12-18').replace(/- Objectif : .*/, '- Objectif : <une phrase>')
+  expect(etatDuSprint(sansObjectif, '2026-12-14').ligne).toContain('objectif : non écrit')
+})
+
+test('sur une branche de tâche, l\'alerte renvoie à la branche principale', () => {
+  expect(etatDuSprint(planning('2026-12-18'), '2026-12-21', true).alerte).toContain('branche principale')
+  expect(etatDuSprint(planning('2026-12-18'), '2026-12-21').alerte).not.toContain('branche principale')
+})
+
+test('la reprise montre le sprint en cours et alerte quand il est terminé', async ($, on) => {
+  projet(on, { 'documentation/pilotage/tasks.md': TACHES, 'documentation/pilotage/planning.md': planning('2000-01-14', '3', '2000-01-03') })
+
+  const texte = await reprise($)
+
+  expect(texte).toContain('Sprint en cours : 3')
+  expect(texte).toContain("Alerte : le sprint 3 s'est terminé le 2000-01-14")
+})
+
+test('un sprint qui court encore n\'est pas une alerte', async ($, on) => {
+  projet(on, { 'documentation/pilotage/tasks.md': TACHES, 'documentation/pilotage/planning.md': planning('2999-01-14', '3', '2000-01-03') })
+
+  const texte = await reprise($)
+
+  expect(texte).toContain('Sprint en cours : 3 — objectif : importer un relevé et voir ses erreurs — fin le 2999-01-14')
+  expect(texte).not.toContain('Alerte')
 })

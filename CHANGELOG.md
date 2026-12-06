@@ -2,6 +2,27 @@
 
 La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changement qui oblige les utilisateurs à agir → X.0.0.
 
+## 2.3.0 — 2026-12-05
+
+Le « quand » du projet : un calendrier des jalons et, si on le choisit, des sprints, sans outil extérieur.
+
+- **Calendrier des jalons** : nouveau fichier `documentation/pilotage/planning.md`, seul endroit des dates de jalons et de sprints : début, fin visée et fin réelle de chaque jalon, avec un diagramme de calendrier Mermaid (affiché par GitHub, GitLab et la plupart des éditeurs) régénéré depuis les tableaux. Le cadrage (phase 10) demande une date visée par jalon à partir de la disponibilité réelle et d'une éventuelle date imposée, et signale tout de suite une date qui ne tient pas. `/kit:livrer` note la fin réelle ; `/kit:cadrage` révise les dates en fin de jalon.
+- **Sprints au choix** : le cadrage les recommande selon la taille (petit : non ; moyen : au choix ; grand : oui), deux semaines par défaut. Sans sprints ni dates, rien ne change.
+- **`/kit:sprint [planifier | revue | retro]`** reconnaît le moment tout seul. *Planifier* : un objectif qu'on peut montrer, les tâches du jalon en cours jusqu'à la capacité mesurée sur les trois derniers sprints, marquées `sprint: <n>` dans `tasks.md`. *Revue* : fait / pas fait, objectif montré pour de vrai, sort de chaque tâche non faite décidé par la personne, fin visée du jalon réestimée et glissement annoncé franchement. *Rétrospective* : une seule action d'amélioration, vérifiée au sprint suivant. Une demande nouvelle n'entre pas dans un sprint en cours sans décision.
+- **Reprise de session** : le sprint en cours, son objectif et les jours restants ; une alerte si sa date de fin est passée sans revue.
+- `/kit:start` (lignes Jalon et Sprint, alertes de retard), `/kit:finish` (tâches du sprint d'abord, revue proposée quand le sprint est vidé), `/kit:feature`, modèles `tasks.md`, `cadrage.md`, `AGENTS.md`, `CLAUDE.md` et carte de `documentation/` mis à jour.
+- Guide : nouvelle page `planning.md` ; `cycle.md`, `grands-projets.md`, `README.md` mis à jour.
+
+Relecture du contradicteur avant fusion, corrigée :
+- `planning.md` s'écrit sur la branche principale (planifier, revue, annulation, committés et poussés aussitôt, par `chore/sprint-<n>` si elle est protégée) ; une branche de tâche n'y écrit rien et l'intégration garde la version principale. Sur une branche de tâche, l'alerte de sprint renvoie à la branche principale.
+- Le « fait / prévu » ne se perd plus : la ligne « Engagées » de « Sprint en cours » garde le prévu, `(sprint <n>)` sur la ligne de `history.md` (jamais tronqué) compte le fait ; bugs et correctifs engagés dans le sprint comptent aussi.
+- La capacité est une estimation, comptée par jour de disponibilité (colonne « Jours dispo »), donnée en fourchette avant trois sprints ; les dates du cadrage sont marquées « estimation sans mesure ».
+- La mise à niveau ne crée plus `planning.md` d'office ; « Mettre en place » remplit le calendrier des jalons ; des sprints sans jalons sont possibles.
+- Reprise : une date de fin illisible ou impossible est signalée au lieu d'être ignorée, `(imposée)` et le gras sont tolérés, un sprint pas encore commencé est annoncé, un objectif laissé au modèle se dit « non écrit ». Neuf tests ajoutés au total.
+- La date imposée n'est plus écrite dans `cadrage.md`, qui renvoie à `planning.md`.
+- Moins de cérémonie : revue et rétrospective en une étape pour une personne seule, revue anticipée proposée sans bloquer, action de rétrospective notée dans `planning.md` (`/kit:retour` seulement pour une règle durable), une seule question de calendrier pour un petit projet en mode rapide.
+- Sprint annulé, sprint qui pioche dans le jalon suivant, diagramme régénéré seulement à la planification, à la revue et à la livraison, jalons sans date omis, modèle sans bloc invalide.
+
 ## 2.2.0 — 2026-12-05
 
 L'organisation git choisie au lancement : branches, commits, demandes de fusion et intégration continue, sans imposer d'outil.

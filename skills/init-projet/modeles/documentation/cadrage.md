@@ -80,11 +80,11 @@ Taille : <petit / moyen / grand> — Profondeur : <rapide / complète> — Type 
 
 ## Contraintes
 
-<Délai, budget et coûts récurrents, technologies imposées ou interdites, hébergement, maintenance après livraison, systèmes extérieurs, règles de l'organisation.>
+<Délai (la date imposée et sa raison vont dans `pilotage/planning.md`, pas ici : écrire seulement « date imposée : voir planning.md »), budget et coûts récurrents, technologies imposées ou interdites, hébergement, maintenance après livraison, systèmes extérieurs, règles de l'organisation.>
 
 ## Jalons
 
-> Un jalon se termine par quelque chose qu'on peut montrer ou utiliser. Un seul jalon « en cours » à la fois.
+> Un jalon se termine par quelque chose qu'on peut montrer ou utiliser. Un seul jalon « en cours » à la fois. Les dates (visées et réelles) et le rythme de travail sont dans `pilotage/planning.md`, pas ici.
 
 | N° | Jalon | Ce qu'on pourra montrer à la fin | Exigences | État |
 |---|---|---|---|---|

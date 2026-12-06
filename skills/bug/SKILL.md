@@ -19,4 +19,5 @@ Symptôme signalé : $ARGUMENTS
    - sinon : garder le script de reproduction comme vérification, et proposer d'en faire un test.
    - si le bug touche une fonctionnalité qui a une fiche : ajouter à ses critères d'acceptation celui qui manquait, avec ce test pour preuve ;
    - Signaler les comportements qui pourraient être voulus plutôt que des bugs, et demander.
+   Avec des sprints (`pilotage/planning.md`) : dire si le bug passe avant le travail du sprint en cours ; si la personne l'engage dans le sprint, marquer sa ligne `sprint: <n>`, pour qu'il compte dans le « fait » de la revue.
 5. **Attendre la validation** avant de toucher au code. Avant la première modification, si `git status` montre du travail non commité étranger à ce bug, proposer de le commiter à part d'abord. Une fois corrigé : `/kit:validate` puis `/kit:finish` (le détail du diagnostic part dans l'archive, pas dans tasks.md).
