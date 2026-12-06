@@ -73,7 +73,7 @@ Les modèles sont neutres ; pour un serveur, les remplir ainsi :
 4. Créer une fiche `features/<nom>.md` par grande fonctionnalité existante (statut ✅).
 5. Reconstituer `history.md` depuis `git log` si l'historique git existe (regrouper par tâche, pas un commit par ligne).
 6. Proposer les **capteurs** du projet en suivant `capteurs.md` (dans ce dossier).
-7. Régler l'**organisation git** en suivant `git.md` (dans ce dossier) : hébergement, branche principale, travail direct ou une branche par tâche, format des commits, intégration continue. Rien n'est imposé : on regarde l'existant, on demande, on note le choix dans `rules.md`. Dans la même série de questions, demander si le projet suit (ou doit suivre) des **tickets** dans un outil : si oui, enchaîner plus tard sur `/kit:tickets` ; sinon, la section « Suivi des tickets » de `rules.md` dit « aucun ».
+7. Régler l'**organisation git** en suivant `git.md` (dans ce dossier) : hébergement, branche principale, travail direct ou une branche par tâche, format des commits, intégration continue. Rien n'est imposé : on regarde l'existant, on demande, on note le choix dans `rules.md`. Dans la même série de questions, demander si le projet suit (ou doit suivre) des **tickets** dans un outil : si oui, enchaîner plus tard sur `/kit:tickets` ; sinon, la section « Suivi des tickets » de `rules.md` dit « aucun ». Petit projet mené seul en mode rapide : ne pas poser la question, écrire « aucun » et dire que `/kit:tickets` existe.
 8. Lister ce qui n'a pas pu être déduit et **poser les questions** à l'utilisateur.
 
 ## 4. Terminer

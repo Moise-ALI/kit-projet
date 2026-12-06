@@ -6,7 +6,7 @@
 
 - Fiche : `documentation/features/<nom>.md`
 - Exigences couvertes : <EF-…, EQ-…, RM-…>
-- Ticket : <« Closes #12 » pour le fermer à la fusion, ou « aucun »>
+- Ticket : <« Closes #<n> » pour le fermer à la fusion, ou « aucun »>
 
 ## Critères d'acceptation
 

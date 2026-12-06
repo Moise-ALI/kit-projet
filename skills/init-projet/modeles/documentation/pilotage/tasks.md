@@ -30,6 +30,6 @@ Avec un gestionnaire de tickets (rules.md → Suivi des tickets), « — ticket:
 
 ## ✅ Terminées récemment
 
-<!-- Les 10 dernières au plus, une ligne chacune ; les plus anciennes sont dans archive/. Le compte d'un sprint se fait dans history.md (« (sprint <n>) »), pas ici. -->
-| Date | Tâche |
-|---|---|
+<!-- Les 10 dernières au plus, une ligne chacune ; les plus anciennes sont dans archive/. Le compte d'un sprint se fait dans history.md (« (sprint <n>) »), pas ici. La colonne Ticket garde la référence (ou « — ») : sans elle, la synchronisation ne reconnaîtrait plus le ticket. -->
+| Date | Tâche | Ticket |
+|---|---|---|
