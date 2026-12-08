@@ -26,14 +26,13 @@ C'est l'étape la plus importante, et celle où l'IA travaille le plus pour vous
 
 - `documentation/cadrage.md`, le cahier des charges : exigences fonctionnelles (`EF-01`…), règles métier (`RM-01`…), exigences de qualité (`EQ-01`…, dont celles qui s'appliquent d'office selon le type : tests, sécurité selon l'OWASP, accessibilité, adaptation aux écrans), première version et exclusions, jalons, risques, glossaire ;
 - `documentation/architecture.md` : chaque choix technique noté en décision (`D-001`…) avec sa raison et les options écartées ;
-- le backlog rangé par **jalon** : chacun se termine par quelque chose qu'on peut montrer ou utiliser, le premier étant le plus petit parcours complet ;
-- si vous le choisissez, `documentation/pilotage/planning.md` : la date visée de chaque jalon et le rythme de travail, en sprints ou non (voir [Calendrier et sprints](planning.md)).
+- le backlog rangé par **jalon** : chacun se termine par quelque chose qu'on peut montrer ou utiliser, le premier étant le plus petit parcours complet, avec sa date de fin visée si vous en voulez une.
 
 Les numéros relient tout : une fiche de fonctionnalité dit quelles exigences elle couvre, et ses critères d'acceptation reprennent les règles métier concernées. Rien n'est écrit sans votre validation. Le cadrage se révise à la fin de chaque jalon, ou quand une demande sort du périmètre.
 
 ### L'autonomie de l'IA
 
-À la fin du cadrage, `/kit:autonomie` règle ce que l'IA a le droit de faire dans ce projet : où elle peut écrire, quelles commandes elle lance seule, ce qu'elle peut faire avec git. Voir [Les contrôles automatiques](controles.md#autonomie-de-lia).
+`/kit:init-projet` règle aussi ce que l'IA a le droit de faire dans ce projet : où elle peut écrire, quelles commandes elle lance seule, ce qu'elle peut faire avec git. Voir [Les contrôles automatiques](controles.md#autonomie-de-lia).
 
 ## Un projet existant
 
@@ -53,7 +52,7 @@ Si le projet a déjà un dossier `documentation/` sans rapport avec le kit (docu
 
 Proposer un commit qui ne contient que ces fichiers (« docs: mettre en place le pilotage du projet » si le projet a choisi Conventional Commits) : le dossier `documentation/` est versionné avec le code, c'est ce qui permet à n'importe qui (vous sur une autre machine, un collègue, une autre IA) de reprendre le projet.
 
-Puis passer au [cycle de travail](cycle.md) : `/kit:feature <nom>` pour la première fonctionnalité du jalon 1, ou `/kit:sprint` d'abord si le projet travaille en sprints.
+Puis passer au [cycle de travail](cycle.md) : `/kit:feature <nom>` pour la première fonctionnalité du jalon 1.
 
 ## Exemple de première session
 

@@ -30,7 +30,7 @@ Déployer, c'est mettre une version du projet là où elle sert : un serveur de 
 | **Manuel, par script** | Le script (§ 3) lancé par une personne, procédure dans `dev.md` | Premier déploiement, projet mené seul, déploiements rares, ou serveur de code sans accord possible (§ 4 « Selon votre offre »). **Toujours la première étape** : on n'automatise qu'un déploiement qui marche à la main |
 | **Continu** | Le serveur de code lance ce script : en recette à chaque fusion sur la branche principale, en production sur une étiquette de version, après accord | Déploiements fréquents, plusieurs personnes, besoin de savoir ce qui tourne où ; intégration continue déjà en place |
 
-Le choix se discute avec `/kit:concevoir deploiement` quand il change l'infrastructure ; il est vérifié avec `skills/livrer/verifications.md` (« Mise en production ») dans tous les cas.
+Le choix se discute dans la section « Conception » d'une fiche (`/kit:feature deploiement`) quand il change l'infrastructure ; il est vérifié avec `skills/livrer/verifications.md` (« Mise en production ») dans tous les cas.
 
 ## 3. Le script de déploiement (tous les niveaux sauf « aucun »)
 
@@ -250,7 +250,7 @@ Dans `dev.md` → « Déploiement et retour arrière » :
 ## 8. L'IA et le déploiement
 
 La barrière du serveur de code ne distingue pas l'IA de la personne : l'IA agit avec les identifiants de la personne (`git push`, `gh`, `glab`). Avec ces droits, elle **pourrait** poser une étiquette de version, lancer `gh workflow run`, relancer un ancien déploiement (`gh run rerun`), approuver un déploiement par l'API (`pending_deployments`) ou lancer un job manuel GitLab. Donc :
-- `rules.md` → « Autonomie de l'IA » a une ligne **Déploiement** (`/kit:autonomie`) : interdit (par défaut), recette seulement, ou production sur accord donné en conversation pour chaque déploiement.
+- `rules.md` → « Autonomie de l'IA » a une ligne **Déploiement** (`skills/init-projet/autonomie.md`) : interdit (par défaut), recette seulement, ou production sur accord donné en conversation pour chaque déploiement.
 - L'IA ne donne **jamais** l'accord exigé par un environnement, même autorisée à déployer.
 - Proposer à la personne d'ajouter à la main à `documentation/garde-fous.json` les règles qui rendent cela impossible, adaptées au projet (le plugin les refuse alors) :
 

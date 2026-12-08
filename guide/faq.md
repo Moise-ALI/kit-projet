@@ -3,13 +3,13 @@
 ## Personnaliser
 
 **Je veux que l'IA me parle autrement (langue, ton, longueur).**
-Modifier `~/.claude/CLAUDE.md`, ou relancer `/kit:installer`. Ce fichier est à vous : ajoutez-y toute consigne valable dans tous vos projets.
+Modifier `~/.claude/CLAUDE.md`. Ce fichier est à vous : ajoutez-y toute consigne valable dans tous vos projets.
 
 **Je veux ajouter ma propre commande.**
-Créer un skill personnel : `~/.claude/skills/<nom>/SKILL.md`. Il est disponible dans tous vos projets et n'est pas touché par les mises à jour du kit. `/kit:retour` peut le rédiger pour vous à partir d'une procédure que vous répétez.
+Créer un skill personnel : `~/.claude/skills/<nom>/SKILL.md`. Il est disponible dans tous vos projets et n'est pas touché par les mises à jour du kit.
 
 **Je veux une commande, un agent ou un serveur MCP pour un seul projet.**
-`/kit:outiller <ce que vous envisagez>` : il dit d'abord si ça vaut le coup, puis le crée dans le projet (`.claude/skills/`, `.claude/agents/`, `.mcp.json`), versionné pour toute l'équipe, et le note dans `documentation/outillage.md`.
+`/kit:outiller <ce que vous envisagez>` : il dit d'abord si ça vaut le coup, le crée dans le projet (`.claude/skills/`, `.claude/agents/`, `.mcp.json`), puis le teste sur trois demandes réelles, avec et sans : il n'est gardé que s'il améliore le résultat. Il est noté dans `documentation/outillage.md`.
 
 **Je veux une règle propre à un projet.**
 Elle va dans `documentation/rules.md` du projet, partagée avec l'équipe. Si elle doit être impossible à enfreindre, en faire un garde-fou (voir [Les contrôles automatiques](controles.md)).
@@ -18,18 +18,18 @@ Elle va dans `documentation/rules.md` du projet, partagée avec l'équipe. Si el
 La mise à jour suivante (`git pull`) entrerait en conflit avec vos modifications. Tout ce qui est personnel vit dans `~/.claude/`, tout ce qui est propre à un projet vit dans son `documentation/`.
 
 **Mon organisation limite ce qu'une IA peut faire sur mon poste.**
-Lancer `/kit:autonomie poste` : les limites (rester dans le dossier du projet, pas de push, pas d'installation…) s'appliquent alors à tous vos projets, et aucun projet ne peut les lever. Voir [Les contrôles automatiques](controles.md#autonomie-de-lia).
+Demander à Claude de régler l'autonomie au niveau du poste (`skills/init-projet/autonomie.md` du kit) : les limites (rester dans le dossier du projet, pas de push, pas d'installation…) s'appliquent alors à tous vos projets, et aucun projet ne peut les lever. Voir [Les contrôles automatiques](controles.md#autonomie-de-lia).
 
 **Je veux donner plus de liberté à l'IA sur un projet.**
-`/kit:autonomie moi` sur ce projet. Ce qui est interdit au niveau du poste ou de l'équipe reste interdit.
+Demander à Claude de régler l'autonomie « pour moi seul » sur ce projet (`.claude/settings.local.json`). Ce qui est interdit au niveau du poste ou de l'équipe reste interdit.
 
 ## Faire évoluer le kit
 
 **J'ai une idée d'amélioration.**
-Dire « propose ça au kit » ou lancer `/kit:retour` : l'idée est rédigée pour le mainteneur et, avec votre accord, ouverte en ticket sur le dépôt.
+Dire « propose ça au kit » : l'idée est rédigée pour le mainteneur et, avec votre accord, ouverte en ticket sur le dépôt (`gh issue create`).
 
 **Je veux faire ma propre version du kit.**
-Le kit est sous licence MIT : le copier dans un dépôt à vous (bouton « Fork » sur GitHub, ou un nouveau dépôt), le cloner, faire pointer le catalogue dessus (`claude plugin marketplace remove kit-projet`, puis `claude plugin marketplace add <votre clone>`), et relancer `/kit:installer` : vous devenez mainteneur de votre copie, et `/kit:retour` y écrira directement.
+Le kit est sous licence MIT : le copier dans un dépôt à vous (bouton « Fork » sur GitHub, ou un nouveau dépôt), le cloner, faire pointer le catalogue dessus (`claude plugin marketplace remove kit-projet`, puis `claude plugin marketplace add <votre clone>`), et noter son chemin dans `~/.claude/CLAUDE.md` (« Dépôt du kit ») : vous devenez mainteneur de votre copie.
 
 ## Coût et efficacité
 

@@ -9,16 +9,14 @@ Ce guide explique ce que le kit apporte et comment s'en servir au quotidien. Il 
 | [Le cycle de travail](cycle.md) | Les commandes du quotidien : reprendre, planifier, avancer, faire relire, clore |
 | [Le dossier documentation/](documentation.md) | À quoi sert chaque fichier, qui l'écrit, quand le mettre à jour |
 | [Les contrôles automatiques](controles.md) | Autonomie de l'IA, garde-fous, capteurs, relecteur, reprise de session |
-| [Calendrier et sprints](planning.md) | Dates des jalons, sprints de deux semaines, revue et rétrospective : seulement si vous le choisissez |
-| [Les tickets](tickets.md) | Relier le suivi à GitHub Issues, GitLab, Linear ou Jira, sans perdre la source de vérité |
 | [Git](git.md) | Branches, messages de commit, demandes de fusion, intégration continue : ce que le kit demande et vérifie |
 | [Déployer](deploiement.md) | Recette, production, accord avant la mise en ligne, retour arrière essayé |
-| [Outiller un projet](outillage.md) | Skills, sous-agents, MCP, plugins : quoi ajouter, et si ça vaut le coup |
-| [Les grands projets](grands-projets.md) | Modules, conception, travail en parallèle, livraison, équipe d'agents |
+| [Outiller un projet](outillage.md) | Skills, sous-agents, MCP, capteurs : créés quand un besoin revient, gardés s'ils prouvent qu'ils aident |
+| [Les grands projets](grands-projets.md) | Modules, conception, travail en parallèle, livraison, agents |
 | [Avec une autre IA](autres-ia.md) | Suivre la méthode avec Codex, Cursor, Copilot… ou sans IA |
 | [Questions fréquentes](faq.md) | Personnaliser, proposer une amélioration, coûts, dépannage |
 
-Dans une session Claude Code, `/kit:aide` répond aux questions sur le kit et dit quoi faire ensuite dans le projet ouvert.
+Dans une session Claude Code, `/kit:start` dit quoi faire ensuite dans le projet ouvert ; pour une question sur le kit, demandez simplement à Claude de lire ce guide.
 
 ## Le kit en deux minutes
 

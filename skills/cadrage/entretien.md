@@ -75,7 +75,7 @@ Puis compléter :
 
 ## 8. Contraintes et environnement
 
-- ★ Délai : une date imposée ? Pourquoi celle-là ? (La date s'écrit dans `pilotage/planning.md`, phase 10 ; `cadrage.md` y renvoie.)
+- ★ Délai : une date imposée ? Pourquoi celle-là ?
 - Budget, et coûts récurrents acceptables (hébergement, services payants).
 - ★ Technologies imposées ou interdites (par l'organisation, l'équipe, l'existant).
 - ★ Où le projet tournera-t-il (poste de l'utilisateur, serveur de l'organisation, cloud, boutique d'applications) ?
@@ -91,7 +91,7 @@ Suivre `choix-techniques.md`. Pour un projet existant, relever les choix déjà 
 
 À couvrir, selon le type de projet : langage et cadre, stockage des données, hébergement et déploiement, authentification, découpage de l'application, tests, outils de qualité (capteurs). Questions du type : section « Technique ».
 
-**Projet grand** : découper en **modules** (sous-systèmes à responsabilité claire, qu'une personne ou une équipe peut faire évoluer sans connaître tout le reste). Pour chacun : sa responsabilité, ce qu'il ne fait pas, ses dépendances, les données dont il est seul propriétaire, son responsable. Les frontières entre modules se précisent ensuite avec `/kit:concevoir`.
+**Projet grand** : découper en **modules** (sous-systèmes à responsabilité claire, qu'une personne ou une équipe peut faire évoluer sans connaître tout le reste). Pour chacun : sa responsabilité, ce qu'il ne fait pas, ses dépendances, les données dont il est seul propriétaire, son responsable. Les contrats entre modules se précisent ensuite dans leurs fiches, relues par `kit:critique`.
 
 **Alimente** : `architecture.md` → Décisions (`D-nnn`), Structure, Rôle de chaque partie (avec la carte des modules) ; `modules/<nom>.md` pour un projet grand (modèle `modules/_template.md`) ; `context.md` → Technologies ; `rules.md` → conventions qui en découlent ; `dev.md` → commandes, une fois connues.
 
@@ -102,7 +102,6 @@ Suivre `choix-techniques.md`. Pour un projet existant, relever les choix déjà 
 - ★ Découper en jalons (voir `SKILL.md`, étape 3) et rattacher chaque exigence `EF` à un jalon ou à « hors première version ».
 - Projet moyen ou grand : pour chaque jalon, comment il sera **testé** dans son ensemble (recette, environnement de test, données) et **livré** (où, par qui, avec quel retour arrière). Ce sont les conditions de `/kit:livrer`.
 - Projet grand : quels modules chaque jalon fait avancer, et ce qui peut avancer **en parallèle** (par qui) sans se gêner.
-- ★ **Calendrier** : pour chaque jalon, une date de fin visée, ou « pas de date ». Partir de la date imposée s'il y en a une (phase 8), et de la disponibilité réelle des personnes (« Léa, 3 jours par semaine ») : proposer une estimation argumentée, la personne corrige ; elle s'écrit « (estimation sans mesure) » jusqu'au premier sprint ou jalon terminé. Une date imposée qui ne tient pas avec le périmètre se dit maintenant, pas au jalon 3.
-- ★ **Rythme** : travailler en **sprints** (périodes fixes de deux semaines par défaut, chacune avec un objectif qu'on peut montrer, une revue et une rétrospective) ? Recommandation selon la taille : **petit** → non, les jalons et leurs dates suffisent ; **moyen** → au choix, le proposer en expliquant ce que ça apporte et ce que ça coûte (deux courts moments toutes les deux semaines) ; **grand** → oui. Si oui : durée, premier jour, jours sans travail connus. Petit projet en mode rapide : ces deux questions n'en font qu'une (« des dates sur les jalons ? »), sans sprints.
+- ★ **Calendrier** : pour chaque jalon, une date de fin visée, ou « pas de date ». Partir de la date imposée s'il y en a une (phase 8), et de la disponibilité réelle (« 3 jours par semaine ») : proposer une estimation argumentée, la personne corrige. Une date imposée qui ne tient pas avec le périmètre se dit maintenant, pas au jalon 3.
 
-**Alimente** : `cadrage.md` → Risques et inconnues, Jalons ; `pilotage/tasks.md` → backlog par jalon ; `pilotage/planning.md` → Rythme, Calendrier des jalons et son diagramme (modèle du kit ; pas de fichier si aucun jalon n'a de date et qu'il n'y a pas de sprints).
+**Alimente** : `cadrage.md` → Risques et inconnues, Jalons (avec leur fin visée) ; `pilotage/tasks.md` → backlog par jalon.

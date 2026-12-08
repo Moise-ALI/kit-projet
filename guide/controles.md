@@ -4,7 +4,7 @@ Le kit règle d'abord ce que l'IA a le droit de faire, puis ajoute cinq mécanis
 
 ## Autonomie de l'IA
 
-Tous les développeurs ne peuvent pas laisser la même liberté à une IA sur leur poste. `/kit:autonomie` pose les questions et écrit les permissions de Claude Code, que l'outil applique lui-même :
+Tous les développeurs ne peuvent pas laisser la même liberté à une IA sur leur poste. `/kit:init-projet` pose les questions et écrit les permissions de Claude Code (vous pouvez aussi demander à Claude de les changer à tout moment), que l'outil applique lui-même :
 
 | | Encadré | Équilibré (recommandé) | Autonome |
 |---|---|---|---|
@@ -19,11 +19,11 @@ Chaque ligne s'ajuste. Dans tous les cas, les dossiers d'identifiants (clés SSH
 
 Trois niveaux, qui s'additionnent :
 
-- **le poste** (`~/.claude/settings.json`) : pour tous vos projets, quand votre organisation fixe des limites. `/kit:installer` vous le propose ;
+- **le poste** (`~/.claude/settings.json`) : pour tous vos projets, quand votre organisation fixe des limites. à demander à Claude une fois pour la machine ;
 - **le projet, pour l'équipe** (`.claude/settings.json`, versionné) : la règle vaut pour tous ceux qui y travaillent, et elle est écrite dans `documentation/rules.md` pour les autres IA ;
 - **le projet, pour vous seul** (`.claude/settings.local.json`, non versionné).
 
-Une interdiction posée à un niveau ne peut pas être levée par un autre : un poste encadré reste encadré dans tous les projets. Pour une garantie forte sur les commandes shell elles-mêmes, `/kit:autonomie` peut aussi activer le sandbox de Claude Code, selon ce que votre système permet.
+Une interdiction posée à un niveau ne peut pas être levée par un autre : un poste encadré reste encadré dans tous les projets. Pour une garantie forte sur les commandes shell elles-mêmes, Claude peut aussi activer le sandbox de Claude Code, selon ce que votre système permet.
 
 ## Garde-fous : ce qui ne doit jamais arriver
 
@@ -80,7 +80,7 @@ Le hook git `.githooks/commit-msg` vérifie, à chaque commit et pour tout le mo
 
 Il est lancé dès que le changement touche autre chose que du texte de documentation (configuration et dépendances comprises). Pour une modification qui ne touche que de la prose, il est sauté et le rapport le dit. Le reste (critères prouvés, tests, règles, périmètre) est vérifié par la session elle-même.
 
-Le même relecteur critique les propositions avant qu'on les adopte : cahier des charges d'un projet moyen ou grand, document de conception, livraison.
+Le même relecteur critique les propositions avant qu'on les adopte : cahier des charges d'un projet moyen ou grand, conception d'un changement d'envergure, livraison.
 
 Un second sous-agent, `kit:explorateur`, sur un modèle rapide et économe (Haiku), lit beaucoup pour ne rendre qu'une synthèse : analyse d'un projet existant, recherche dans un gros code ou de longs journaux. La session principale garde ainsi son contexte pour le travail.
 

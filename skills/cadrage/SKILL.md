@@ -1,6 +1,6 @@
 ---
 name: cadrage
-description: Cadrer un projet par un entretien guidé — vision, utilisateurs et parcours, périmètre de la première version, données, règles métier, exigences de qualité, choix techniques et d'architecture, risques, jalons — pour produire le cahier des charges dans documentation/cadrage.md, les décisions dans architecture.md et ranger le backlog par jalon. S'adapte au profil (technique ou non) et reprend là où il s'était arrêté. À utiliser au démarrage d'un projet, même quand l'idée est floue, quand l'utilisateur veut une feuille de route, quand le périmètre dérive, ou pour réviser le cadrage à la fin d'un jalon.
+description: Cadre un projet par un entretien guidé (vision, utilisateurs, périmètre, données, règles métier, exigences de qualité, choix techniques, risques, jalons) et produit documentation/cadrage.md et le backlog par jalon. Reprend là où il s'était arrêté. À utiliser au démarrage d'un projet, quand le périmètre dérive, ou en fin de jalon pour réviser.
 argument-hint: [ce qui change, pour une révision]
 ---
 
@@ -59,9 +59,8 @@ Dernière phase de `entretien.md`. Chaque jalon se termine par quelque chose qu'
 1. Relire `cadrage.md` en entier : aucune section vide sans raison, aucun `<…>`, chaque exigence rattachée à un jalon ou explicitement exclue.
 2. **Projet moyen ou grand** : soumettre `cadrage.md` (et `architecture.md`) au sous-agent `kit:critique` avant la validation finale ; présenter ses objections avec une réponse proposée pour chacune, et faire trancher. Ce qui change se reporte dans les fichiers ; ce qui est accepté tel quel se note en décision.
 3. Ranger le backlog de `documentation/pilotage/tasks.md` par jalon : une ligne par fonctionnalité, avec son jalon et les exigences qu'elle couvre. Les fiches se créent une à une avec `/kit:feature` au moment de les traiter : pas de fiches en masse.
-   Écrire `documentation/pilotage/planning.md` (rythme, dates des jalons, diagramme : voir `skills/sprint/SKILL.md`, « Le diagramme ») si des dates ou des sprints ont été retenus.
 4. Résumer : ce qui est décidé, les questions en attente (et à qui les poser), les décisions « à confirmer ».
-5. Proposer la suite, dans l'ordre : `/kit:autonomie` si le projet n'a pas encore réglé ce que l'IA peut faire ; `/kit:outiller` pour choisir l'outillage utile au projet ; pour un projet grand, `/kit:concevoir architecture-initiale` pour fixer les contrats entre modules avant d'ouvrir le travail en parallèle ; puis, avec des sprints, `/kit:sprint planifier` pour le premier sprint ; sinon la première fonctionnalité du jalon 1 avec `/kit:feature`.
+5. Proposer la suite : pour un projet grand, écrire les contrats entre modules dans leurs fiches (`modules/`) et les faire relire par `kit:critique` avant d'ouvrir le travail en parallèle ; puis la première fonctionnalité du jalon 1 avec `/kit:feature`.
 
 ## Réviser le cadrage
 
@@ -70,5 +69,5 @@ Dernière phase de `entretien.md`. Chaque jalon se termine par quelque chose qu'
 2. Une demande hors de « Première version → Contient » ne s'ajoute pas en silence : montrer ce qu'elle déplace ou retarde, et faire trancher. Une exclusion levée se retire de « Ne contient pas ».
 3. Une nouvelle exigence prend le numéro suivant ; une exigence abandonnée est barrée avec sa raison, jamais renumérotée (les fiches y renvoient).
 4. En fin de jalon, proposer les priorités du jalon suivant (besoin servi, plus petit périmètre utile, ce qui peut attendre) avant de ranger le backlog. Projet moyen ou grand : une demande hors périmètre passe par `kit:critique`, qui peut bloquer (`skills/outiller/matrice-decision.md`) ; seule la personne tranche.
-5. Mettre à jour les états des jalons et le backlog, et le calendrier de `pilotage/planning.md` (fin visée des jalons suivants, révisée avec ce qu'on a appris du rythme réel) ; noter dans `architecture.md` (Décisions) toute décision qui engage la suite.
+5. Mettre à jour les états des jalons, leur fin réelle et la fin visée des suivants (révisée avec le rythme réel), et le backlog ; noter dans `architecture.md` (Décisions) toute décision qui engage la suite.
 6. En fin de jalon, proposer `/kit:outiller` pour revoir l'outillage (retirer ce qui n'a pas servi, reconsidérer les « plus tard »).

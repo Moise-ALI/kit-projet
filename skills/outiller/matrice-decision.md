@@ -17,7 +17,7 @@ Le kit n'a qu'un relecteur indépendant, `kit:critique` : il donne un **avis** ;
 | Demande hors cadrage, ou contraire à une exclusion | Une révision du cadrage (`/kit:cadrage`) ; jamais une ligne dans la fiche |
 | Décision `D-` contredite | Une nouvelle décision qui remplace l'ancienne (« Remplacée par D-0nn »), ou la proposition qui s'adapte |
 | Contrat de module contredit | Le contrat révisé dans la fiche du module, par son responsable, ou la proposition qui s'adapte |
-| Tout autre bloquant | Une correction, ou l'acceptation écrite et signée par la personne dans la fiche, le document de conception ou le rapport de livraison |
+| Tout autre bloquant | Une correction, ou l'acceptation écrite et signée par la personne dans la fiche ou le rapport de livraison |
 
 ## Questions de délimitation
 
@@ -34,10 +34,10 @@ Avant une décision (fiche, conception, révision du cadrage), l'orchestrateur v
 | Moment | Commande | Ce qu'il relit | Taille de projet |
 |---|---|---|---|
 | Clore une tâche | `/kit:validate` | le diff, dès qu'il touche autre chose que de la prose | tous |
-| Concevoir, choix difficile à défaire | `/kit:concevoir` | le document de conception | tous |
+| Changement d'envergure, choix difficile à défaire | `/kit:feature` (section « Conception ») | la fiche | tous |
 | Fin du cadrage, demande hors périmètre | `/kit:cadrage` | `cadrage.md` et `architecture.md` | moyens et grands |
 | Livrer | `/kit:livrer` | le diff depuis la dernière livraison, centré sur l'assemblage | tous |
 
-Ailleurs (fiche, sprint), aucun agent d'office : la personne peut en demander un. Un agent propre au projet (conformité d'un secteur, par exemple) s'ajoute dans `documentation/outillage.md`, avec le moment où il est lancé et s'il peut bloquer.
+Ailleurs (fiche ordinaire), aucun agent d'office : la personne peut en demander un. Un agent propre au projet (conformité d'un secteur, par exemple) s'ajoute dans `documentation/outillage.md`, avec le moment où il est lancé et s'il peut bloquer.
 
 Coût par fiche : un lancement (`/kit:validate`), deux avec une conception.

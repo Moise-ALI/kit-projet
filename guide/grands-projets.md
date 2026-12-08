@@ -8,7 +8,6 @@ Le kit sert aussi bien un script d'une semaine qu'un système mené par une équ
 | Découpage | Un seul bloc | Un seul bloc ou quelques parties | Modules, chacun avec sa fiche |
 | Conception avant le plan | Pour un changement d'envergure, s'il y en a | Pour les changements d'envergure | Conception d'ensemble au départ, puis pour les changements d'envergure |
 | Travail en parallèle | Non | Parfois | Une tâche par personne et par branche |
-| Calendrier | Dates sur les jalons si vous en avez | Dates recommandées, sprints au choix | Dates et sprints recommandés |
 | Fin de jalon | `/kit:finish` | `/kit:livrer` proposé | `/kit:livrer` proposé |
 
 Ce tableau décrit ce que le kit propose par défaut ; rien n'empêche de livrer un petit projet avec `/kit:livrer` ou de concevoir avant une fonctionnalité délicate.
@@ -17,15 +16,15 @@ Ce tableau décrit ce que le kit propose par défaut ; rien n'empêche de livrer
 
 Un grand projet se découpe en **modules** : des sous-systèmes à la responsabilité claire, qu'une personne peut faire évoluer sans connaître tout le reste. Chacun a sa fiche, `documentation/modules/<nom>.md` : ce qu'il fait et ne fait pas, les interfaces qu'il expose, ses dépendances, les données dont il est seul propriétaire, son responsable, ses pièges.
 
-**La fiche du module est la seule source de ses contrats en vigueur.** `architecture.md` garde la carte d'ensemble et les décisions qui valent pour tout le projet ; les documents de conception gardent le raisonnement et l'historique, et renvoient aux fiches. Quand l'IA travaille sur un module, elle lit sa fiche : c'est ce qui garde le contexte léger sur un gros code, et c'est pourquoi la fiche doit rester exacte.
+**La fiche du module est la seule source de ses contrats en vigueur.** `architecture.md` garde la carte d'ensemble et les décisions qui valent pour tout le projet ; la section « Conception » des fiches de fonctionnalité garde le raisonnement, et renvoie aux fiches de modules. Quand l'IA travaille sur un module, elle lit sa fiche : c'est ce qui garde le contexte léger sur un gros code, et c'est pourquoi la fiche doit rester exacte.
 
 ## La conception
 
-Entre le cadrage et la fiche de fonctionnalité, un changement d'envergure passe par `/kit:concevoir <sujet>` : il touche plusieurs modules, crée ou change une interface, migre des données, ou serait difficile à défaire. Le document `documentation/conception/<sujet>.md` étudie au moins deux options, décrit la solution, les contrats entre modules, les données et leur migration, la sécurité, les tests, le déploiement et le retour arrière.
+Un changement d'envergure touche plusieurs modules, crée ou change une interface, migre des données, ou serait difficile à défaire. `/kit:feature` remplit alors la section « Conception » de sa fiche avant le plan : elle étudie au moins deux options, décrit la solution, les contrats entre modules, les données et leur migration, la sécurité, les tests, le déploiement et le retour arrière.
 
-Avant validation, il est critiqué par le relecteur critique. Chaque objection reçoit une réponse écrite : corrigé, accepté et pourquoi, ou question ouverte. Il est validé par le responsable du projet ou du module, dont le nom est noté. `/kit:feature` propose une conception de lui-même quand une fonctionnalité le justifie.
+Avant validation, elle est critiquée par le relecteur critique. Chaque objection reçoit une réponse écrite : corrigé, accepté et pourquoi, ou question ouverte. Elle est validée par le responsable du projet ou du module, dont le nom est noté.
 
-Pour un grand projet, le cadrage se termine par une **conception d'ensemble** (`/kit:concevoir architecture-initiale`) : elle fixe les contrats entre tous les modules avant d'ouvrir le travail en parallèle, pour que deux personnes n'inventent pas chacune leur version d'une même frontière.
+Pour un grand projet, le cadrage se termine par une **conception d'ensemble** : les contrats entre modules écrits dans leurs fiches et relus par le relecteur critique. Elle fixe les contrats entre tous les modules avant d'ouvrir le travail en parallèle, pour que deux personnes n'inventent pas chacune leur version d'une même frontière.
 
 ## Le travail en parallèle
 
@@ -33,7 +32,7 @@ Chaque tâche vit sur sa branche ; la branche principale reste la référence co
 
 - **Démarrer** : créer la branche de la tâche, y déclarer la tâche dans `tasks.md` avec `par:` et `branche:`, puis committer et pousser cette déclaration tout de suite : c'est ce qui la rend visible des autres. Sur cette branche, « En cours » ne contient que cette tâche.
 - **Avancer** : à l'ouverture d'une session, la reprise automatique ne montre que la tâche déclarée pour la branche courante (le nom de branche est comparé en entier). `/kit:start` récupère l'état du serveur et reconstitue la **vue d'équipe** en lisant la tâche en cours de chaque branche active ; il ne vous propose jamais une tâche déjà prise ailleurs.
-- **Numéros** : une décision ou une exigence créée sur une branche prend un numéro provisoire étiqueté par le nom de la branche (`D-?feat-export-pdf-1`), car deux branches prendraient sinon le même numéro. Une conception menée en parallèle se fait de même sur sa propre branche.
+- **Numéros** : une décision ou une exigence créée sur une branche prend un numéro provisoire étiqueté par le nom de la branche (`D-?feat-export-pdf-1`), car deux branches prendraient sinon le même numéro.
 - **Intégrer** : `/kit:finish` met la branche à jour depuis la branche principale, résout les fichiers de pilotage sans rien perdre (toutes les lignes d'historique gardées, la tâche close retirée), relance les tests, puis propose la demande de fusion ou la fusion, selon l'autonomie du projet. Les numéros définitifs s'attribuent **après** la fusion, sur la branche principale à jour, une attribution à la fois, par un commit dédié (par une courte demande de fusion si la branche principale est protégée).
 
 La branche principale, la convention de mise à jour des branches (rebase ou fusion), les noms de branche (`feat/export-pdf`) et le format des commits se notent dans `rules.md`, section « Organisation git » : voir [Git](git.md). Pour mener soi-même deux tâches en même temps, utiliser un `git worktree` par branche, chacun avec sa session Claude Code.

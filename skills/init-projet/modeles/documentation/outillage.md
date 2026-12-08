@@ -6,9 +6,9 @@
 
 ## En place
 
-| Outil | Type | Rôle | Pourquoi (besoin, exigence) | Depuis |
-|---|---|---|---|---|
-| | skill / agent / MCP / plugin / capteur / garde-fou / CI | | | AAAA-MM-JJ |
+| Outil | Type | Rôle | Pourquoi (besoin) | Preuve (avec / sans, en une ligne) | Depuis |
+|---|---|---|---|---|---|
+| | skill / agent / MCP / plugin / capteur / garde-fou / CI | | | | AAAA-MM-JJ |
 
 ## Plus tard
 

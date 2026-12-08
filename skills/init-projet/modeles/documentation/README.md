@@ -17,7 +17,6 @@ Ce dossier est versionné avec le code. Il sert à deux lecteurs : une personne 
 | `questions.md` | Questions métier en attente de réponse |
 | `outillage.md` | Les outils mis en place pour travailler avec une IA (skills, agents, MCP, plugins) et pourquoi |
 | `modules/` | Projet découpé en modules : une fiche par module (responsabilité, interfaces, dépendances) |
-| `conception/` | Documents de conception des changements d'envergure : options, solution, contrats, critique |
 
 ## Suivre le travail
 
@@ -25,7 +24,6 @@ Ce dossier est versionné avec le code. Il sert à deux lecteurs : une personne 
 |---|---|
 | `pilotage/tasks.md` | Tâche en cours, bugs ouverts, backlog |
 | `pilotage/history.md` | Une ligne par tâche terminée |
-| `pilotage/planning.md` | Le « quand » : dates visées et réelles des jalons, rythme de travail, sprint en cours et sprints passés, avec un diagramme de calendrier |
 | `pilotage/inbox/` | Idées en vrac, avant qu'elles deviennent une fiche |
 | `pilotage/archive/` | Détail des tâches et bugs terminés, par année |
 

@@ -30,7 +30,7 @@ Les types les plus courants : `feat` (fonctionnalité), `fix` (correction), `doc
 
 ## Les branches
 
-Avec « une branche par tâche », chaque branche porte le type et le nom de sa tâche : `feat/export-pdf`, `fix/tri-releves`, `conception/architecture-initiale`. `/kit:finish` met ensuite la branche à jour, relance les contrôles et prépare la demande de fusion.
+Avec « une branche par tâche », chaque branche porte le type et le nom de sa tâche : `feat/export-pdf`, `fix/tri-releves`. `/kit:finish` met ensuite la branche à jour, relance les contrôles et prépare la demande de fusion.
 
 ## Les demandes de fusion
 

@@ -1,6 +1,6 @@
 ---
 name: validate
-description: Contrôle de la tâche en cours avant de la clore — prouve chaque critère d'acceptation, lance les contrôles et les tests, vérifie les règles du projet, et confie le diff au relecteur critique au contexte vierge (failles d'abord) dès que du code est touché, puis rend un rapport OK / À vérifier / Problème. À utiliser avant un commit important, avant /kit:finish, ou quand l'utilisateur demande une vérification.
+description: Contrôle la tâche en cours avant de la clore — prouve chaque critère d'acceptation, lance contrôles et tests, vérifie les règles, et fait relire le diff par le relecteur critique au contexte vierge dès que du code change. Rend un rapport OK / À vérifier / Problème. À utiliser avant /kit:finish ou un commit important.
 ---
 
 1. Rassemble le périmètre : la tâche en cours (`documentation/pilotage/tasks.md`), sa fiche, et le diff (`git diff` + `git diff --cached` ; fichiers non suivis listés par `git status --short`).

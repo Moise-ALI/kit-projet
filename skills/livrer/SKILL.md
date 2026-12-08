@@ -1,6 +1,6 @@
 ---
 name: livrer
-description: Préparer une livraison (fin de jalon, mise en production, version) — vérifier que tout ce qui est promis est fait et prouvé, faire relire l'ensemble par le relecteur critique, dérouler les vérifications d'exploitation, de tests et d'interface, mettre à jour la documentation et les notes de version, puis rendre un avis « prêt / pas prêt ». Ne déploie rien sans accord. À utiliser à la fin d'un jalon, avant une mise en production, ou quand l'utilisateur dit « on livre », « on met en prod », « on sort une version ».
+description: Prépare une livraison (fin de jalon, mise en production, version) — vérifie que tout ce qui est promis est fait et prouvé, fait relire l'ensemble par le relecteur critique, déroule les vérifications d'exploitation, de tests et d'interface, met à jour la documentation et les notes de version, puis rend un avis « prêt / pas prêt ». Ne déploie rien sans accord. À utiliser sur « on livre », « on met en prod ».
 argument-hint: [jalon ou version]
 ---
 
@@ -60,5 +60,5 @@ Dans les limites de l'autonomie réglée (`rules.md`) :
 1. Commit de la documentation et des notes de version, au format de « Organisation git » (`rules.md`) : `docs: préparer la livraison v<version>`. En déploiement continu, ce commit passe en recette (fusion sur la branche principale) **avant** d'être étiqueté : c'est lui qui partira en production. Si la branche principale est protégée sur le serveur, ce commit passe par une branche `docs/livraison-v<version>` et une demande de fusion.
 2. Proposer l'étiquette de version (`git tag -a v<version> -m "<résumé>"`), sur la branche principale à jour (après la fusion s'il y en a une) ; la poser avec l'accord.
 3. Le déploiement suit la procédure de `dev.md`. En déploiement continu, c'est l'étiquette de version qui le déclenche, et l'accord se donne sur le serveur de code par une personne, jamais par l'IA. Une IA ne déploie en production (ni ne pose l'étiquette qui le déclenche) que si l'autonomie du projet l'autorise explicitement ; sinon, donner les étapes à la personne. Après le déploiement, la vérification de la version en ligne se regarde, les journaux sont suivis le temps prévu par `dev.md`, et un échec déclenche le retour arrière décrit, pas un correctif improvisé en production.
-4. Une ligne dans `pilotage/history.md` ; jalon passé à ✅ dans `cadrage.md` et, dans `pilotage/planning.md`, sa **fin réelle** notée et son diagramme régénéré (dans le commit de l'étape 1).
+4. Une ligne dans `pilotage/history.md` ; jalon passé à ✅ dans `cadrage.md` avec sa **fin réelle** (dans le commit de l'étape 1).
 5. Proposer `/kit:cadrage` (révision du cadrage et ouverture du jalon suivant) et `/kit:outiller` (revue de l'outillage).

@@ -6,19 +6,13 @@ Chaque outil a un prix : du contexte relu à chaque session (des tokens), de la 
 
 ## Quand
 
-- **après le cadrage** : un bilan, au plus cinq recommandations adaptées au projet ;
-- **à la fin d'un jalon** : retirer ce qui n'a pas servi, reconsidérer ce qui avait été remis à plus tard ;
-- **à tout moment**, quand vous envisagez un outil : `/kit:outiller skill de déploiement`, `/kit:outiller MCP base de données`… L'avis vient avant l'installation.
+Pas de bilan d'outillage par défaut : un outil s'ajoute **quand un besoin revient** (une procédure répétée, une erreur qui se reproduit), avec `/kit:outiller <besoin>`. En fin de jalon, ce qui n'a pas servi se retire.
 
-## L'avis « ça vaut le coup ? »
+## Ça vaut le coup, et ça marche ?
 
-Pour chaque outil, le kit regarde le besoin réel (quelle exigence, quelle procédure, quel incident), la fréquence d'usage, le gain, le coût de contexte, la maintenance, le risque, et s'il existe plus simple. Puis il tranche :
+Avant d'écrire : quel problème réel, à quelle fréquence, et qu'apporte l'outil que Claude ne sait pas déjà (conventions, versions, pièges du projet) ? Une bonne pratique générale n'est pas une raison : Claude la connaît. Une ligne dans `rules.md` ou un capteur suffisent souvent.
 
-| Verdict | Sens |
-|---|---|
-| ✅ Oui maintenant | Le gain dépasse nettement le coût |
-| ⏳ Plus tard | Utile, mais pas encore : le déclencheur est noté (« quand le jalon 2 commence ») |
-| ❌ Non | Avec la raison et l'alternative plus simple |
+Après l'avoir écrit, l'outil est **prouvé** : trois demandes réelles du projet, lancées sans lui puis avec lui, dans des sessions neuves. Sans différence nette (justesse, erreurs évitées, tokens), il n'est pas gardé.
 
 Quelques repères :
 
