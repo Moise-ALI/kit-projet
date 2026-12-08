@@ -1,6 +1,6 @@
 ---
 name: continue
-description: Reprendre l'étape suivante non cochée de la tâche en cours (documentation/pilotage/tasks.md et sa fiche), en restant dans le périmètre et en cochant au fur et à mesure. À utiliser quand l'utilisateur dit « continue », « on reprend », « étape suivante ».
+description: Réalise l'étape suivante non cochée de la tâche en cours, la vérifie, la coche, et enchaîne tant qu'aucune décision humaine n'est nécessaire. À utiliser sur « continue », « on reprend », « étape suivante ».
 ---
 
 1. Relis `documentation/pilotage/tasks.md` : tâche 🟡 en cours et sa prochaine étape non cochée. Si plusieurs tâches sont en cours, prendre celle de la branche courante (`git branch --show-current`, marque `branche: <nom>`) ; si aucune ne correspond, demander laquelle reprendre plutôt que de deviner.

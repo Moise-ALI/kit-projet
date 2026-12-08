@@ -14,7 +14,7 @@
    └──────────── /kit:finish     historique, commit, suite
 ```
 
-À côté du cycle : `/kit:bug` pour un dysfonctionnement à diagnostiquer, `/kit:fix` pour un petit correctif évident, `/kit:retour` en fin de session. Avec des sprints, `/kit:sprint` encadre le cycle : planification au début, revue et rétrospective à la fin.
+À côté du cycle : `/kit:bug` pour un dysfonctionnement à diagnostiquer, `/kit:fix` pour un petit correctif évident, `/kit:livrer` en fin de jalon si le projet se déploie.
 
 Principe constant : **l'IA propose, vous validez.** Aucune ligne de code avant un plan accepté, aucun commit sans votre accord.
 
@@ -22,7 +22,7 @@ Principe constant : **l'IA propose, vous validez.** Aucune ligne de code avant u
 
 ### `/kit:start` — où en est-on ?
 
-Relit les règles, les tâches, le contexte et l'historique, puis répond en six lignes : jalon en cours, tâche en cours, dernière action, prochaine étape, bugs ouverts, alertes. Les alertes signalent notamment un historique qui a décroché de git ou du travail non commité qui se mélangerait à la tâche suivante.
+Relit les règles, les tâches, le contexte et l'historique, puis répond en six lignes (jalon en cours, tâche en cours, dernière action, prochaine étape, bugs ouverts, alertes) et dit quelle commande lancer maintenant. Les alertes signalent notamment un historique qui a décroché de git ou du travail non commité qui se mélangerait à la tâche suivante.
 
 Un résumé court est déjà donné tout seul à l'ouverture d'une session ; `/kit:start` fait le point complet.
 
@@ -30,7 +30,7 @@ Un résumé court est déjà donné tout seul à l'ouverture d'une session ; `/k
 
 Crée la fiche `documentation/features/<nom>.md` : description, fichiers concernés, cas limites, **critères d'acceptation** (un par comportement attendu, chacun avec sa preuve : un test ou une recette précise). Il vérifie qu'elle entre dans un jalon du cadrage ; sinon, il le dit et propose d'en discuter avant d'aller plus loin.
 
-Sur un projet moyen ou grand, il demande d'abord l'avis de l'agent produit (besoin, plus petit périmètre utile, priorité) et, si la fiche touche une décision d'architecture, de l'agent architecte. Il pose ensuite ses questions, seulement celles qui changent le livrable, attend vos réponses, puis propose un plan en étapes cochables. Rien n'est codé avant votre validation.
+Il vérifie aussi le besoin servi, le plus petit périmètre utile, et si la fiche touche une décision d'architecture. Pour un changement d'envergure (plusieurs modules, nouvelle interface, migration, difficile à défaire), il remplit d'abord la section « Conception » de la fiche, avec au moins deux options, et la fait critiquer par le relecteur critique. Il pose ensuite ses questions, seulement celles qui changent le livrable, attend vos réponses, puis propose un plan en étapes cochables. Rien n'est codé avant votre validation.
 
 Astuce : une idée encore floue peut être déposée en vrac dans `documentation/pilotage/inbox/` (un fichier `.md` libre) ; `/kit:feature <nom>` s'en servira comme brouillon.
 
@@ -40,12 +40,9 @@ Réalise l'étape suivante du plan, la vérifie (lancer, tester, regarder la sor
 
 ### `/kit:validate` — faire relire
 
-Deux relecteurs partent d'un contexte vierge, sans connaître le raisonnement de l'IA qui a codé :
+Le **relecteur critique** part d'un contexte vierge, sans connaître le raisonnement de l'IA qui a codé. Il cherche d'abord les failles (accès, injections, secrets, données personnelles, dépendances), puis ce qui casse (règles du projet, doublons, cas limites). Il est lancé dès que du code change, même quand le changement semble sans rapport avec la sécurité.
 
-- le **relecteur** : règles du projet, architecture, doublons, périmètre, cas limites, lisibilité ;
-- le **relecteur sécurité** : accès, injections, secrets, données personnelles, dépendances. Il est lancé à chaque fois, même quand le changement semble sans rapport avec la sécurité.
-
-En parallèle, chaque critère d'acceptation est prouvé (son test lancé, sa recette déroulée). Le rapport classe tout en ✅ OK, ⚠️ À vérifier (votre décision), ❌ Problème (à corriger avant de clore).
+En parallèle, l'IA prouve chaque critère d'acceptation (son test lancé, sa recette déroulée) et vérifie les règles et le périmètre. Le rapport classe tout en ✅ OK, ⚠️ À vérifier (votre décision), ❌ Problème (à corriger avant de clore).
 
 ### `/kit:finish` — clore
 
@@ -63,33 +60,13 @@ Pour une correction de quelques lignes dont la cause est évidente : corriger, v
 
 Au démarrage, l'entretien qui produit le cahier des charges (voir [Premier projet](premier-projet.md#le-cadrage)). Interrompu, il reprend à la phase où il s'était arrêté. En fin de jalon, ou quand une demande sort du périmètre : ce qui a changé, ce qu'une nouvelle demande déplace ou retarde. Rien n'est ajouté en silence, et une exigence abandonnée garde son numéro, barrée, avec sa raison.
 
-### `/kit:concevoir <sujet>` — concevoir avant de planifier
-
-Pour un changement d'envergure (plusieurs modules, nouvelle interface, migration, difficile à défaire) : un document de conception avec au moins deux options, critiqué par l'architecte, le contradicteur et le testeur avant validation. `/kit:feature` le propose de lui-même quand c'est justifié. Voir [Les grands projets](grands-projets.md#la-conception).
-
-### `/kit:sprint` — travailler en sprints
-
-Seulement si le projet l'a choisi : planifier deux semaines autour d'un objectif qu'on peut montrer, faire la revue à la fin (et réestimer la date du jalon), puis une courte rétrospective. Voir [Calendrier et sprints](planning.md).
-
 ### `/kit:livrer` — livrer un jalon
 
-En fin de jalon ou avant une mise en production : chaque exigence faite et prouvée, tous les contrôles, les relecteurs sur l'ensemble du diff, la documentation de déploiement et les notes de version. Avis prêt / pas prêt ; vous décidez. Voir [Les grands projets](grands-projets.md#la-livraison).
+En fin de jalon ou avant une mise en production : chaque exigence faite et prouvée, tous les contrôles, le relecteur critique sur l'ensemble du diff, les vérifications d'exploitation, de tests et d'interface, la documentation de déploiement et les notes de version. Avis prêt / pas prêt ; vous décidez. Voir [Les grands projets](grands-projets.md#la-livraison).
 
-### `/kit:autonomie` — régler la liberté de l'IA
+### `/kit:outiller` — ajouter un outil au projet
 
-Où elle peut écrire, quelles commandes elle lance seule, ce qu'elle peut faire avec git, pour le poste, pour l'équipe d'un projet ou pour vous seul. Voir [Les contrôles automatiques](controles.md#autonomie-de-lia).
-
-### `/kit:outiller` — choisir l'outillage
-
-Après le cadrage, en fin de jalon, ou quand vous envisagez un skill, un agent, un serveur MCP ou un plugin : un avis argumenté pour chaque outil, puis la mise en place de ceux que vous retenez. Voir [Outiller un projet](outillage.md).
-
-### `/kit:retour` — ce qu'on retient
-
-En fin de session productive : l'IA liste ce qui a été appris (erreur, procédure répétée, préférence, piège) et propose de ranger chaque point au bon endroit : règle du projet, vos préférences personnelles, garde-fou, capteur, ou proposition d'amélioration du kit.
-
-### `/kit:aide` — se repérer
-
-Répond à une question sur le kit, ou, sans question, regarde l'état du projet ouvert et dit quelle commande lancer maintenant.
+Quand une procédure revient ou que vous envisagez un skill, un agent, un serveur MCP ou un capteur : il vérifie que ça vaut le coup, l'écrit au plus court, puis le **prouve** sur trois demandes réelles, avec et sans. Sans différence nette, il n'est pas gardé. Voir [Outiller un projet](outillage.md).
 
 ## Parler normalement marche aussi
 

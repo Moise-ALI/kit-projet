@@ -1,10 +1,6 @@
----
-name: autonomie
-description: Régler ce que l'IA a le droit de faire — rester dans le dossier du projet ou non, modifier les fichiers librement ou sur accord, lancer des commandes, agir sur git (lecture seule, commit, push), installer des dépendances — pour le poste entier, pour l'équipe d'un projet, ou pour soi sur un projet. Écrit les permissions de Claude Code (appliquées par l'outil lui-même) et note le choix dans documentation/rules.md. À utiliser à l'installation d'un projet, quand une organisation impose des limites, ou quand l'utilisateur veut donner plus ou moins de liberté à l'IA.
-argument-hint: [poste | projet | moi]
----
+# Régler l'autonomie de l'IA
 
-Demande : $ARGUMENTS
+Utilisé par `/kit:init-projet`, ou quand la personne veut donner plus ou moins de liberté à l'IA (sur ce projet, ou sur tout le poste).
 
 Ce que l'IA peut faire sur la machine est une décision de la personne, et parfois de son organisation : ne jamais l'élargir sans accord explicite, ni par commodité. Les réglages s'appliquent par Claude Code lui-même ; la correspondance exacte entre les réponses et les réglages est dans `reglages.md` (dans ce dossier).
 

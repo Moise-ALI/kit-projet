@@ -56,7 +56,7 @@ Avec « directement sur la branche principale » et des messages libres, il n'y 
 
 <corps : pourquoi ce changement, ce qu'il change pour l'utilisateur>
 
-Réf : <fiche documentation/features/<nom>.md, exigences EF-03 EQ-02, ticket #12>
+Réf : <fiche documentation/features/<nom>.md, exigences EF-03 EQ-02>
 ```
 
 | Type | Pour |
@@ -76,17 +76,17 @@ Réf : <fiche documentation/features/<nom>.md, exigences EF-03 EQ-02, ticket #12
 - **Titre** : 72 caractères au plus, description qui commence par un verbe à l'infinitif en minuscule, sans point final (« feat(export): ajouter l'export PDF des relevés »).
 - **Portée** : le module ou la partie concernée, quand le projet en a (noms des fiches `documentation/modules/`).
 - **Changement qui casse la compatibilité** : `!` après le type ou la portée (`feat(api)!: …`), et un paragraphe `BREAKING CHANGE: …` dans le corps qui dit quoi faire.
-- **Réf** : la fiche, les exigences du cahier des charges, et le ticket si le projet en a. Facultatif pour un `chore` ou un `style`.
+- **Réf** : la fiche et les exigences du cahier des charges. Facultatif pour un `chore` ou un `style`.
 - Messages écrits par git lui-même (fusion, `Revert "…"`, `fixup!`) : laissés tels quels.
 - Un projet qui a besoin d'autres types (`deps`, `i18n`…) les ajoute à `TYPES_DE_COMMIT` dans `.githooks/commit-msg`, à la main, et à ce tableau dans `rules.md`.
 
 ## Convention des branches
 
-`<type>/<nom-court>` : le type parmi ceux de `TYPES_DE_BRANCHE` (par défaut les types de commit et `conception` pour `/kit:concevoir`) ; le nom en minuscules, chiffres et tirets, celui de la fiche quand il y en a une (`feat/export-pdf`, `fix/tri-releves`, `conception/architecture-initiale`). Un grand projet peut préfixer par le module : `feat/facturation/relances`.
+`<type>/<nom-court>` : le type parmi ceux de `TYPES_DE_BRANCHE` (par défaut les types de commit) ; le nom en minuscules, chiffres et tirets, celui de la fiche quand il y en a une (`feat/export-pdf`, `fix/tri-releves`). Un grand projet peut préfixer par le module : `feat/facturation/relances`.
 
 Le hook vérifie le nom de la branche à chaque commit (pas à sa création : git n'a pas de hook pour cela). Une branche mal nommée se renomme avant de pousser : `git branch -m <type>/<nom-court>`.
 
-Les numéros provisoires de décisions et d'exigences créés sur la branche (`finish/integrer.md`) prennent le **nom complet de la branche, `/` remplacés par `-`** : `D-?feat-export-pdf-1`, `D-?conception-export-pdf-1`. Deux branches différentes ne peuvent donc pas produire la même étiquette.
+Les numéros provisoires de décisions et d'exigences créés sur la branche (`finish/integrer.md`) prennent le **nom complet de la branche, `/` remplacés par `-`** : `D-?feat-export-pdf-1`. Deux branches différentes ne peuvent donc pas produire la même étiquette.
 
 ## Demande de fusion
 

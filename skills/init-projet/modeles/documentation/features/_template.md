@@ -5,7 +5,6 @@
 **Jalon** : <numéro et nom du jalon de `cadrage.md`, ou « hors jalon »>
 **Exigences couvertes** : <numéros `EF-`, `EQ-`, `RM-` de `cadrage.md`, ou « aucune (technique) »>
 **Dépend de** : <fiche(s) à faire avant, ou « aucune »>
-**Ticket** : <#12, ABC-12, ou « aucun »>
 
 ## Description
 
@@ -24,6 +23,12 @@
 ### Cas limites
 
 <Champs vides, droits insuffisants, données manquantes, gros volumes…>
+
+## Conception
+
+<Seulement pour un changement d'envergure (plusieurs modules, interface ou contrat modifié, migration de données, difficile à défaire) ; sinon, supprimer la section.
+Options étudiées (au moins deux) et ce qui les départage ; solution retenue ; interfaces et contrats entre modules ; données et migration ; sécurité ; déploiement et retour arrière ; plus petit premier pas qui valide une hypothèse incertaine.
+Critique (`kit:critique`) : une ligne par objection, avec sa réponse (corrigé / accepté par <prénom> le <date>, parce que… / question ouverte).>
 
 ## Questions ouvertes
 

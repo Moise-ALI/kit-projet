@@ -2,7 +2,7 @@
 
 Elles s'appliquent **d'office** : à la phase 7 du cadrage, les inscrire dans `cadrage.md` → Exigences de qualité (numéros `EQ-`), puis préciser avec l'utilisateur ce qui doit l'être (niveau, navigateurs, tailles d'écran). Une exigence par défaut ne se retire que par une décision explicite de l'utilisateur, notée avec sa raison (barrée dans `cadrage.md`, et en décision `D-` dans `architecture.md` si elle engage la suite). Ne jamais la retirer pour gagner du temps.
 
-Elles servent ensuite partout : les fiches en tirent des critères d'acceptation, `kit:relecteur` et `kit:securite` les contrôlent à chaque validation.
+Elles servent ensuite partout : les fiches en tirent des critères d'acceptation, `/kit:validate` et `kit:critique` les contrôlent à chaque validation.
 
 ## Tous les projets
 

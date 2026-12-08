@@ -1,6 +1,6 @@
 # Mes préférences — valables dans tous les projets
 
-> Installé dans `~/.claude/CLAUDE.md` par `/kit:installer`, qui remplit les `<…>` en posant des questions. Court et stable : le détail propre à un projet va dans la `documentation/` du projet. Ce fichier reste sur la machine : on peut y ajouter ses propres lignes, `/kit:installer` les garde lors d'une mise à jour.
+> À copier dans `~/.claude/CLAUDE.md` et à remplir (les `<…>`) ; Claude peut le faire en posant les questions (voir le `README.md` du kit). Court et stable : le détail propre à un projet va dans la `documentation/` du projet. Ce fichier reste sur la machine : on peut y ajouter ses propres lignes.
 
 ## Moi
 
@@ -19,7 +19,7 @@
 - Vérifier avant de dire « c'est fait » : lancer, tester, regarder la sortie.
 - Refaire « comme avant » un réglage apprécié : retrouver d'abord l'ancien (fichiers de config, profils, sauvegardes) avant de proposer quoi que ce soit.
 - Code lisible par un humain sans IA : noms explicites, fonctions courtes, le simple plutôt que le malin, style du code existant, commentaires sur le pourquoi.
-- Une erreur ou une procédure qui revient → proposer `/kit:retour` pour l'inscrire au bon endroit.
+- Une erreur ou une procédure qui revient → proposer de l'inscrire au bon endroit : règle ou piège du projet dans sa `documentation/`, outil du projet avec `/kit:outiller` (s'il prouve qu'il aide), amélioration générale dans le dépôt du kit.
 - Grosses lectures (tout un code, longs logs) → sous-agent `kit:explorateur` (modèle économe) qui ne renvoie que la synthèse.
 
 ## Git
@@ -30,7 +30,7 @@
 
 ## Cette machine
 
-<!-- Rempli par /kit:installer, vérifié sur la machine (une machine différente = des valeurs différentes) -->
+<!-- Rempli à l'installation, vérifié sur la machine (une machine différente = des valeurs différentes) -->
 - Dépôt du kit : <chemin du clone de kit-projet> — rôle : <mainteneur (je fais évoluer ce dépôt) / utilisateur (je reçois ses mises à jour)>
 - Système : <Windows / macOS / Linux …>, shells disponibles : <…>
 - Outils notables : <git, gh, python, node…>

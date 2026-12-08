@@ -1,6 +1,6 @@
 ---
 name: init-projet
-description: Installe le système de pilotage de projet (AGENTS.md + CLAUDE.md + dossier documentation/ versionné avec règles, contexte, architecture, fiches de fonctionnalités, tâches, historique) dans un projet nouveau ou existant, ou migre un ancien dossier claude/ vers documentation/. À utiliser quand l'utilisateur démarre un projet, demande de « cadrer », « initialiser », « mettre en place le système », ou quand un projet n'a pas encore de dossier documentation/ (ou a encore un ancien dossier claude/).
+description: Installe le pilotage d'un projet nouveau ou existant (AGENTS.md, CLAUDE.md, dossier documentation/ versionné : règles, contexte, architecture, fiches, tâches, historique), règle git et l'autonomie de l'IA, ou migre un ancien dossier claude/. À utiliser quand un projet n'a pas encore de documentation/, ou pour le mettre à niveau.
 ---
 
 # Initialiser (ou migrer) le système de pilotage d'un projet
@@ -12,7 +12,7 @@ Les modèles sont dans le dossier `modeles/` à côté de ce fichier. Ils sont g
 - **Nouveau** : ni `AGENTS.md` ni `documentation/` → créer tout.
 - **Existant sans système** : du contenu mais pas de `documentation/` → créer tout, en analysant l'existant (étape 3).
 - **Migration** : un ancien dossier `claude/` existe → suivre `migration.md` (dans ce dossier).
-- **Mise à niveau** : le projet est déjà équipé par le kit (`AGENTS.md` et `documentation/pilotage/` présents) → comparer chaque fichier au modèle actuel de `modeles/` : sections et fichiers manquants, `AGENTS.md` et `CLAUDE.md` du projet en retard sur le modèle (garder tout ce qui est propre au projet). Une section « Organisation git » ou « Environnements et déploiement » absente de `rules.md` se règle avec `git.md` (questions comprises). `pilotage/planning.md` est **facultatif** : ne pas le compter comme manquant ; le mentionner une fois en une ligne (« dates de jalons et sprints possibles avec `/kit:sprint` »), sans le créer. Montrer la liste des écarts, appliquer ceux que l'utilisateur accepte, sans toucher au contenu rédigé, puis proposer un commit au format du projet (`docs: mettre à niveau le pilotage (kit <version>)` avec Conventional Commits), sur une branche `docs/pilotage-kit-<version>` si la branche principale est protégée sur le serveur.
+- **Mise à niveau** : le projet est déjà équipé par le kit (`AGENTS.md` et `documentation/pilotage/` présents) → comparer chaque fichier au modèle actuel de `modeles/` : sections et fichiers manquants, `AGENTS.md` et `CLAUDE.md` du projet en retard sur le modèle (garder tout ce qui est propre au projet). Une section « Organisation git » ou « Environnements et déploiement » absente de `rules.md` se règle avec `git.md` (questions comprises). Montrer la liste des écarts, appliquer ceux que l'utilisateur accepte, sans toucher au contenu rédigé, puis proposer un commit au format du projet (`docs: mettre à niveau le pilotage (kit <version>)` avec Conventional Commits), sur une branche `docs/pilotage-kit-<version>` si la branche principale est protégée sur le serveur.
 - **Dossier `documentation/` déjà présent mais sans rapport avec le kit** (documentation utilisateur, par exemple) : ne rien écraser ; proposer d'y ajouter les fichiers du kit à côté de l'existant, et demander.
 
 Annoncer le mode choisi et le plan avant d'écrire quoi que ce soit.
@@ -35,10 +35,8 @@ documentation/outillage.md             ← skills, agents, MCP, plugins du proje
 documentation/questions.md             ← questions pour les responsables fonctionnels
 documentation/features/_template.md    ← modèle de fiche
 documentation/modules/<nom>.md          ← une fiche par module (projet grand, créée au cadrage)
-documentation/conception/<sujet>.md     ← documents de conception (créés par /kit:concevoir)
 documentation/pilotage/tasks.md        ← en cours, bugs ouverts, backlog (COURT)
 documentation/pilotage/history.md      ← une ligne par tâche, bug ou correctif terminé
-documentation/pilotage/planning.md     ← dates des jalons, rythme et sprints (créé par /kit:cadrage s'il y a des dates ou des sprints)
 documentation/pilotage/inbox/          ← brouillons libres
 documentation/pilotage/archive/        ← tâches et bugs terminés (détail), par année
 ```
@@ -73,12 +71,13 @@ Les modèles sont neutres ; pour un serveur, les remplir ainsi :
 4. Créer une fiche `features/<nom>.md` par grande fonctionnalité existante (statut ✅).
 5. Reconstituer `history.md` depuis `git log` si l'historique git existe (regrouper par tâche, pas un commit par ligne).
 6. Proposer les **capteurs** du projet en suivant `capteurs.md` (dans ce dossier).
-7. Régler l'**organisation git** en suivant `git.md` (dans ce dossier) : hébergement, branche principale, travail direct ou une branche par tâche, format des commits, intégration continue, environnements et déploiement. Rien n'est imposé : on regarde l'existant, on demande, on note le choix dans `rules.md`. Dans la même série de questions, demander si le projet suit (ou doit suivre) des **tickets** dans un outil : si oui, enchaîner plus tard sur `/kit:tickets` ; sinon, la section « Suivi des tickets » de `rules.md` dit « aucun ». Petit projet mené seul en mode rapide : ne pas poser la question, écrire « aucun » et dire que `/kit:tickets` existe.
-8. Lister ce qui n'a pas pu être déduit et **poser les questions** à l'utilisateur.
+7. Régler l'**organisation git** en suivant `git.md` (dans ce dossier) : hébergement, branche principale, travail direct ou une branche par tâche, format des commits, intégration continue, environnements et déploiement. Rien n'est imposé : on regarde l'existant, on demande, on note le choix dans `rules.md`.
+8. Régler l'**autonomie de l'IA** en suivant `autonomie.md` (dans ce dossier) : un profil proposé (encadré, équilibré, autonome), les réglages de Claude Code écrits avec l'accord de la personne (`reglages.md`), le choix noté dans `rules.md`.
+9. Lister ce qui n'a pas pu être déduit et **poser les questions** à l'utilisateur.
 
 ## 4. Terminer
 
-- Vérifier qu'aucun fichier ne contient encore de texte entre `<…>` laissé par un modèle, sauf la section « Autonomie de l'IA » de `rules.md`, que remplit `/kit:autonomie`.
-- **Cadrage** : ne pas remplir `cadrage.md` par déduction. Pour un projet nouveau, enchaîner sur `/kit:cadrage` (il propose `/kit:autonomie` à la fin) ; pour un projet existant, proposer `/kit:autonomie` d'abord, puis le cadrage, puis `/kit:outiller`. Même sans cadrage, copier `cadrage.md` avec au moins la section Exigences de qualité remplie par les exigences par défaut du type de projet (`skills/cadrage/exigences-par-defaut.md`, validées par l'utilisateur) et l'État du cadrage (phase 7 cochée) : tests, sécurité, accessibilité et adaptation aux écrans sont exigés dès le départ.
-- Résumer ce qui a été créé, les questions en suspens, et rappeler le cycle : `/kit:cadrage` (une fois, puis à chaque fin de jalon), puis `/kit:start` → `/kit:feature` → `/kit:continue` → `/kit:validate` → `/kit:finish` (et `/kit:bug`, `/kit:fix`), et `/kit:aide` en cas de doute.
+- Vérifier qu'aucun fichier ne contient encore de texte entre `<…>` laissé par un modèle, y compris la section « Autonomie de l'IA » de `rules.md`.
+- **Cadrage** : ne pas remplir `cadrage.md` par déduction. Pour un projet nouveau, enchaîner sur `/kit:cadrage` ; pour un projet existant, le proposer. Même sans cadrage, copier `cadrage.md` avec au moins la section Exigences de qualité remplie par les exigences par défaut du type de projet (`skills/cadrage/exigences-par-defaut.md`, validées par l'utilisateur) et l'État du cadrage (phase 7 cochée) : tests, sécurité, accessibilité et adaptation aux écrans sont exigés dès le départ.
+- Résumer ce qui a été créé, les questions en suspens, et rappeler le cycle : `/kit:cadrage` (une fois, puis à chaque fin de jalon), puis `/kit:start` → `/kit:feature` → `/kit:continue` → `/kit:validate` → `/kit:finish` (et `/kit:bug`, `/kit:fix`); `/kit:start` dit toujours quoi faire ensuite.
 - Proposer un commit contenant uniquement ces fichiers, au format retenu (« docs: mettre en place le pilotage du projet » avec Conventional Commits, « Documentation et pilotage du projet » sinon) ; sur une branche `docs/pilotage-kit` si le projet travaille par branche et que sa branche principale a déjà des commits (`git.md`).

@@ -18,10 +18,8 @@
 
 ## Relectures et contrôles
 
-- [ ] Relecteur qualité : <OK / points à vérifier>
-- [ ] Relecteur sécurité : <OK / sauté (documentation seule) / points>
+- [ ] Relecteur critique : <OK / sauté (documentation seule) / points>
 - [ ] Contrôles `avant_commit` et tests : <passent>
-- [ ] Autres relecteurs convoqués (testeur, UX, exploitation) : <…ou « sans objet »>
 
 ## Impacts
 

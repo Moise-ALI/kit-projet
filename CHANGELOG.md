@@ -2,6 +2,30 @@
 
 La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changement qui oblige les utilisateurs à agir → X.0.0.
 
+## 3.0.0 — 2026-12-08
+
+Un kit allégé : moins de commandes, un seul relecteur indépendant, et des outils de projet qui doivent prouver qu'ils aident. Moins de contexte consommé à chaque session, moins de choses à retenir.
+
+**Agents**
+- **`kit:critique`** (Opus) remplace `kit:securite`, `kit:contradicteur` et `kit:relecteur`. Sur du code, il cherche d'abord les failles, puis ce qui casse ; sur une proposition (cadrage, conception, livraison), ce qui est faux, fragile, oublié ou trop compliqué.
+- **Retirés** : `kit:architecte`, `kit:produit`, `kit:testeur`, `kit:ux`, `kit:exploitation`. Leurs grilles sont déroulées par la session elle-même (`/kit:feature`, `skills/livrer/verifications.md`).
+- **`kit:explorateur`** (Haiku) est gardé : il sert à économiser, l'agent d'exploration intégré à Claude Code tournant sur un modèle plus coûteux.
+- Une fiche coûte un lancement d'agent (deux avec une conception) au lieu de trois à huit.
+
+**Commandes retirées** (11 restent : init-projet, cadrage, start, feature, continue, validate, finish, bug, fix, livrer, outiller)
+- `/kit:concevoir` : la conception d'un changement d'envergure devient une section « Conception » de la fiche, remplie par `/kit:feature` et relue par `kit:critique`. Plus de dossier `documentation/conception/`.
+- `/kit:sprint` et `/kit:tickets` : faits pour une équipe. La fin visée des jalons passe dans le tableau « Jalons » de `cadrage.md` ; plus de `pilotage/planning.md`, de section « Suivi des tickets » ni de colonne Ticket. La reprise de session ne lit plus de sprint.
+- `/kit:autonomie` : réglée par `/kit:init-projet` (`skills/init-projet/autonomie.md` et `reglages.md`), ou à la demande.
+- `/kit:installer` : copier `global/CLAUDE.md` dans `~/.claude/CLAUDE.md` (ou le demander à Claude) ; voir le README.
+- `/kit:aide` : `/kit:start` dit désormais quelle commande lancer ensuite.
+- `/kit:retour` : `/kit:finish` propose d'écrire ce qui a été appris dans la documentation du projet ; l'évolution du kit est décrite dans le README.
+
+**Outiller**
+- `/kit:outiller` ne fait plus de bilan d'outillage : un skill, un agent ou un MCP s'ajoute quand un besoin revient, seulement s'il apporte ce que Claude ne sait pas déjà, et il est **prouvé** sur trois demandes réelles, avec et sans lui, avant d'être gardé. `outillage.md` note la preuve.
+- Descriptions des skills raccourcies : elles sont relues à chaque session.
+
+**À faire dans vos projets** : `/kit:init-projet` (mode mise à niveau) ; un `planning.md`, une section « Suivi des tickets » ou un document de `conception/` existants restent lisibles mais ne sont plus tenus à jour par le kit.
+
 ## 2.6.0 — 2026-12-06
 
 Des avis d'experts aux bons moments, et une seule personne qui décide.

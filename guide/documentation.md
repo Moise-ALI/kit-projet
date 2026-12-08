@@ -15,7 +15,6 @@ documentation/
   questions.md             questions en attente de réponse des responsables
   outillage.md             skills, agents, MCP, plugins du projet et pourquoi (facultatif)
   modules/                 une fiche par module (grands projets)
-  conception/              documents de conception des changements d'envergure
   garde-fous.json          règles inviolables (facultatif, modifié à la main)
   capteurs.json            contrôles automatiques (facultatif, modifié à la main)
   features/                une fiche par fonctionnalité
@@ -42,7 +41,7 @@ Ces fichiers sont à la fois **la documentation** du projet pour l'équipe, **la
 | `cadrage.md` | `/kit:cadrage`, avec vous | Au démarrage, puis à chaque fin de jalon ou changement de périmètre |
 | `context.md`, `dev.md` | `/kit:init-projet`, puis au fil de l'eau | Quand une technologie, une commande ou un piège change |
 | `architecture.md` | `/kit:init-projet`, `/kit:cadrage`, `/kit:finish` | À chaque décision qui engage la suite : quoi, pourquoi, ce qui a été écarté |
-| `rules.md` | `/kit:init-projet`, `/kit:retour` | Quand une règle se dégage (souvent après une erreur) |
+| `rules.md` | `/kit:init-projet`, `/kit:finish` | Quand une règle se dégage (souvent après une erreur) |
 | `questions.md` | `/kit:cadrage`, `/kit:feature` | Quand une question relève du métier ; on la retire une fois tranchée |
 | `outillage.md` | `/kit:outiller` | À chaque ajout ou retrait d'outil ; relu en fin de jalon |
 | `features/<nom>.md` | `/kit:feature`, `/kit:continue`, `/kit:finish` | Pendant toute la vie de la fonctionnalité |

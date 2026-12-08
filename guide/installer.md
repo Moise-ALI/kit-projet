@@ -31,13 +31,7 @@ claude plugin install kit@kit-projet --scope user
 
 `--scope user` rend le kit disponible dans tous vos projets.
 
-Ouvrir ensuite une session Claude Code (n'importe où) et taper :
-
-```
-/kit:installer
-```
-
-Il pose quelques questions (prénom, profil technique, langue, ton, langue des messages de commit), puis crée vos préférences personnelles dans `~/.claude/CLAUDE.md` et y note les particularités de votre machine. Ce fichier reste chez vous : il n'est jamais envoyé dans le dépôt du kit, et vous pouvez y ajouter vos propres consignes.
+Ouvrir ensuite une session Claude Code (n'importe où) et demander : « installe mes préférences depuis `global/CLAUDE.md` du kit ». Claude pose quelques questions (prénom, profil technique, langue, ton, langue des messages de commit), puis crée vos préférences personnelles dans `~/.claude/CLAUDE.md` et y note les particularités de votre machine. On peut aussi copier le fichier et remplir les `<…>` à la main. Ce fichier reste chez vous : il n'est jamais envoyé dans le dépôt du kit, et vous pouvez y ajouter vos propres consignes.
 
 Le profil compte : un profil « pas développeur » obtient des explications et des recommandations sur les choix techniques ; un profil expérimenté va droit aux arbitrages.
 
@@ -49,7 +43,7 @@ claude plugin marketplace update kit-projet
 claude plugin update kit@kit-projet
 ```
 
-Puis `/reload-plugins` dans la session, ou relancer Claude Code. Les nouveautés de chaque version sont dans `CHANGELOG.md`. Quand le modèle de préférences a changé, la note de version le dit : relancer alors `/kit:installer`, qui garde vos réglages.
+Puis `/reload-plugins` dans la session, ou relancer Claude Code. Les nouveautés de chaque version sont dans `CHANGELOG.md`. Quand le modèle de préférences a changé, la note de version le dit : demander alors à Claude de fusionner le nouveau modèle dans votre `~/.claude/CLAUDE.md`, en gardant vos réglages.
 
 Ne modifiez pas les fichiers du dossier cloné : la mise à jour suivante entrerait en conflit. Pour personnaliser, voir [Questions fréquentes](faq.md).
 
@@ -68,4 +62,4 @@ Les projets gardent leur dossier `documentation/` : il reste lisible et utilisab
 |---|---|
 | Les commandes `/kit:…` n'apparaissent pas | Relancer Claude Code ou taper `/reload-plugins` ; vérifier avec `claude plugin list` que `kit@kit-projet` est activé |
 | La mise à jour n'apporte rien | `git pull` seul ne suffit pas : lancer aussi les deux commandes `claude plugin` ci-dessus |
-| Windows : une commande échoue avec des guillemets ou des `$` | Claude Code dispose de PowerShell et de Git Bash ; `/kit:installer` note dans vos préférences lesquels utiliser |
+| Windows : une commande échoue avec des guillemets ou des `$` | Claude Code dispose de PowerShell et de Git Bash ; notez dans vos préférences (`~/.claude/CLAUDE.md`, section « Cette machine ») lesquels utiliser |

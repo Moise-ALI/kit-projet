@@ -17,7 +17,9 @@ description: <Ce que fait le skill — puis « À utiliser quand… » avec les 
 - **Corps court** (moins de 100 lignes) : les détails longs (format de fichier, liste de cas) vont dans des fichiers à côté (`<nom>/reference.md`), que le corps cite et que Claude ne lit que s'il en a besoin.
 - **Pas de doublon** : le skill renvoie à `architecture.md` (procédure), `rules.md` (règles), `dev.md` (commandes). Si la procédure change, on ne la modifie qu'à un endroit.
 - **Vérifiable** : la dernière étape vérifie le résultat (test, commande, relecture).
-- **Essai** : dans une nouvelle session, formuler une demande type sans nommer le skill et vérifier qu'il est utilisé ; sinon, retravailler la description.
+- **Seulement ce que Claude ignore** : les conventions, versions, pièges et procédures du projet ; pas les bonnes pratiques générales, qu'il connaît déjà. Chaque paragraphe doit valoir les tokens qu'il coûte.
+- **Lancé à la main seulement ?** Un skill qu'on lance toujours soi-même (`/nom`) prend `disable-model-invocation: true` : sa description sort alors du contexte de chaque session.
+- **Essai** : la preuve sur trois demandes réelles, avec et sans le skill (`SKILL.md`, étape 3) ; vérifier aussi qu'il se déclenche sans être nommé, sinon retravailler la description.
 
 ## Sous-agent : `.claude/agents/<nom>.md`
 

@@ -106,4 +106,4 @@ convention-des-commits:
 
 ## Déploiement continu
 
-Déployer automatiquement est une autre décision, prise au lancement ou au cadrage (environnements, accord avant la production, retour arrière), et relue par `kit:exploitation` : voir `deploiement-continu.md`. Ce fichier ne couvre que les contrôles ; le pipeline de déploiement les réutilise (déclencheur `workflow_call:` sur GitHub) au lieu de les recopier.
+Déployer automatiquement est une autre décision, prise au lancement ou au cadrage (environnements, accord avant la production, retour arrière), et vérifiée par `/kit:livrer` : voir `deploiement-continu.md`. Ce fichier ne couvre que les contrôles ; le pipeline de déploiement les réutilise (déclencheur `workflow_call:` sur GitHub) au lieu de les recopier.

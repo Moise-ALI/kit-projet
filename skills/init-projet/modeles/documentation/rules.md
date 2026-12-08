@@ -40,16 +40,6 @@
 - Secrets : <rangés par environnement sur le serveur de code / sur la machine cible ; noms listés dans `dev.md`>
 - Retour arrière : <procédure dans `dev.md` ; dernier essai noté là aussi>
 
-## Suivi des tickets
-
-<Réglé par `/kit:tickets`. `documentation/pilotage/tasks.md` reste la seule source de vérité : les tickets en sont le reflet, les tickets ouverts ailleurs y entrent par l'import, après tri.>
-
-- Outil : <aucun / GitHub Issues / GitLab Issues / Linear / Jira / autre> — <dépôt ou projet visé, s'il diffère du dépôt du code>
-- Ce qui devient un ticket : <tout le backlog et les bugs / les bugs seulement / ce qui est engagé dans un sprint>
-- Correspondances : <jalon → milestone, sprint → label `sprint-<n>`, bug → label `bug`… (voir `skills/tickets/outils.md` du kit)>
-- Fermeture à la fusion : <oui (« Closes #<n> ») / non : par la synchronisation (branche visée qui n'est pas celle par défaut, Jira sans smart commits…)>
-- Synchronisation : <proposée en fin de /kit:finish et /kit:sprint / à la demande seulement>, toujours depuis la branche principale à jour (par `chore/tickets` si elle est protégée)
-
 ## Lisibilité — le projet doit rester maintenable sans IA
 
 Un développeur qui découvre le projet doit pouvoir s'y retrouver seul, avec `documentation/architecture.md` et `documentation/features/`, sans passer par une IA.
@@ -67,7 +57,7 @@ Un développeur qui découvre le projet doit pouvoir s'y retrouver seul, avec `d
 
 ## Autonomie de l'IA
 
-<Réglé par `/kit:autonomie` ; avec Claude Code, ces limites sont appliquées par l'outil (`.claude/settings.json`). Toute autre IA les respecte de la même façon.>
+<Réglé par `/kit:init-projet` (`skills/init-projet/autonomie.md` du kit) ; avec Claude Code, ces limites sont appliquées par l'outil (`.claude/settings.json`). Toute autre IA les respecte de la même façon.>
 
 - Profil : <encadré / équilibré / autonome>
 - Écriture : <dossier du projet seulement>

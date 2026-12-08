@@ -80,15 +80,15 @@ Taille : <petit / moyen / grand> — Profondeur : <rapide / complète> — Type 
 
 ## Contraintes
 
-<Délai (la date imposée et sa raison vont dans `pilotage/planning.md`, pas ici : écrire seulement « date imposée : voir planning.md »), budget et coûts récurrents, technologies imposées ou interdites, hébergement, maintenance après livraison, systèmes extérieurs, règles de l'organisation.>
+<Délai (date imposée et sa raison), budget et coûts récurrents, technologies imposées ou interdites, hébergement, maintenance après livraison, systèmes extérieurs, règles de l'organisation.>
 
 ## Jalons
 
-> Un jalon se termine par quelque chose qu'on peut montrer ou utiliser. Un seul jalon « en cours » à la fois. Les dates (visées et réelles) et le rythme de travail sont dans `pilotage/planning.md`, pas ici.
+> Un jalon se termine par quelque chose qu'on peut montrer ou utiliser. Un seul jalon « en cours » à la fois. La fin visée est une estimation, corrigée à chaque fin de jalon.
 
-| N° | Jalon | Ce qu'on pourra montrer à la fin | Exigences | État |
-|---|---|---|---|---|
-| 1 | | | EF-01, EF-02 | 🔵 À faire / 🟡 En cours / ✅ Terminé |
+| N° | Jalon | Ce qu'on pourra montrer à la fin | Exigences | Fin visée / réelle | État |
+|---|---|---|---|---|---|
+| 1 | | | EF-01, EF-02 | AAAA-MM-JJ ou « pas de date » | 🔵 À faire / 🟡 En cours / ✅ Terminé |
 
 ## Risques et inconnues
 
