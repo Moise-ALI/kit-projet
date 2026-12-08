@@ -24,7 +24,7 @@ Sinon, lire ce qui existe (`context.md`, `questions.md`, `features/`, `pilotage/
 
 En une seule série de questions (outil de questions à choix si disponible) :
 - **Le type de projet**, plusieurs réponses possibles : application web (`types/application-web.md`), API ou service (`api-service.md`), application mobile (`application-mobile.md`), script ou automatisation (`automatisation.md`), site de contenu (`site-contenu.md`), données ou IA (`donnees-ia.md`), serveur ou infrastructure (`serveur-infra.md`). Pour un autre type, s'inspirer du plus proche.
-- **La taille** : **petit** (une personne, quelques semaines, un seul bloc), **moyen** (plusieurs mois ou quelques personnes) ou **grand** (plusieurs sous-systèmes, une équipe, des enjeux forts : données sensibles, production critique, plusieurs années). Un projet grand active le découpage en modules (phase 9), la stratégie de test et de livraison par jalon (phase 10), le travail en parallèle et les rôles d'équipe proposés par `/kit:outiller` ; le dire à l'utilisateur.
+- **La taille** : **petit** (une personne, quelques semaines, un seul bloc), **moyen** (plusieurs mois ou quelques personnes) ou **grand** (plusieurs sous-systèmes, une équipe, des enjeux forts : données sensibles, production critique, plusieurs années). Un projet grand active le découpage en modules (phase 9), la stratégie de test et de livraison par jalon (phase 10), et le travail en parallèle ; le dire à l'utilisateur.
 - **La profondeur** : **rapide** (les questions essentielles, pour un petit projet ou un prototype) ou **complète** (tout l'entretien, pour un projet qui va durer ou qui implique d'autres personnes). Recommander selon ce qui a été décrit ; un projet moyen ou grand se cadre en profondeur complète.
 - **Le profil de la personne qui répond**, s'il n'est pas déjà dans `~/.claude/CLAUDE.md` : développeur expérimenté, développeur débutant, pas développeur.
 
@@ -57,7 +57,7 @@ Dernière phase de `entretien.md`. Chaque jalon se termine par quelque chose qu'
 ## 4. Conclure
 
 1. Relire `cadrage.md` en entier : aucune section vide sans raison, aucun `<…>`, chaque exigence rattachée à un jalon ou explicitement exclue.
-2. **Projet moyen ou grand** : soumettre `cadrage.md` (et `architecture.md`) au sous-agent `kit:contradicteur` avant la validation finale ; présenter ses objections avec une réponse proposée pour chacune, et faire trancher. Ce qui change se reporte dans les fichiers ; ce qui est accepté tel quel se note en décision.
+2. **Projet moyen ou grand** : soumettre `cadrage.md` (et `architecture.md`) au sous-agent `kit:critique` avant la validation finale ; présenter ses objections avec une réponse proposée pour chacune, et faire trancher. Ce qui change se reporte dans les fichiers ; ce qui est accepté tel quel se note en décision.
 3. Ranger le backlog de `documentation/pilotage/tasks.md` par jalon : une ligne par fonctionnalité, avec son jalon et les exigences qu'elle couvre. Les fiches se créent une à une avec `/kit:feature` au moment de les traiter : pas de fiches en masse.
    Écrire `documentation/pilotage/planning.md` (rythme, dates des jalons, diagramme : voir `skills/sprint/SKILL.md`, « Le diagramme ») si des dates ou des sprints ont été retenus.
 4. Résumer : ce qui est décidé, les questions en attente (et à qui les poser), les décisions « à confirmer ».
@@ -69,6 +69,6 @@ Dernière phase de `entretien.md`. Chaque jalon se termine par quelque chose qu'
 1. Relire `cadrage.md` et dire ce qui a changé depuis (jalon atteint ou non, nouveau besoin, risque levé ou apparu, questions répondues).
 2. Une demande hors de « Première version → Contient » ne s'ajoute pas en silence : montrer ce qu'elle déplace ou retarde, et faire trancher. Une exclusion levée se retire de « Ne contient pas ».
 3. Une nouvelle exigence prend le numéro suivant ; une exigence abandonnée est barrée avec sa raison, jamais renumérotée (les fiches y renvoient).
-4. Projet moyen ou grand, en fin de jalon : demander à `kit:produit` les priorités du jalon suivant (besoin, périmètre, ce qui peut attendre) avant de ranger le backlog ; une demande hors périmètre passe aussi par lui, puis par `kit:contradicteur` qui peut bloquer (`skills/outiller/matrice-decision.md`) ; seule la personne tranche.
+4. En fin de jalon, proposer les priorités du jalon suivant (besoin servi, plus petit périmètre utile, ce qui peut attendre) avant de ranger le backlog. Projet moyen ou grand : une demande hors périmètre passe par `kit:critique`, qui peut bloquer (`skills/outiller/matrice-decision.md`) ; seule la personne tranche.
 5. Mettre à jour les états des jalons et le backlog, et le calendrier de `pilotage/planning.md` (fin visée des jalons suivants, révisée avec ce qu'on a appris du rythme réel) ; noter dans `architecture.md` (Décisions) toute décision qui engage la suite.
 6. En fin de jalon, proposer `/kit:outiller` pour revoir l'outillage (retirer ce qui n'a pas servi, reconsidérer les « plus tard »).

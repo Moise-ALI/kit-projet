@@ -3,7 +3,7 @@
 Le kit a deux couches :
 
 - **la méthode** : `AGENTS.md` et le dossier `documentation/`, du markdown simple. Elle sert avec n'importe quel assistant, et avec personne : un humain peut la suivre à la main ;
-- **l'outillage** : les commandes `/kit:…`, les contrôles automatiques et les relecteurs. Ils n'existent que dans Claude Code.
+- **l'outillage** : les commandes `/kit:…`, les contrôles automatiques et les sous-agents. Ils n'existent que dans Claude Code.
 
 Un projet équipé par le kit reste donc utilisable par un collègue qui travaille avec un autre outil.
 
@@ -19,7 +19,7 @@ Un projet équipé par le kit reste donc utilisable par un collègue qui travail
 | « Nouvelle fonctionnalité : … » | Crée la fiche depuis `features/_template.md`, pose ses questions, propose un plan (`/kit:feature`) |
 | « On continue » | Réalise l'étape suivante, la vérifie, la coche (`/kit:continue`) |
 | « J'ai un bug : … » | Le reproduit, explique la cause, propose un plan (`/kit:bug`) |
-| « Relis ce qu'on a fait » | Relit le diff au regard de `rules.md` et des critères d'acceptation (`/kit:validate`, sans relecteurs indépendants) |
+| « Relis ce qu'on a fait » | Relit le diff au regard de `rules.md` et des critères d'acceptation (`/kit:validate`, sans relecteur indépendant) |
 | « On clôt » | Met à jour tâches, historique, décisions, propose le commit (`/kit:finish`) |
 
 Ce qui manque hors de Claude Code :

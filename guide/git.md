@@ -34,7 +34,7 @@ Avec « une branche par tâche », chaque branche porte le type et le nom de sa 
 
 ## Les demandes de fusion
 
-Le kit installe un modèle de demande de fusion (`.github/pull_request_template.md` ou `.gitlab/merge_request_templates/Default.md`) : quoi et pourquoi, fiche et exigences, critères d'acceptation avec leurs preuves, rapports des relecteurs, impacts (migration, configuration). `/kit:finish` le remplit et crée la demande avec `gh` ou `glab` si ces outils sont installés et que l'autonomie de l'IA le permet ; sinon il vous donne le texte prêt à coller. **La fusion reste votre décision.**
+Le kit installe un modèle de demande de fusion (`.github/pull_request_template.md` ou `.gitlab/merge_request_templates/Default.md`) : quoi et pourquoi, fiche et exigences, critères d'acceptation avec leurs preuves, rapport du relecteur critique, impacts (migration, configuration). `/kit:finish` le remplit et crée la demande avec `gh` ou `glab` si ces outils sont installés et que l'autonomie de l'IA le permet ; sinon il vous donne le texte prêt à coller. **La fusion reste votre décision.**
 
 ## Le contrôle automatique
 

@@ -2,6 +2,16 @@
 
 La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changement qui oblige les utilisateurs à agir → X.0.0.
 
+## 3.0.0 — 2026-12-08
+
+Un seul relecteur indépendant au lieu de neuf agents : moins de lancements, moins de tokens, la même exigence là où elle compte.
+
+- **`kit:critique`** (Opus) remplace `kit:securite`, `kit:contradicteur` et `kit:relecteur`. Sur du code, il cherche d'abord les failles, puis ce qui casse ; sur une proposition (cadrage, conception, livraison), ce qui est faux, fragile, oublié ou trop compliqué. Il est lancé par `/kit:validate` dès que du code change, par `/kit:concevoir`, à la fin du cadrage d'un projet moyen ou grand, et par `/kit:livrer`.
+- **Retirés** : `kit:architecte`, `kit:produit`, `kit:testeur`, `kit:ux`, `kit:exploitation`. Leurs grilles restent, déroulées par la session elle-même : besoin et périmètre dans `/kit:feature`, cohérence avec les décisions et contrats dans `/kit:feature` et `/kit:concevoir`, exploitation, tests et interface dans `skills/livrer/verifications.md`.
+- **`kit:explorateur`** (Haiku) est gardé : il sert justement à économiser, car l'agent d'exploration intégré à Claude Code tourne sur un modèle plus coûteux.
+- **Matrice de décision** simplifiée : un seul agent, quand le lancer, qui décide, comment lever un blocage, deux tours au plus. Une fiche coûte un lancement (deux avec une conception) au lieu de trois à huit.
+- **À faire dans vos projets** : un `documentation/outillage.md` ou une demande de fusion qui cite un agent retiré se met à jour à la main ; les modèles du kit sont à jour (`/kit:init-projet`, mode mise à niveau).
+
 ## 2.6.0 — 2026-12-06
 
 Des avis d'experts aux bons moments, et une seule personne qui décide.

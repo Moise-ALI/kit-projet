@@ -66,7 +66,7 @@ Puis passer au [cycle de travail](cycle.md) : `/kit:feature <nom>` pour la premi
 /kit:continue
   → étapes 1 à 5 réalisées et vérifiées, chacune cochée au fur et à mesure
 /kit:validate
-  → deux relecteurs indépendants : 1 point à corriger, corrigé
+  → relecteur critique indépendant : 1 point à corriger, corrigé
 /kit:finish
   → historique, commit proposé et accepté, prochaine fonctionnalité suggérée
 ```

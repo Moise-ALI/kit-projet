@@ -36,4 +36,4 @@ Pas de serveur de recette ? L'essai se fait sur une copie locale ou un conteneur
 
 ## Qui relit
 
-Le relecteur `kit:exploitation` relit le pipeline, le script et la procédure avant le premier déploiement, puis à chaque `/kit:livrer`. Il cherche ce qui vous réveillerait la nuit : secret exposé, production sans accord, migration qui empêche de revenir en arrière, panne qui passe inaperçue.
+Avant le premier déploiement, puis à chaque `/kit:livrer`, l'IA déroule une liste de vérifications d'exploitation sur le pipeline, le script et la procédure, et le relecteur `kit:critique` les relit. Ils cherchent ce qui vous réveillerait la nuit : secret exposé, production sans accord, migration qui empêche de revenir en arrière, panne qui passe inaperçue.

@@ -8,7 +8,7 @@ Ce guide explique ce que le kit apporte et comment s'en servir au quotidien. Il 
 | [Premier projet](premier-projet.md) | Démarrer un projet nouveau ou équiper un projet existant, pas à pas |
 | [Le cycle de travail](cycle.md) | Les commandes du quotidien : reprendre, planifier, avancer, faire relire, clore |
 | [Le dossier documentation/](documentation.md) | À quoi sert chaque fichier, qui l'écrit, quand le mettre à jour |
-| [Les contrôles automatiques](controles.md) | Autonomie de l'IA, garde-fous, capteurs, relecteurs, reprise de session |
+| [Les contrôles automatiques](controles.md) | Autonomie de l'IA, garde-fous, capteurs, relecteur, reprise de session |
 | [Calendrier et sprints](planning.md) | Dates des jalons, sprints de deux semaines, revue et rétrospective : seulement si vous le choisissez |
 | [Les tickets](tickets.md) | Relier le suivi à GitHub Issues, GitLab, Linear ou Jira, sans perdre la source de vérité |
 | [Git](git.md) | Branches, messages de commit, demandes de fusion, intégration continue : ce que le kit demande et vérifie |

@@ -74,22 +74,19 @@ Comme les garde-fous, ce fichier fait exécuter des commandes sur votre machine 
 
 Le hook git `.githooks/commit-msg` vérifie, à chaque commit et pour tout le monde, le format du message (Conventional Commits) et le nom de la branche (`<type>/<nom-court>`), selon les réglages en tête du fichier. Git le lance lui-même une fois le hook activé dans le clone ; la reprise de session signale un clone où il ne l'est pas. Comme les garde-fous, il ne se modifie qu'à la main, et le plugin refuse à l'IA de le contourner (`--no-verify`) ou de le débrancher (`core.hooksPath`). Détail : [Git](git.md).
 
-## Relecteurs : un regard neuf
+## Relecteur : un regard neuf
 
-`/kit:validate` confie la relecture du changement à deux sous-agents qui n'ont pas écrit le code et ne voient pas le raisonnement de celui qui l'a écrit. Ils lisent et rendent un rapport ; ils ne modifient rien.
+`/kit:validate` confie la relecture du changement au sous-agent `kit:critique`, qui n'a pas écrit le code et ne voit pas le raisonnement de celui qui l'a écrit. Il lit et rend un rapport ; il ne modifie rien. Il cherche d'abord les failles, au niveau fixé par les exigences de sécurité du projet (référentiels OWASP selon le type), puis ce qui casse : règle du projet enfreinte, doublon, cas limite, critère d'acceptation mal prouvé. Il tourne sur le modèle le plus capable (Opus) : une faille manquée coûte plus cher que les tokens.
 
-| Relecteur | Contrôle | Modèle |
-|---|---|---|
-| `kit:relecteur` | Règles du projet, architecture, exigences de qualité (tests, accessibilité, adaptation aux écrans), doublons, périmètre, lisibilité | Intermédiaire (Sonnet) : bon jugement à coût modéré |
-| `kit:securite` | Failles, au niveau fixé par les exigences de sécurité du projet (référentiels OWASP selon le type) | Le plus capable (Opus) : une faille manquée coûte plus cher que les tokens |
+Il est lancé dès que le changement touche autre chose que du texte de documentation (configuration et dépendances comprises). Pour une modification qui ne touche que de la prose, il est sauté et le rapport le dit. Le reste (critères prouvés, tests, règles, périmètre) est vérifié par la session elle-même.
 
-Le relecteur sécurité est lancé dès que le changement touche autre chose que du texte de documentation (configuration et dépendances comprises). Pour une modification qui ne touche que de la prose, il est sauté et le rapport le dit.
+Le même relecteur critique les propositions avant qu'on les adopte : cahier des charges d'un projet moyen ou grand, document de conception, livraison.
 
-Un troisième sous-agent, `kit:explorateur`, sur un modèle rapide et économe (Haiku), lit beaucoup pour ne rendre qu'une synthèse : analyse d'un projet existant, recherche dans un gros code ou de longs journaux. La session principale garde ainsi son contexte pour le travail.
+Un second sous-agent, `kit:explorateur`, sur un modèle rapide et économe (Haiku), lit beaucoup pour ne rendre qu'une synthèse : analyse d'un projet existant, recherche dans un gros code ou de longs journaux. La session principale garde ainsi son contexte pour le travail.
 
 ## Exigences de qualité par défaut
 
-Sécurité, tests, accessibilité et adaptation aux écrans ne s'oublient pas : selon le type de projet, le cadrage les inscrit **d'office** dans le cahier des charges, avec leur référentiel (par exemple, pour une application web : Top 10 OWASP et ASVS, WCAG 2.2 niveau AA, affichage du téléphone à l'écran large). Elles ne se retirent que par une décision explicite et motivée. Les fiches de fonctionnalité en tirent leurs critères d'acceptation, et les relecteurs les vérifient à chaque validation.
+Sécurité, tests, accessibilité et adaptation aux écrans ne s'oublient pas : selon le type de projet, le cadrage les inscrit **d'office** dans le cahier des charges, avec leur référentiel (par exemple, pour une application web : Top 10 OWASP et ASVS, WCAG 2.2 niveau AA, affichage du téléphone à l'écran large). Elles ne se retirent que par une décision explicite et motivée. Les fiches de fonctionnalité en tirent leurs critères d'acceptation, vérifiés à chaque validation.
 
 ## Reprise de session
 

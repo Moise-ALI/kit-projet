@@ -1,6 +1,6 @@
 # Conception : <Sujet>
 
-> **À quoi sert ce fichier** : décider comment réaliser un changement d'envergure avant de le planifier. **Qui le remplit** : `/kit:concevoir`, critiqué par les agents contradicteur et testeur, validé par le responsable. **Quand le mettre à jour** : jusqu'à sa validation ; ensuite, un changement de solution se note en « Révisions ».
+> **À quoi sert ce fichier** : décider comment réaliser un changement d'envergure avant de le planifier. **Qui le remplit** : `/kit:concevoir`, critiqué par le relecteur critique, validé par le responsable. **Quand le mettre à jour** : jusqu'à sa validation ; ensuite, un changement de solution se note en « Révisions ».
 
 **Statut** : 🔵 En cours / 🟠 En critique / ✅ Validé le AAAA-MM-JJ par <prénom> / ⛔ Abandonné (raison)
 **Exigences couvertes** : <EF-, EQ-, RM- de `cadrage.md`>
@@ -57,7 +57,7 @@
 
 | Source | Objection | Réponse |
 |---|---|---|
-| contradicteur / testeur / sécurité / exploitation | | Corrigé / Accepté parce que… / Question ouverte |
+| relecteur critique / personne | | Corrigé / Accepté parce que… / Question ouverte |
 
 ## Révisions
 

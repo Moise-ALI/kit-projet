@@ -4,13 +4,12 @@ Le kit sert aussi bien un script d'une semaine qu'un système mené par une équ
 
 | | Petit | Moyen | Grand |
 |---|---|---|---|
-| Cadrage | Rapide possible | Complet, relu par le contradicteur | Complet, relu par le contradicteur |
+| Cadrage | Rapide possible | Complet, relu par le relecteur critique | Complet, relu par le relecteur critique |
 | Découpage | Un seul bloc | Un seul bloc ou quelques parties | Modules, chacun avec sa fiche |
 | Conception avant le plan | Pour un changement d'envergure, s'il y en a | Pour les changements d'envergure | Conception d'ensemble au départ, puis pour les changements d'envergure |
 | Travail en parallèle | Non | Parfois | Une tâche par personne et par branche |
 | Calendrier | Dates sur les jalons si vous en avez | Dates recommandées, sprints au choix | Dates et sprints recommandés |
 | Fin de jalon | `/kit:finish` | `/kit:livrer` proposé | `/kit:livrer` proposé |
-| Rôles d'équipe | Relecteur, sécurité (et contradicteur, testeur lors d'une conception) | + contradicteur, testeur | Tous ceux qui ont un objet |
 
 Ce tableau décrit ce que le kit propose par défaut ; rien n'empêche de livrer un petit projet avec `/kit:livrer` ou de concevoir avant une fonctionnalité délicate.
 
@@ -24,7 +23,7 @@ Un grand projet se découpe en **modules** : des sous-systèmes à la responsabi
 
 Entre le cadrage et la fiche de fonctionnalité, un changement d'envergure passe par `/kit:concevoir <sujet>` : il touche plusieurs modules, crée ou change une interface, migre des données, ou serait difficile à défaire. Le document `documentation/conception/<sujet>.md` étudie au moins deux options, décrit la solution, les contrats entre modules, les données et leur migration, la sécurité, les tests, le déploiement et le retour arrière.
 
-Avant validation, il est critiqué par le contradicteur et le testeur (et la sécurité ou l'exploitation si c'est concerné). Chaque objection reçoit une réponse écrite : corrigé, accepté et pourquoi, ou question ouverte. Il est validé par le responsable du projet ou du module, dont le nom est noté. `/kit:feature` propose une conception de lui-même quand une fonctionnalité le justifie.
+Avant validation, il est critiqué par le relecteur critique. Chaque objection reçoit une réponse écrite : corrigé, accepté et pourquoi, ou question ouverte. Il est validé par le responsable du projet ou du module, dont le nom est noté. `/kit:feature` propose une conception de lui-même quand une fonctionnalité le justifie.
 
 Pour un grand projet, le cadrage se termine par une **conception d'ensemble** (`/kit:concevoir architecture-initiale`) : elle fixe les contrats entre tous les modules avant d'ouvrir le travail en parallèle, pour que deux personnes n'inventent pas chacune leur version d'une même frontière.
 
@@ -46,40 +45,19 @@ En fin de jalon ou avant une mise en production, `/kit:livrer` vérifie l'ensemb
 - tout le jalon est intégré : ses fiches sont terminées et aucune branche ne porte encore une de ses tâches (le travail déjà commencé pour le jalon suivant ne bloque pas) ;
 - chaque exigence du jalon est faite et prouvée, et tous les contrôles passent ;
 - les recettes sur le produit qui tourne (accessibilité, tailles d'écran, performance) sont faites par une personne ou un outil désigné, avec une preuve datée : lire le code ne les remplace pas ;
-- les relecteurs sécurité, exploitation, testeur et UX regardent ce qui est nouveau à l'assemblage, par module sur un gros diff, en disant ce qu'ils ont pu lire ;
+- le relecteur critique regarde ce qui est nouveau à l'assemblage, par module sur un gros diff, en disant ce qu'il a pu lire, et l'IA déroule les vérifications d'exploitation, de tests et d'interface ;
 - la documentation de déploiement et les notes de version sont à jour.
 
 Il rend un avis **prêt / pas prêt** ; vous décidez. Le déploiement lui-même ne se fait par l'IA que si l'autonomie du projet l'autorise explicitement.
 
-## L'équipe d'agents
+## Les agents
 
-Le kit ne joue pas une équipe avec des personnages : il convoque des regards indépendants, chacun avec un mandat étroit, un contexte vierge (il n'a pas vu le raisonnement, donc il n'en hérite pas les biais) et le modèle adapté, aux moments où une erreur coûte cher.
+Le kit ne joue pas une équipe avec des personnages. Il a un seul relecteur indépendant, `kit:critique` (Opus) : contexte vierge, il n'a pas vu le raisonnement et n'en hérite donc pas les biais. Il est lancé là où ce biais est le vrai risque : la sécurité d'un code (`/kit:validate`), et une proposition qu'on va adopter (cadrage d'un projet moyen ou grand, conception, livraison). Un second agent, `kit:explorateur` (Haiku), lit beaucoup pour ne rendre qu'une synthèse et garder le contexte léger.
 
-| Rôle | Ce qu'il fait | Modèle |
-|---|---|---|
-| Contradicteur | Attaque le cahier des charges, une conception ou une décision : hypothèses, oublis, complexité, irréversibilité | Opus |
-| Sécurité | Cherche les failles, au niveau fixé par les exigences du projet | Opus |
-| Relecteur | Règles, architecture, exigences de qualité, lisibilité | Sonnet |
-| Testeur | Stratégie de test, cas limites, critères mal prouvés | Sonnet |
-| UX et accessibilité | Parcours, textes, WCAG, tailles d'écran, à la lecture du code | Sonnet |
-| Exploitation | Déploiement, migrations, surveillance, retour arrière | Sonnet |
-| Produit | Besoin, plus petit périmètre utile, priorités, critères vus de l'utilisateur, questions de délimitation | Sonnet |
-| Architecte | Place d'un changement dans la structure, décisions et contrats touchés, décision rédigée | Opus |
-| Explorateur | Lit beaucoup, rend une synthèse | Haiku |
+Les autres regards d'une équipe (besoin, architecture, tests, accessibilité, exploitation) sont des grilles que l'IA déroule elle-même au bon moment : un agent de plus coûterait un contexte complet pour un gain rarement visible.
 
 ### Qui décide
 
-Les agents donnent des **avis**, vous décidez. Pour chaque type de décision (cadrage, fiche, conception, choix technique, sprint, clôture, livraison), le kit sait qui consulter, qui peut **bloquer** (la proposition n'est pas « prête » tant que l'objection n'a pas de réponse, mais vous pouvez passer outre par écrit) et qui tranche. Les agents ne se parlent jamais : la session qui exécute la commande les convoque, rassemble leurs avis et vous montre leurs désaccords. Deux tours au plus, puis la décision vous revient. Seule la personne qui décide peut accepter une objection bloquante telle quelle, par écrit. Une demande hors cadrage se règle en révisant le cadrage ; une décision d'architecture contredite, par une nouvelle décision qui la remplace. Avant chaque décision, les **questions de délimitation** qui manquent et qui changent le livrable vous sont posées en une fois : pour qui, quel livrable, ce qui est dedans et dehors, les contraintes, ce qui sera difficile à défaire.
+Le relecteur donne des **avis**, vous décidez. Une objection **bloquante** empêche de présenter la proposition comme prête tant qu'elle n'a pas de réponse ; vous pouvez passer outre par écrit, et vous seul. Deux tours au plus, puis la décision vous revient. Une demande hors cadrage se règle en révisant le cadrage ; une décision d'architecture contredite, par une nouvelle décision qui la remplace. Avant chaque décision, les **questions de délimitation** qui manquent et qui changent le livrable vous sont posées en une fois : pour qui, quel livrable, ce qui est dedans et dehors, les contraintes, ce qui sera difficile à défaire.
 
-| Décision | Agents consultés (**peut bloquer** en gras) | Pour quels projets |
-|---|---|---|
-| Cadrage, révision | **contradicteur**, produit | Moyens et grands |
-| Fiche de fonctionnalité | produit, **architecte** si une décision d'architecture est touchée | Moyens et grands |
-| Conception, choix difficile à défaire | **architecte** (moyens et grands), **contradicteur**, testeur, **sécurité** et **exploitation** selon le sujet | Tous |
-| Sprint | produit | Moyens et grands |
-| Clôture d'une tâche | **relecteur**, **sécurité** | Tous |
-| Livraison | **sécurité**, **exploitation**, testeur, UX | Tous |
-
-Le décideur est le responsable du projet nommé dans le cadrage, ou celui du module concerné.
-
-`/kit:outiller` choisit les rôles utiles selon la taille et le type du projet ; un rôle propre à votre métier (conformité d'un secteur, règles comptables) se crée comme sous-agent du projet.
+Le décideur est le responsable du projet nommé dans le cadrage, ou celui du module concerné. Un rôle propre à votre métier (conformité d'un secteur, règles comptables) se crée comme sous-agent du projet avec `/kit:outiller`.

@@ -30,7 +30,7 @@ Déployer, c'est mettre une version du projet là où elle sert : un serveur de 
 | **Manuel, par script** | Le script (§ 3) lancé par une personne, procédure dans `dev.md` | Premier déploiement, projet mené seul, déploiements rares, ou serveur de code sans accord possible (§ 4 « Selon votre offre »). **Toujours la première étape** : on n'automatise qu'un déploiement qui marche à la main |
 | **Continu** | Le serveur de code lance ce script : en recette à chaque fusion sur la branche principale, en production sur une étiquette de version, après accord | Déploiements fréquents, plusieurs personnes, besoin de savoir ce qui tourne où ; intégration continue déjà en place |
 
-Le choix se discute avec `/kit:concevoir deploiement` quand il change l'infrastructure ; il est relu par `kit:exploitation` dans tous les cas.
+Le choix se discute avec `/kit:concevoir deploiement` quand il change l'infrastructure ; il est vérifié avec `skills/livrer/verifications.md` (« Mise en production ») dans tous les cas.
 
 ## 3. Le script de déploiement (tous les niveaux sauf « aucun »)
 
@@ -265,7 +265,7 @@ Avec le niveau « Déploiement : recette seulement », garder ces règles ; l'IA
 
 ## 9. Après l'avoir écrit
 
-1. Faire relire par `kit:exploitation` (script, pipeline, procédure de `dev.md`) ; corriger ses bloquants avant le premier déploiement.
+1. Dérouler « Mise en production » de `skills/livrer/verifications.md` sur le script, le pipeline et la procédure de `dev.md`, puis faire relire le tout par `kit:critique` (une fuite de secret ou une production sans accord est un bloquant) ; corriger avant le premier déploiement.
 2. Pousser sur une branche et regarder le premier passage en recette : il se regarde, il ne se suppose pas.
 3. Prouver que l'accord existe (§ 4 ou § 5), essayer le retour arrière (§ 7) ; noter l'un et l'autre.
 4. Noter dans `rules.md` → « Environnements et déploiement » et dans `documentation/outillage.md` : ce qui se déploie où, quand, avec l'accord de qui.

@@ -30,7 +30,7 @@ Un résumé court est déjà donné tout seul à l'ouverture d'une session ; `/k
 
 Crée la fiche `documentation/features/<nom>.md` : description, fichiers concernés, cas limites, **critères d'acceptation** (un par comportement attendu, chacun avec sa preuve : un test ou une recette précise). Il vérifie qu'elle entre dans un jalon du cadrage ; sinon, il le dit et propose d'en discuter avant d'aller plus loin.
 
-Sur un projet moyen ou grand, il demande d'abord l'avis de l'agent produit (besoin, plus petit périmètre utile, priorité) et, si la fiche touche une décision d'architecture, de l'agent architecte. Il pose ensuite ses questions, seulement celles qui changent le livrable, attend vos réponses, puis propose un plan en étapes cochables. Rien n'est codé avant votre validation.
+Il vérifie aussi le besoin servi, le plus petit périmètre utile, et si la fiche touche une décision d'architecture. Il pose ensuite ses questions, seulement celles qui changent le livrable, attend vos réponses, puis propose un plan en étapes cochables. Rien n'est codé avant votre validation.
 
 Astuce : une idée encore floue peut être déposée en vrac dans `documentation/pilotage/inbox/` (un fichier `.md` libre) ; `/kit:feature <nom>` s'en servira comme brouillon.
 
@@ -40,12 +40,9 @@ Réalise l'étape suivante du plan, la vérifie (lancer, tester, regarder la sor
 
 ### `/kit:validate` — faire relire
 
-Deux relecteurs partent d'un contexte vierge, sans connaître le raisonnement de l'IA qui a codé :
+Le **relecteur critique** part d'un contexte vierge, sans connaître le raisonnement de l'IA qui a codé. Il cherche d'abord les failles (accès, injections, secrets, données personnelles, dépendances), puis ce qui casse (règles du projet, doublons, cas limites). Il est lancé dès que du code change, même quand le changement semble sans rapport avec la sécurité.
 
-- le **relecteur** : règles du projet, architecture, doublons, périmètre, cas limites, lisibilité ;
-- le **relecteur sécurité** : accès, injections, secrets, données personnelles, dépendances. Il est lancé à chaque fois, même quand le changement semble sans rapport avec la sécurité.
-
-En parallèle, chaque critère d'acceptation est prouvé (son test lancé, sa recette déroulée). Le rapport classe tout en ✅ OK, ⚠️ À vérifier (votre décision), ❌ Problème (à corriger avant de clore).
+En parallèle, l'IA prouve chaque critère d'acceptation (son test lancé, sa recette déroulée) et vérifie les règles et le périmètre. Le rapport classe tout en ✅ OK, ⚠️ À vérifier (votre décision), ❌ Problème (à corriger avant de clore).
 
 ### `/kit:finish` — clore
 
@@ -65,7 +62,7 @@ Au démarrage, l'entretien qui produit le cahier des charges (voir [Premier proj
 
 ### `/kit:concevoir <sujet>` — concevoir avant de planifier
 
-Pour un changement d'envergure (plusieurs modules, nouvelle interface, migration, difficile à défaire) : un document de conception avec au moins deux options, critiqué par l'architecte, le contradicteur et le testeur avant validation. `/kit:feature` le propose de lui-même quand c'est justifié. Voir [Les grands projets](grands-projets.md#la-conception).
+Pour un changement d'envergure (plusieurs modules, nouvelle interface, migration, difficile à défaire) : un document de conception avec au moins deux options, critiqué par le relecteur critique avant validation. `/kit:feature` le propose de lui-même quand c'est justifié. Voir [Les grands projets](grands-projets.md#la-conception).
 
 ### `/kit:sprint` — travailler en sprints
 
@@ -73,7 +70,7 @@ Seulement si le projet l'a choisi : planifier deux semaines autour d'un objectif
 
 ### `/kit:livrer` — livrer un jalon
 
-En fin de jalon ou avant une mise en production : chaque exigence faite et prouvée, tous les contrôles, les relecteurs sur l'ensemble du diff, la documentation de déploiement et les notes de version. Avis prêt / pas prêt ; vous décidez. Voir [Les grands projets](grands-projets.md#la-livraison).
+En fin de jalon ou avant une mise en production : chaque exigence faite et prouvée, tous les contrôles, le relecteur critique sur l'ensemble du diff, les vérifications d'exploitation, de tests et d'interface, la documentation de déploiement et les notes de version. Avis prêt / pas prêt ; vous décidez. Voir [Les grands projets](grands-projets.md#la-livraison).
 
 ### `/kit:autonomie` — régler la liberté de l'IA
 

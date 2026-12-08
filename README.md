@@ -47,8 +47,8 @@ Dans le dossier d'un projet, nouveau ou existant : `/kit:init-projet`. Perdu ? `
 | `/kit:start` | Où en est le projet ? |
 | `/kit:feature <nom>` | Fiche de fonctionnalité, critères d'acceptation, plan — pas de code avant validation |
 | `/kit:continue` | Étape suivante de la tâche en cours |
-| `/kit:concevoir <sujet>` | Concevoir un changement d'envergure avant de le planifier, critiqué par le contradicteur et le testeur |
-| `/kit:validate` | Relecture par deux relecteurs indépendants (qualité, sécurité), critères prouvés |
+| `/kit:concevoir <sujet>` | Concevoir un changement d'envergure avant de le planifier, critiqué par le relecteur critique |
+| `/kit:validate` | Critères prouvés, contrôles, et relecture par un relecteur critique indépendant (failles d'abord) |
 | `/kit:finish` | Clore : historique, archive, commit, suite |
 | `/kit:sprint [planifier \| revue \| retro]` | Projet en sprints (au choix) : objectif et tâches des deux semaines, revue, rétrospective, calendrier des jalons révisé |
 | `/kit:tickets` | Gestionnaire de tickets au choix (GitHub Issues, GitLab, Linear, Jira) : importer, synchroniser, `tasks.md` restant la référence |
@@ -68,7 +68,7 @@ Dans le dossier d'un projet, nouveau ou existant : `/kit:init-projet`. Perdu ? `
 guide/            mode d'emploi pour les utilisateurs
 skills/           une commande par dossier (SKILL.md)
   init-projet/modeles/   fichiers copiés dans chaque projet (AGENTS.md, CLAUDE.md, documentation/)
-agents/           sous-agents : relecteur, securite, explorateur, contradicteur, testeur, ux, exploitation, produit, architecte
+agents/           sous-agents : critique (relecture indépendante), explorateur (lectures économes)
 hooks/            kit.ts (point d'entrée) → garde-fous.ts, capteurs.ts, reprise.ts (+ leurs tests)
 .githooks/        hook git du kit lui-même (copie de skills/init-projet/modeles/githooks/)
 global/CLAUDE.md  modèle des préférences personnelles, rempli par /kit:installer

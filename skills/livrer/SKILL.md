@@ -1,6 +1,6 @@
 ---
 name: livrer
-description: Préparer une livraison (fin de jalon, mise en production, version) — vérifier que tout ce qui est promis est fait et prouvé, faire relire l'ensemble par les relecteurs sécurité, exploitation, testeur et UX, mettre à jour la documentation et les notes de version, puis rendre un avis « prêt / pas prêt ». Ne déploie rien sans accord. À utiliser à la fin d'un jalon, avant une mise en production, ou quand l'utilisateur dit « on livre », « on met en prod », « on sort une version ».
+description: Préparer une livraison (fin de jalon, mise en production, version) — vérifier que tout ce qui est promis est fait et prouvé, faire relire l'ensemble par le relecteur critique, dérouler les vérifications d'exploitation, de tests et d'interface, mettre à jour la documentation et les notes de version, puis rendre un avis « prêt / pas prêt ». Ne déploie rien sans accord. À utiliser à la fin d'un jalon, avant une mise en production, ou quand l'utilisateur dit « on livre », « on met en prod », « on sort une version ».
 argument-hint: [jalon ou version]
 ---
 
@@ -18,7 +18,7 @@ Une livraison se juge sur l'ensemble de ce qui part, pas tâche par tâche. Ton 
 ## 2. Ce qui était promis est-il fait et prouvé ?
 
 - Chaque exigence `EF-` du jalon : sa ou ses fiches sont ✅, et chaque critère d'acceptation a sa preuve datée.
-- Les exigences de qualité `EQ-` : vérifiées sur l'ensemble. Une recette d'accessibilité, de tailles d'écran ou de performance se fait sur le **produit qui tourne**, pas en lisant le code : préciser qui l'exécute (une personne, avec les étapes à suivre, ou un outil déclaré dans `capteurs.json` ou `outillage.md`, comme un audit automatique ou un navigateur piloté) et noter la preuve datée. Les relecteurs ne la remplacent pas.
+- Les exigences de qualité `EQ-` : vérifiées sur l'ensemble. Une recette d'accessibilité, de tailles d'écran ou de performance se fait sur le **produit qui tourne**, pas en lisant le code : préciser qui l'exécute (une personne, avec les étapes à suivre, ou un outil déclaré dans `capteurs.json` ou `outillage.md`, comme un audit automatique ou un navigateur piloté) et noter la preuve datée. Une relecture du code ne la remplace pas.
 - Bugs ouverts de priorité haute : aucun, ou une décision explicite de livrer quand même.
 - Questions en attente dans `questions.md` qui touchent au jalon : tranchées.
 
@@ -32,13 +32,11 @@ Lancer tous les contrôles `avant_commit` de `capteurs.json`, la suite de tests 
 - l'accord avant la production existe vraiment (prouvé, date dans `rules.md`) ;
 - les migrations de la livraison restent compatibles avec la version précédente, une sauvegarde est prise avant, et leur durée a été mesurée sur un volume réaliste.
 
-## 4. Relectures, en même temps
+## 4. Relecture et vérifications
 
-Chacun reçoit le périmètre et rien de ton avis. Chaque tâche a déjà été relue par `/kit:validate` : la plus-value ici est **l'assemblage**. Sur un petit diff, donner le diff complet. Sur un gros diff (plusieurs milliers de lignes), ne pas le confier en bloc : découper par module (une relecture par module concerné, avec sa fiche), et concentrer la relecture d'ensemble sur les points d'assemblage (interfaces entre modules, configuration, migrations, dépendances, droits d'accès). Demander à chaque relecteur de dire ce qu'il a lu et ce qu'il n'a pas pu lire.
-- **`kit:securite`** (dès qu'il y a du code) : une faille peut naître de l'assemblage de changements sains un par un ;
-- **`kit:exploitation`** : déploiement, migrations, configuration, retour arrière ;
-- **`kit:testeur`** : couverture du jalon, non-régression ;
-- **`kit:ux`** si le projet a une interface.
+**`kit:critique`** sur le code (dès qu'il y a du code), avec le périmètre et rien de ton avis. Chaque tâche a déjà été relue par `/kit:validate` : la plus-value ici est **l'assemblage**, car une faille peut naître de changements sains un par un. Sur un petit diff, donner le diff complet. Sur un gros diff (plusieurs milliers de lignes), ne pas le confier en bloc : une relecture par module concerné (avec sa fiche), puis une relecture centrée sur les points d'assemblage (interfaces entre modules, configuration, migrations, dépendances, droits d'accès). Lui demander de dire ce qu'il a lu et ce qu'il n'a pas pu lire.
+
+Pendant ce temps, dérouler toi-même `verifications.md` (dans ce dossier) : mise en production, tests, interface, selon ce qui s'applique au projet.
 
 ## 5. Documentation
 
@@ -53,7 +51,7 @@ Rendre un rapport :
 ✅ **Prêt** / ❌ **Pas prêt** — en une ligne, puis :
 - ce qui est livré (exigences, fiches) ;
 - les contrôles et leur résultat ;
-- les points des relecteurs, sans les adoucir, les bloquants d'abord ; un bloquant ne se lève que par une correction ou l'acceptation écrite et signée de la personne dans le rapport (`skills/outiller/matrice-decision.md`) ;
+- les points du relecteur critique et des vérifications, sans les adoucir, les bloquants d'abord ; un bloquant ne se lève que par une correction ou l'acceptation écrite et signée de la personne dans le rapport (`skills/outiller/matrice-decision.md`) ;
 - les précautions pour le déploiement.
 
 ## 7. Après l'accord de l'utilisateur

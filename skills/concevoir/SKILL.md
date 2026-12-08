@@ -1,6 +1,6 @@
 ---
 name: concevoir
-description: Concevoir une fonctionnalité ou un changement d'envergure avant de le planifier — options étudiées, solution retenue, interfaces et contrats entre modules, données et migration, sécurité, tests, déploiement et retour arrière — dans documentation/conception/<sujet>.md, soumis à l'architecte, au contradicteur et au testeur avant validation. Aucun code. À utiliser quand une fonctionnalité touche plusieurs modules, crée ou change une interface, migre des données, est difficile à défaire, quand /kit:feature le recommande, ou pour la conception d'ensemble d'un grand projet à la sortie du cadrage (contrats initiaux entre modules).
+description: Concevoir une fonctionnalité ou un changement d'envergure avant de le planifier — options étudiées, solution retenue, interfaces et contrats entre modules, données et migration, sécurité, tests, déploiement et retour arrière — dans documentation/conception/<sujet>.md, soumis au relecteur critique avant validation. Aucun code. À utiliser quand une fonctionnalité touche plusieurs modules, crée ou change une interface, migre des données, est difficile à défaire, quand /kit:feature le recommande, ou pour la conception d'ensemble d'un grand projet à la sortie du cadrage (contrats initiaux entre modules).
 argument-hint: <sujet>
 ---
 
@@ -28,14 +28,11 @@ Lire la fiche de la fonctionnalité si elle existe, les exigences qu'elle couvre
 
 ## 3. Faire critiquer
 
-Lancer **en même temps**, avec le chemin du document et rien d'autre de ton raisonnement :
-- **`kit:architecte`** (projet moyen ou grand) : cohérence avec la structure, décisions `D-` et contrats touchés, décision rédigée ;
-- **`kit:contradicteur`** : hypothèses, oublis, complexité, irréversibilité, alternatives ;
-- **`kit:testeur`** : stratégie de test, cas limites, critères manquants ;
-- **`kit:securite`** si la conception touche aux accès, aux données personnelles ou à une surface exposée ;
-- **`kit:exploitation`** si elle change le déploiement, l'infrastructure ou migre des données.
+Avant de lancer quoi que ce soit, relis toi-même le document contre `architecture.md` et les fiches de `modules/` : chaque décision `D-` et chaque contrat touchés sont nommés, avec « respecte », « étend » ou « révise » ; une décision à écrire est rédigée au format de la table « Décisions » (statut « À confirmer »).
 
-Reporter chaque objection dans la section « Critique » du document avec la réponse : corrigé, question pour la personne, ou, pour une objection non bloquante seulement, accepté tel quel et pourquoi. Un bloquant (🔴, ❌) ne s'accepte tel quel que par la personne qui décide, par écrit et signé. Ne pas écarter une objection en silence. Les agents ne lisent pas les rapports les uns des autres ; s'il reste un bloquant corrigé, seul l'agent qui l'a soulevé contre-vérifie, avec le texte de ses bloquants et le document corrigé (deuxième et dernier tour) ; ce qui reste va à la personne. Règles complètes : `skills/outiller/matrice-decision.md`.
+Puis lance **`kit:critique`** sur la proposition, avec le chemin du document et rien d'autre de ton raisonnement. Il couvre les hypothèses, contradictions avec les décisions et contrats, oublis (sécurité, migration, retour arrière), complexité, irréversibilité, preuves manquantes et alternatives.
+
+Reporter chaque objection dans la section « Critique » du document avec la réponse : corrigé, question pour la personne, ou, pour une objection non bloquante seulement, acceptée telle quelle et pourquoi. Un ❌ ne s'accepte tel quel que par la personne qui décide, par écrit et signé. Ne pas écarter une objection en silence. S'il reste un bloquant corrigé, deuxième et dernier tour : l'agent reçoit le texte de ses bloquants et le document corrigé ; ce qui reste va à la personne. Règles complètes : `skills/outiller/matrice-decision.md`.
 
 ## 4. Faire valider
 
