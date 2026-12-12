@@ -101,11 +101,23 @@ export function estLectureSeule(commande: string): boolean {
   return etapes.every(etape => COMMANDES_DE_LECTURE.test(etape) || COMMANDES_SANS_EFFET_SUR_LE_CONTENU.test(etape))
 }
 
+// Lancer un script (« bash bin/controle », « sh outil.sh ») le lit sans le modifier :
+// seul son nom, juste après bash ou sh en tête d'étape, cesse de compter. Une option
+// (« bash -c … ») n'est pas un script : la commande reste vérifiée en entier.
+const LANCEMENT_DE_SCRIPT = /^(bash|sh)\s+(?!-)\S+/
+
+function sansScriptsLances(commande: string): string {
+  return commande
+    .split(/[;&|\n]+/)
+    .map(etape => etape.trim().replace(LANCEMENT_DE_SCRIPT, '$1'))
+    .join(' ; ')
+}
+
 // Une commande shell peut modifier un fichier protégé (sed -i, rm, mv…) : on la
-// refuse dès qu'elle en nomme un, sauf si elle ne fait que lire.
+// refuse dès qu'elle en nomme un, sauf si elle ne fait que lire ou lancer ce fichier.
 export function fichierProtegeNomme(regles: Regles, racine: string, commande: string): FichierProtege | undefined {
   if (estLectureSeule(commande)) return undefined
-  const mots = commande.split(/[\s;&|<>()"'=]+/).filter(Boolean)
+  const mots = sansScriptsLances(commande).split(/[\s;&|<>()"'=]+/).filter(Boolean)
   for (const mot of mots) {
     const regle = fichierProtege(regles, cheminDansLeProjet(racine, mot))
     if (regle) return regle

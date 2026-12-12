@@ -45,6 +45,7 @@ Une interdiction posée à un niveau ne peut pas être levée par un autre : un 
 - `chemin` accepte `*` (dans un dossier), `**` (à travers les dossiers) et `dossier/` (tout son contenu).
 - Une commande s'interdit par `motif` (texte exact) ou `regex`.
 - Le fichier se protège lui-même : seule une personne peut le modifier. L'IA propose les règles, vous créez ou complétez le fichier.
+- Un script protégé reste utilisable : `bash bin/controle tests` ou `sh outil.sh` le lance sans le modifier et passe. Le rediriger (`>`), le réécrire (`sed -i`, `rm`) ou nommer un autre fichier protégé dans la même commande reste refusé.
 
 Limite : le contrôle porte sur les outils de Claude Code. Une commande qui atteint un fichier protégé sans le nommer (joker, script intermédiaire) passe. Pour une règle qui doit tenir face à tout le monde, ajouter un hook git ou un contrôle en intégration continue.
 

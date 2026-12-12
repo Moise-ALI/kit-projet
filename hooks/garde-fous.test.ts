@@ -188,3 +188,25 @@ test('sans hooks git, ces commandes ne sont pas concernées', async ($, on) => {
 
   expect(executes).toHaveLength(2)
 })
+
+test('lancer un script protégé passe, le modifier ou toucher un autre fichier protégé non', async ($, on) => {
+  const regles = JSON.stringify({ fichiers_proteges: [{ chemin: 'bin/controle', raison: 'script de contrôle' }] })
+  const executes = projet(on, regles)
+
+  const bash = await $.tool.call({ tool: 'Bash', command: 'bash bin/controle tests 2>&1 | tail -40' })
+  const sh = await $.tool.call({ tool: 'Bash', command: "cd /projet && sh bin/controle composer update 'symfony/*'" })
+  const powershell = await $.tool.call({ tool: 'PowerShell', command: 'bash bin/controle tout' })
+  const redirection = await $.tool.call({ tool: 'Bash', command: 'bash bin/controle > bin/controle' })
+  const ensuite = await $.tool.call({ tool: 'Bash', command: 'bash bin/controle tests; rm bin/controle' })
+  const enArgument = await $.tool.call({ tool: 'Bash', command: 'bash outil.sh bin/controle' })
+  const commandeEnLigne = await $.tool.call({ tool: 'Bash', command: 'bash -c "rm bin/controle"' })
+
+  expect(bash.deny).toBeUndefined()
+  expect(sh.deny).toBeUndefined()
+  expect(powershell.deny).toBeUndefined()
+  expect(redirection.deny).toContain('script de contrôle')
+  expect(ensuite.deny).toContain('script de contrôle')
+  expect(enArgument.deny).toContain('script de contrôle')
+  expect(commandeEnLigne.deny).toContain('script de contrôle')
+  expect(executes).toHaveLength(3)
+})
