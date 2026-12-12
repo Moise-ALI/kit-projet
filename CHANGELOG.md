@@ -2,6 +2,10 @@
 
 La plus récente en haut. Correctif → x.y.Z ; nouveauté → x.Y.0 ; changement qui oblige les utilisateurs à agir → X.0.0.
 
+## 3.0.1 — 2026-12-12
+
+- **Garde-fous** : lancer un script protégé (`bash bin/controle tests`, `sh outil.sh`) n'est plus pris pour une modification. Seul le nom du script, juste après `bash` ou `sh`, cesse de compter : une redirection, une réécriture ou un autre fichier protégé dans la même commande restent refusés.
+
 ## 3.0.0 — 2026-12-08
 
 Un kit allégé : moins de commandes, un seul relecteur indépendant, et des outils de projet qui doivent prouver qu'ils aident. Moins de contexte consommé à chaque session, moins de choses à retenir.
